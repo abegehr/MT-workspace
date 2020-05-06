@@ -25,13 +25,29 @@ Community Detection is done by evaluating node embeddings against a Gaussian Mix
 
 \subsection{Community Embedding}
 
-The GMM acts as the Community Embedding and is optimized by applying expectation maximization (EM).
+The GMM acts as the Community Embedding and is optimized by applying Expectation Maximization (EM).
 
 \subsection{Closed Loop}
 
-The loop is closed by influencing next iteration node embeddings by EM on the GMM.
+The loop is closed by accounting for node embeddings likelihood in the GMM when determining next iteration node embeddings.
 
-\section{ComE with Bayesian Gaussian Mixture Model}
+\section{ComE with Bayesian Gaussian Mixture Models}
+
+\subsection{Motivation}
+
+While Gaussian Mixture Models and Expectation Maximization have proved of great utility in clustering, GMMs have some drawbacks. Namely, when implementing a GMM mit EM, the number of communities $K$ needs to be known at initialization. If $K$ is chosen badly with respect to the data, the GMM may not properly represent the underlying data and singularities may occur.
+
+\subsection{Bayesian Gaussian Mixture Models}
+
+Bayesian Gaussian Mixture Models (BGMMs) and Variational Inference (VI) offer a solution to the issue of introducing the number of communities $K$ as a fixed parameter, by taking advantage of Bayesian methods.
+
+A BGMM with VI tends to utilize some components heavily while eliminating other components, if the provided dataset suggests so, by applying a tradeoff parameter. Therefore, the parameter $K$ represents a maximum of communities and not the final number of communities like for GMMs.
+
+\subsection{BGMM for ComE – Outlook}
+
+This paper explores how a BGMM with VI can be utilized in ComE by replacing the GMM and EM for community detection and community embedding. A version of ComE was implemented using a BGMM and VI for community detection and embedding. Results of ComE with a BGMM and VI are compared and evaluated to results of the original ComE based on GMM and EM. The mathematical theory and implications of utilizing a BGMM with VI instead of a GMM with EM will be detailed out. 
+
+
 
 
 
