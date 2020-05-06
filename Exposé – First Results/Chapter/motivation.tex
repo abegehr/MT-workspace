@@ -32,6 +32,7 @@ The GMM acts as the Community Embedding and is optimized by applying Expectation
 The loop is closed by accounting for node embeddings likelihood in the GMM when determining next iteration node embeddings.
 
 \section{ComE with Bayesian Gaussian Mixture Models}
+\label{sec:ComE_BGMM}
 
 \subsection{Motivation}
 
@@ -45,11 +46,4 @@ A BGMM with VI tends to utilize some components heavily while eliminating other 
 
 \subsection{BGMM for ComE – Outlook}
 
-This paper explores how a BGMM with VI can be utilized in ComE by replacing the GMM and EM for community detection and community embedding. A version of ComE was implemented using a BGMM and VI for community detection and embedding. Results of ComE with a BGMM and VI are compared and evaluated to results of the original ComE based on GMM and EM. The mathematical theory and implications of utilizing a BGMM with VI instead of a GMM with EM will be detailed out. 
-
-
-
-
-
-
-
+This paper explores how a BGMM with VI can be utilized in ComE by replacing the GMM and EM for community detection and community embedding. A version of ComE was implemented using a BGMM and VI for community detection and embedding. The BGMM-based version of ComE is referenced as ComE\_BGMM. Results of ComE with a BGMM and VI are compared and evaluated to results of the original ComE based on GMM and EM. The mathematical theory and implications of utilizing a BGMM with VI instead of a GMM with EM will be detailed out in later work.
