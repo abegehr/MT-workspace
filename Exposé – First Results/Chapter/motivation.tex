@@ -9,111 +9,29 @@
 \section{ComE}
 \label{sec:ComE}
 
-Cavallari, Zheng, et.al. developed the Community Embedding algorithm ComE in their 2017 paper Learning Community Embedding with Community Detection and Node Embedding on Graphs \cite{ComE} \citetitle{ComE}
+\citeauthor{ComE} developed the Community Embedding algorithm ComE in their \citeyear{ComE} paper \citetitle{ComE}.\cite{ComE}
 
-\citep{ComE}
+ComE consists of three parts: node embedding, community detection, and community embedding.
 
+\citeauthor{ComE} indicated a closed loop relationship between node embedding, community detection, and community embedding. The closed loop is exploited in an iterative algorithm optimising the graph embedding.
 
+\subsection{Node Embedding}
 
-\subsection{Expos\'{e} Document Structure}
+Node Embeddings are computed from random walks and Node2Vec.
 
-"expose.tex" is the main LaTeX document. 
-Do not modify the style, the title page or any other format of the template. 
+\subsection{Community Detection}
 
-It includes some "input" files based on the structure of the expose. You can add as many additional chapters as you need. 
+Community Detection is done by evaluating node embeddings against a Gaussian Mixture Model (GMM).
 
-Also feel free to add any LaTeX packages necessary for your expos\'{e}. 
+\subsection{Community Embedding}
 
-Please note that there is another template for the final thesis which is available on request. 
+The GMM acts as the Community Embedding and is optimized by applying expectation maximization (EM).
 
-\subsection{Exploitation Rights}
-Please fill out the exploitation rights, sign it and bring it in. 
+\subsection{Closed Loop}
 
-\subsection{General requirements}
-\begin{itemize}
-	\item Explain the motivation and research questions of your master thesis in detail!
-	\item About 5-7 pages
-	\item Proper writing and references, e.g., this is a literature reference \cite{KEW11}. 
-	\item Images should be readable and in proper size
-\end{itemize}
+The loop is closed by influencing next iteration node embeddings by EM on the GMM.
 
-\subsection{\LaTeX and Biber Compilation}
-
-User Biber for literature references instead of bibtex. 
-
-To compile the \LaTeX document use \textbf{pdflatex} and \textbf{Biber}: 
-\begin{itemize}
-	\item \textbf{pdflatex expose.tex}
-	\item \textbf{biber expose.bcf}
-	\item \textbf{pdflatex expose.tex}
-\end{itemize}
-
-
-\section{Motivation}
-
-Your thesis should be motivated in this chapter. Also outline the research gap to existing work.  
-
-\subsection{Objective of the Master Thesis}
-
-Explain the objective of your master thesis and what outcome you will expect. 
-
-
-\subsection{Example Citation \& Symbol Reference}
-For symbols look at \cite{Sco17}. 
-
-
-
-\subsection{Example Image}
-
-Example figure reference: Look at Figure~\ref{fig:unilogo_en} to see an image. Please use \texttt{pdf} images.
-
-\begin{figure}[h]
-	\centering
-	\includegraphics[width=0.5\linewidth]{Images/unilogo_en.eps}
-	\caption{Meaningful caption for this image, e.g., Logo of the University of Passau}
-	\label{fig:unilogo_en}
-\end{figure}
-
-
-\subsection{Example Table}
-
-Table~\ref{tab:cars} shows a simple table\footnote{Check \url{https://en.wikibooks.org/wiki/LaTeX/Tables} on syntax}
-
-\begin{table}[h]
-	\centering
-	\begin{tabular}{lr}
-		\textbf{Make} & \textbf{Color} \\
-		\hline
-		VW& black \\
-		BMW& silver 
-	\end{tabular}
-	\caption{Meaningful caption for this table, e.g., Sample dataset.}
-	\label{tab:cars}
-\end{table}
-
-
-
-
-\section{Research Questions}
-	\label{sec:reserach_questions}
-
-	Specify/define and explain in detail at least 3 research questions related to your master thesis. 
-
-	\begin{enumerate}[a)]
-		\item
-		\item
-		\item
-	\end{enumerate}
-
-\section{Preliminary Structure of the Master Thesis}
-Explain the preliminary structure of your thesis.
-\begin{enumerate}[1.]
-	\item Introduction
-	\item Background
-	\item \ldots
-\end{enumerate}
-
-
+\section{ComE with Bayesian Gaussian Mixture Model}
 
 
 
