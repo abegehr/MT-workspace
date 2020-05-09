@@ -48,6 +48,7 @@ The loop is closed by accounting for node embeddings likelihood in the GMM when 
 While Gaussian Mixture Models and Expectation Maximization have proved of great utility in clustering, GMMs have some drawbacks. Namely, when implementing a GMM mit EM, the number of communities $K$ needs to be known at initialization. If $K$ is chosen badly with respect to the data, the GMM may not properly represent the underlying data and singularities may occur.
 
 \subsection{Advantage of Bayesian Gaussian Mixture Models}
+\label{subsec:BGMM_advantages}
 
 Bayesian Gaussian Mixture Models (BGMMs) and Variational Inference (VI) offer a solution to the issue of introducing the number of communities $K$ as a fixed parameter, by taking advantage of Bayesian methods.
 

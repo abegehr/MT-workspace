@@ -18,32 +18,21 @@ Original Reference: Zachary W. (1977). An information flow model for conflict an
 \end{figure}
 
 
-\section{ComE with GMM}
-\label{sec:results_ComE}
+\section{Application}
+\label{sec:results_application}
 
 ComE with community embeddings based on a Gaussian mixture model (GMM) is the original version of ComE as introduced by \citeauthor{ComE} in their \citeyear{ComE} pager \citetitle{ComE}.\cite{ComE} 
 
 
-\subsection{Application}
+\subsection{ComE with GMM}
 
 \citeauthor{ComE_GH} released an implementation of ComE in the GitHub repository \citetitle{ComE_GH} at \citeurl{ComE_GH}.\cite{ComE_GH} \citeauthor{ComE_GH}'s implementation \citetitle{ComE_GH} is used to generate community embeddings with GMM.
 
-\subsection{Result}
-
-
-
-\section{ComE with BGMM}
-\label{sec:results_ComE_BGMM}
+\subsection{ComE with BGMM}
 
 As described in section \ref{sec:ComE_BGMM}, using standard GMM introduces the main disadvantage of requiring a fixed number of communities $K$ to be defined at initialization. Instead of using a GMM for community embedding, a Bayesian Gaussian mixture model (BGMM) can be used. BGMMs utilize a tradeoff parameter to drop unused communities and can therefore adjust the number of communities downward. The effectivity of this solution shall be explored.
 
-
-\subsection{Application}
-
 To apply ComE's community embedding with BGMM instead of GMM, the original ComE source-code by \citetitle{ComE_GH} was forked and altered to utilize a BGMM for the community embedding and community detection steps. The BGMM implementation of ComE is available in the GitHub repository \citetitle{ComE_BGMM_GH} at \citeurl{ComE_BGMM_GH}.\cite{ComE_BGMM_GH}
-
-\subsection{Result}
-
 
 \section{Visual Comparison of Results}
 \label{sec:compare_results_vis}
@@ -51,6 +40,35 @@ To apply ComE's community embedding with BGMM instead of GMM, the original ComE 
 TODO
 
 \section{Hyper-Parameters}
-\label{sec:hyper-parameters}
+\label{sec:results_hyper-params}
 
-HERE: discuss hyper-parameters, esp. $K$, $K_{max}$ and weight\_concentration\_prior
+The following hyper-parameters were used for computing both ComE with GMM and BGMM results:
+
+\begin{lstlisting}[language=Python]
+number_walks = 10  # number of walks for each node
+walk_length = 80  # length of each walk
+representation_size = 2  # size of the embedding
+num_workers = 10  # number of thread
+num_iter = 1  # number of overall iteration
+reg_covar = 0.00001  # regularization coefficient to ensure positive covar
+batch_size = 50
+window_size = 10  # windows size used to compute the context embedding
+negative = 5  # number of negative sample.
+lr = 0.025  # learning rate
+alpha_betas = [(0.1, 0.1)]
+down_sampling = 0.0
+\end{lstlisting}
+
+As stated in section \ref{subsec:BGMM_advantages}, ComE with BGMM requires one additional hyper-parameter, the $weight\_concentration\_prior$, which determines the dirichlet concentration of each BGMM component to drop unused components. The following hyper-parameter is applied only for ComE with BGMM:
+
+\begin{lstlisting}[language=Python]
+weight_concentration_prior = 1e-5
+\end{lstlisting}
+
+In addition to the hyper-parameters listed above, the number of communities $K$ needs to be defined as a hyper-parameter. To compare results, multiple values for $K \in [2,3,4,15]$ will be tested and compared in section \ref{sec:results_results}.
+
+\section{Results}
+\label{sec:results_results}
+
+
+
