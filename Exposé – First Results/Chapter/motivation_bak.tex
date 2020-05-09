@@ -1,0 +1,115 @@
+\chapter{Motivation}
+\label{ch:motivation}
+
+% Do not delete this
+\pagenumbering{arabic}
+% 
+
+
+\section{Important}
+\label{sec:important}
+
+\subsection{Expos\'{e} Document Structure}
+
+"expose.tex" is the main LaTeX document. 
+Do not modify the style, the title page or any other format of the template. 
+
+It includes some "input" files based on the structure of the expose. You can add as many additional chapters as you need. 
+
+Also feel free to add any LaTeX packages necessary for your expos\'{e}. 
+
+Please note that there is another template for the final thesis which is available on request. 
+
+\subsection{Exploitation Rights}
+Please fill out the exploitation rights, sign it and bring it in. 
+
+\subsection{General requirements}
+\begin{itemize}
+	\item Explain the motivation and research questions of your master thesis in detail!
+	\item About 5-7 pages
+	\item Proper writing and references, e.g., this is a literature reference \cite{KEW11}. 
+	\item Images should be readable and in proper size
+\end{itemize}
+
+\subsection{\LaTeX and Biber Compilation}
+
+User Biber for literature references instead of bibtex. 
+
+To compile the \LaTeX document use \textbf{pdflatex} and \textbf{Biber}: 
+\begin{itemize}
+	\item \textbf{pdflatex expose.tex}
+	\item \textbf{biber expose.bcf}
+	\item \textbf{pdflatex expose.tex}
+\end{itemize}
+
+
+\section{Motivation}
+
+Your thesis should be motivated in this chapter. Also outline the research gap to existing work.  
+
+\subsection{Objective of the Master Thesis}
+
+Explain the objective of your master thesis and what outcome you will expect. 
+
+
+\subsection{Example Citation \& Symbol Reference}
+For symbols look at \cite{Sco17}. 
+
+
+
+\subsection{Example Image}
+
+Example figure reference: Look at Figure~\ref{fig:unilogo_en} to see an image. Please use \texttt{pdf} images.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.5\linewidth]{Images/unilogo_en.eps}
+	\caption{Meaningful caption for this image, e.g., Logo of the University of Passau}
+	\label{fig:unilogo_en}
+\end{figure}
+
+
+\subsection{Example Table}
+
+Table~\ref{tab:cars} shows a simple table\footnote{Check \url{https://en.wikibooks.org/wiki/LaTeX/Tables} on syntax}
+
+\begin{table}[h]
+	\centering
+	\begin{tabular}{lr}
+		\textbf{Make} & \textbf{Color} \\
+		\hline
+		VW& black \\
+		BMW& silver 
+	\end{tabular}
+	\caption{Meaningful caption for this table, e.g., Sample dataset.}
+	\label{tab:cars}
+\end{table}
+
+
+
+
+\section{Research Questions}
+	\label{sec:reserach_questions}
+
+	Specify/define and explain in detail at least 3 research questions related to your master thesis. 
+
+	\begin{enumerate}[a)]
+		\item
+		\item
+		\item
+	\end{enumerate}
+
+\section{Preliminary Structure of the Master Thesis}
+Explain the preliminary structure of your thesis.
+\begin{enumerate}[1.]
+	\item Introduction
+	\item Background
+	\item \ldots
+\end{enumerate}
+
+
+
+
+
+
+
