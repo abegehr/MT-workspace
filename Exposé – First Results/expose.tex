@@ -5,7 +5,7 @@
 %\usepackage{scrhack}
 \usepackage{finalthesis}
 \usepackage{fancyheadings}
-\usepackage[style=numeric, language=english, maxbibnames=99, mincitenames=2]{biblatex}
+\usepackage[style=numeric, backend=bibtex, language=english, maxbibnames=99, mincitenames=2]{biblatex}
 
 \usepackage{pdfsync}
 \usepackage[english]{babel}
@@ -36,6 +36,9 @@
 \usepackage[normalem]{ulem}
 
 \setstretch{1.15}
+
+
+\bibliography{literature}
 
 
 %
@@ -88,8 +91,7 @@
 
 
 \newpage
-
-\bibliography{literature}
+\printbibliography
 
 
 \end{document}
