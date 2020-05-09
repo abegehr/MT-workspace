@@ -82,7 +82,7 @@ For each $K \in [2,3,4,15]$ embeddings based on ComE with GMM and ComE with BGMM
 \label{sec:results_vis}
 
 \newcommand{\visresults}[2]{
-\begin{figure}[h]
+\begin{figure}[H]
 	\centering
 	\begin{subfigure}{.3\textwidth}
 		\centering
@@ -112,23 +112,32 @@ For each $K \in [2,3,4,15]$ embeddings based on ComE with GMM and ComE with BGMM
 \visresults{GMM}{2}
 \visresults{BGMM}{2}
 
+The intended number of communities is 2. Setting $K=2$ leads to similar results for both using a GMM and a BGMM for community detection and embedding. Although, the labels are inverted and the separation between both community assignments is slightly different, the overall community assignment and structure isex similar.
+
 \subsubsection{$K=3$:}
 
 \visresults{GMM}{3}
 \visresults{BGMM}{3}
+
+Choosing $K=3$ leads to worse results when using a GMM in comparison to the BGMM. The GMM utilizes the 3 components, while the BGMM is able to drop the unnecessary third component and utilize only the necessary two components.
 
 \subsubsection{$K=4$:}
 
 \visresults{GMM}{4}
 \visresults{BGMM}{4}
 
+With $K=4$ the quality of embeddings based on the GMM further declines. The GMM utilizes all 4 communities. The result obtained by the BGMM also declines. The BGMM utilizes 3 communities.
+
 \subsubsection{$K=15$:}
 
 \visresults{GMM}{15}
 \visresults{BGMM}{15}
 
+Providing $K=15$ at initialization further underlines the potential advantage of BGMM over GMM. The GMM utilizes all 15 communities. It can easily be seen, that in this dataset of 34 nodes, no 15 communities are necessary for proper representation. The BGMM achieves a visually comparable quality to results at $K=2$ and $K=3$ by only utilizing 2 of the maximum 15 communities for representation.
 
 
+\subsection{Conclusion}
 
+From the visual comparison of embedding the Karate Club graph into two dimensional euclidean space with ComE with GMM and ComE with BGMM, the hypothesized advantage of BGMM over GMM for unknown number of communities $K$ when embedding with ComE becomes clearer. The exemplary observed advantage will be explored further under varying conditions and quantified in next steps.
 
 
