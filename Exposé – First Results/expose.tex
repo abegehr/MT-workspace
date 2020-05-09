@@ -2,14 +2,13 @@
 
 \documentclass[11pt,fleqn,a4paper,headsepline, numbers=noenddot,bibliography=totoc,oneside, version=first,listof=totoc,ngerman,english]{scrreprt}
 
-\usepackage{scrhack}
+%\usepackage{scrhack}
 \usepackage{finalthesis}
 \usepackage{fancyheadings}
-\usepackage[style=alphabetic,language=english, maxbibnames=99, mincitenames=2]{biblatex}
+\usepackage[style=numeric, language=english, maxbibnames=99, mincitenames=2]{biblatex}
 
 \usepackage{pdfsync}
-%\usepackage{ngerman,english}
-\usepackage[ngerman,english]{babel}
+\usepackage[english]{babel}
 \usepackage[utf8]{inputenc}
 \usepackage{graphicx}
 
@@ -38,65 +37,11 @@
 
 \setstretch{1.15}
 
-\usepackage{listings}
-\lstset{language=}
-\lstset{basicstyle=\ttfamily}
-\lstdefinelanguage{PSQL}[]{SQL}{
-   morekeywords={PREFERRING}
-   sensitive=true,% DJ
-   morecomment=[l]--,%
-   morecomment=[s]{/*}{*/},%
-   morestring=[d]',%
-   morestring=[d]"%
-}[keywords,comments,strings]%
-
 % better bibliography (biblatex style)
 % use biber to compile
-\usepackage[autostyle,english=american,german=quotes]{csquotes}
+%\usepackage[autostyle,english=american]{csquotes}
 \addbibresource{literature.bib}
 
-\newcommand{\pareto}{\otimes}
-\newcommand{\prio}{~\&~}
-\newcommand{\indiff}[3]{#1\ \|_{#2}\ #3}
-\newcommand{\antichain}[1]{#1^\leftrightarrow}
-
-%\newtheorem{definition}{Definition}
-\newtheorem{theorem}{Theorem}
-\newtheorem{corollary}{Corollary}
-\newtheorem*{theoremproof}{Proof}
-\newtheorem{lemma}{Lemma}
-\newtheorem*{lemmaproof}{Proof}
-\newtheorem{example}{Example}
-\newtheorem{def_internal}{Definition}
-\newenvironment{definition}[1]{
-  \begin{def_internal}{\textbf{#1}\\}
-}{ 
-  \hfill $\Box$
-  \end{def_internal}
-}
-
-\renewcommand{\algorithmiccomment}[1]{$\rhd$ #1 \hfill}
-\renewcommand{\labelenumi}{\alph{enumi})}
-\renewcommand{\algorithmiccomment}[1]{//#1 }
-
-\renewcommand{\sectfont}{\rmfamily\bfseries}
-\renewcommand{\topmargin}{0mm}
-\renewcommand{\textheight}{222mm}
-%\renewcommand{\textwidth}{152mm}
-%\renewcommand{\evensidemargin}{-2mm}
-%\renewcommand{\oddsidemargin}{29mm}
-%\setlength{\oddsidemargin}{1.8cm}
-
-\setcounter{topnumber}{3}
-%\renewcommand{\baselinestretch}{1.09}
-
-\setlength{\mathindent}{0.5cm}
-\setlength{\parindent}{0cm}
-\setlength{\parskip}{1.2ex plus0.5ex minus0.2ex}
-\setcounter{secnumdepth}{5}
-
-\setcounter{tocdepth}{5}
-\renewcommand{\textfraction}{0.0}
 
 %
 % Kopfzeile
@@ -145,9 +90,6 @@
 \input{Chapter/motivation_bak.tex}
 \input{Chapter/evaluation.tex}
 \input{Chapter/time_schedule.tex}
-
-%\bibliographystyle{gerabbrv}
-%\bibliography{literature}
 
 
 \newpage
