@@ -2,7 +2,6 @@
 %title page for final thesis 
 
 \NeedsTeXFormat{LaTeX2e}
-\usepackage{wappen_up}
 
 \newcommand\fttoday{\number\day .\space\ifcase\month\or
   Januar\or Februar\or M\"arz\or April\or Mai\or Juni\or
@@ -38,13 +37,10 @@
 
    %\vskip 5em%
 %  {\font\wappen=crz scaled 830 \wappen ROMUNHSG0}%
-\ifx\pdfoutput\undefined%
-  \vskip 2em%
-    \uniwappen%
-\else%
-    \vskip1cm%
-    \includegraphics[height=6cm]{Images/unilogo_en}%
-\fi%
+\vskip1cm%
+\includegraphics[height=6cm]{Images/unilogo_en}%
+
+%
   \vskip 3em%
   \begin{minipage}[c]{12cm}%
   \begin{center}%
