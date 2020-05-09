@@ -29,16 +29,25 @@ The GMM acts as the Community Embedding and is optimized by applying Expectation
 
 \subsection{Closed Loop}
 
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.6\textwidth]{Images/ComE/closed_loop.png}
+	\caption{Karate Club circular relationship graph \cite{KarateClubDS}}
+	\label{fig:come/closed_loop}
+\end{figure}
+
 The loop is closed by accounting for node embeddings likelihood in the GMM when determining next iteration node embeddings.
+
+
 
 \section{ComE with Bayesian Gaussian Mixture Models}
 \label{sec:ComE_BGMM}
 
-\subsection{Motivation}
+\subsection{Drawback of Standard Gaussian Mixture Models}
 
 While Gaussian Mixture Models and Expectation Maximization have proved of great utility in clustering, GMMs have some drawbacks. Namely, when implementing a GMM mit EM, the number of communities $K$ needs to be known at initialization. If $K$ is chosen badly with respect to the data, the GMM may not properly represent the underlying data and singularities may occur.
 
-\subsection{Bayesian Gaussian Mixture Models}
+\subsection{Advantage of Bayesian Gaussian Mixture Models}
 
 Bayesian Gaussian Mixture Models (BGMMs) and Variational Inference (VI) offer a solution to the issue of introducing the number of communities $K$ as a fixed parameter, by taking advantage of Bayesian methods.
 

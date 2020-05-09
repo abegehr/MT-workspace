@@ -14,20 +14,36 @@ Original Reference: Zachary W. (1977). An information flow model for conflict an
 	\centering
 	\includegraphics[width=0.6\textwidth]{Images/karateclub/circular_relationship_graph.png}
 	\caption{Karate Club circular relationship graph \cite{KarateClubDS}}
-	\label{fig:karateclub.circular_relationship_graph}
+	\label{fig:karateclub/circular_relationship_graph}
 \end{figure}
 
 
-\section{Applying ComE with GMM}
-\label{sec:ComE_apply}
+\section{ComE with GMM}
+\label{sec:results_ComE}
 
-ComE with community embeddings based on a Gaussian mixture model (GMM) is the original version of ComE as introduced by \citeauthor{ComE} in their \citeyear{ComE} pager \citetitle{ComE}. \citeauthor{ComE_GH} released an implementation of ComE in the GitHub repository \citetitle{ComE_GH} at \citeurl{ComE_GH}.\cite{ComE_GH} \citeauthor{ComE_GH}'s implementation \citetitle{ComE_GH} was used to generate community embeddings with GMM.
+ComE with community embeddings based on a Gaussian mixture model (GMM) is the original version of ComE as introduced by \citeauthor{ComE} in their \citeyear{ComE} pager \citetitle{ComE}.\cite{ComE} 
 
 
-\section{Applying ComE with BGMM}
-\label{sec:ComE_BGMM_apply}
+\subsection{Application}
 
-For exploring community embeddings based on a Bayesian Gaussian mixture model (BGMM) a the original ComE source-code by \citetitle{ComE_GH} was forked and altered to utilize a BGMM for the community embedding and community detection steps. The BGMM implementation of ComE is available in the GitHub repository \citetitle{ComE_BGMM_GH} at \citeurl{ComE_BGMM_GH}.\cite{ComE_BGMM_GH}
+\citeauthor{ComE_GH} released an implementation of ComE in the GitHub repository \citetitle{ComE_GH} at \citeurl{ComE_GH}.\cite{ComE_GH} \citeauthor{ComE_GH}'s implementation \citetitle{ComE_GH} is used to generate community embeddings with GMM.
+
+\subsection{Result}
+
+
+
+\section{ComE with BGMM}
+\label{sec:results_ComE_BGMM}
+
+As described in section \ref{sec:ComE_BGMM}, using standard GMM introduces the main disadvantage of requiring a fixed number of communities $K$ to be defined at initialization. Instead of using a GMM for community embedding, a Bayesian Gaussian mixture model (BGMM) can be used. BGMMs utilize a tradeoff parameter to drop unused communities and can therefore adjust the number of communities downward. The effectivity of this solution shall be explored.
+
+
+\subsection{Application}
+
+To apply ComE's community embedding with BGMM instead of GMM, the original ComE source-code by \citetitle{ComE_GH} was forked and altered to utilize a BGMM for the community embedding and community detection steps. The BGMM implementation of ComE is available in the GitHub repository \citetitle{ComE_BGMM_GH} at \citeurl{ComE_BGMM_GH}.\cite{ComE_BGMM_GH}
+
+\subsection{Result}
+
 
 \section{Visual Comparison of Results}
 \label{sec:compare_results_vis}
