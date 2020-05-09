@@ -59,7 +59,7 @@ alpha_betas = [(0.1, 0.1)]
 down_sampling = 0.0
 \end{lstlisting}
 
-As stated in section \ref{subsec:BGMM_advantages}, ComE with BGMM requires one additional hyper-parameter, the $weight\_concentration\_prior$, which determines the dirichlet concentration of each BGMM component to drop unused components. The following hyper-parameter is applied only for ComE with BGMM:
+As stated in section \ref{subsec:BGMM_advantages}, ComE with BGMM requires one additional hyper-parameter, the $weight\_concentration\_prior$, which determines the Dirichlet concentration of each BGMM component to drop unused components. The following hyper-parameter is applied only for ComE with BGMM:
 
 \begin{lstlisting}[language=Python]
 weight_concentration_prior = 1e-5
@@ -69,6 +69,66 @@ In addition to the hyper-parameters listed above, the number of communities $K$ 
 
 \section{Results}
 \label{sec:results_results}
+
+For each $K \in [2,3,4,15]$ embeddings based on ComE with GMM and ComE with BGMM are computed. Each combination of a $K$ and choice of mixture model for community detection and embedding, three charts are obtained:
+
+\begin{enumerate}
+  \item Graph: Nodes positioned using the Fruchterman-Reingold force-directed (spring) algorithm and colored by community assignment.
+  \item Embeddings: obtained node and community embeddings. Communities are displayed as ellipses representing the underlying Gaussian component. Nodes are displayed as points colored by the community assignment.
+  \item Weights: bar chart of weight for each community.
+\end{enumerate}
+
+\subsection{Visualizations}
+\label{sec:results_vis}
+
+\newcommand{\visresults}[2]{
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}{.3\textwidth}
+		\centering
+		\includegraphics[width=1\linewidth]{Images/results/#1/graph_#2.png}
+		\caption{Graph}
+	\end{subfigure}%
+	%
+	\begin{subfigure}{.3\textwidth}
+		\centering
+		\includegraphics[width=1\linewidth]{Images/results/#1/embeddings_#2.png}
+		\caption{Embeddings}
+	\end{subfigure}%
+	%
+	\begin{subfigure}{.3\textwidth}
+		\centering
+		\includegraphics[width=1\linewidth]{Images/results/#1/weights_#2.png}
+		\caption{Weights}
+	\end{subfigure}%
+	%
+	\caption{ComE with #1, $K=#2$}
+	\label{fig:results/#1/#2}
+\end{figure}
+}
+
+\subsubsection{$K=2$:}
+
+\visresults{GMM}{2}
+\visresults{BGMM}{2}
+
+\subsubsection{$K=3$:}
+
+\visresults{GMM}{3}
+\visresults{BGMM}{3}
+
+\subsubsection{$K=4$:}
+
+\visresults{GMM}{4}
+\visresults{BGMM}{4}
+
+\subsubsection{$K=15$:}
+
+\visresults{GMM}{15}
+\visresults{BGMM}{15}
+
+
+
 
 
 
