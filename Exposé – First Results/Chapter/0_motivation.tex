@@ -13,30 +13,30 @@
 
 ComE consists of three parts: node embedding, community detection, and community embedding.
 
-\citeauthor{ComE} indicated a closed loop relationship between node embedding, community detection, and community embedding. The closed loop is exploited in an iterative algorithm optimising the graph embedding.
+\citeauthor{ComE} indicated a closed-loop relationship between node embedding, community detection, and community embedding. The closed-loop is exploited in an iterative algorithm optimizing the graph embedding.
 
 \subsection{Node Embedding}
 
-Node Embeddings are computed from random walks and Node2Vec.
+Random walks and Node2Vec generate node embeddings.
 
 \subsection{Community Detection}
 
-Community Detection is done by evaluating node embeddings against a Gaussian Mixture Model (GMM).
+A Gaussian Mixture Model (GMM) evaluates node embeddings and produces community detections.
 
 \subsection{Community Embedding}
 
-The GMM acts as the Community Embedding and is optimized by applying Expectation Maximization (EM).
+The GMM acts as the Community Embedding and is optimized by applying Expectation-Maximization (EM).
 
 \subsection{Closed Loop}
 
 \begin{figure}[h]
-	\centering
-	\includegraphics[width=0.6\textwidth]{Images/ComE/closed_loop.png}
-	\caption{Karate Club circular relationship graph \cite{KarateClubDS}}
-	\label{fig:come/closed_loop}
+    \centering
+    \includegraphics[width=0.6\textwidth]{Images/ComE/closed_loop.png}
+    \caption{Karate Club circular relationship graph \cite{KarateClubDS}}
+    \label{fig:come/closed_loop}
 \end{figure}
 
-The loop is closed by accounting for node embeddings likelihood in the GMM when determining next iteration node embeddings.
+The loop is closed by accounting for node embeddings likelihood in the GMM when determining the next iteration node embeddings.
 
 
 
@@ -45,7 +45,7 @@ The loop is closed by accounting for node embeddings likelihood in the GMM when 
 
 \subsection{Drawback of Standard Gaussian Mixture Models}
 
-While Gaussian Mixture Models and Expectation Maximization have proved of great utility in clustering, GMMs have some drawbacks. Namely, when implementing a GMM mit EM, the number of communities $K$ needs to be known at initialization. If $K$ is chosen badly with respect to the data, the GMM may not properly represent the underlying data and singularities may occur.
+While Gaussian Mixture Models and Expectation Maximization have proved of great utility in clustering, GMMs have some drawbacks. Namely, when implementing a GMM with EM, the number of communities $K$ needs to be known at initialization. If $K$ is poorly chosen with respect to the data, the GMM may not correctly represent the underlying data, and singularities may occur.
 
 \subsection{Advantage of Bayesian Gaussian Mixture Models}
 \label{subsec:BGMM_advantages}
@@ -56,4 +56,4 @@ A BGMM with VI tends to utilize some components heavily while eliminating other 
 
 \subsection{BGMM for ComE – Outlook}
 
-This paper explores how a BGMM with VI can be utilized in ComE by replacing the GMM and EM for community detection and community embedding. A version of ComE was implemented using a BGMM and VI for community detection and embedding. The BGMM-based version of ComE is referenced as ComE\_BGMM. Results of ComE with a BGMM and VI are compared and evaluated to results of the original ComE based on GMM and EM. The mathematical theory and implications of utilizing a BGMM with VI instead of a GMM with EM will be detailed out in later work.
+This paper explores how a BGMM with VI effects ComE by replacing the GMM with EM for community detection and community embedding. A version of ComE was implemented using a BGMM and VI for community detection and embedding. The BGMM-based version of ComE is referenced as ComE\_BGMM. Results of ComE with a BGMM and VI are compared and evaluated to the results of the original ComE based on GMM and EM. The mathematical theory and implications of utilizing a BGMM with VI instead of a GMM with EM will be detailed out in later work.
