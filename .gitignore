@@ -1,1 +1,10 @@
+### Manual ###
+
+# macOS
 .DS_STORE
+
+# TexPad
+.texpadtmp
+
+# iCloud
+*.icloud
