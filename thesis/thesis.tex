@@ -1,0 +1,98 @@
+\documentclass[11pt,fleqn,a4paper,headsepline, numbers=noenddot,bibliography=totoc,oneside, version=first,listof=totoc,ngerman,english]{scrreprt}
+
+\usepackage{scrhack}
+\usepackage{finalthesis}
+\usepackage{fancyheadings}
+\usepackage[style=numeric, backend=bibtex, language=english, maxbibnames=99, mincitenames=2]{biblatex}
+
+\usepackage{pdfsync}
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+
+\usepackage[all]{xy}
+\usepackage{a4wide}
+\usepackage{longtable,multicol}
+\usepackage{eurosym}
+\usepackage{alltt}
+\usepackage{float}
+\usepackage[small, bf]{caption}
+\usepackage{subcaption}
+\usepackage{helvet}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage[active]{srcltx}
+\usepackage{cancel}
+\usepackage{eepic}
+\usepackage{epic}
+\usepackage{enumerate}
+\usepackage{color}
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm} 
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[normalem]{ulem}
+\usepackage{listings}
+
+\setstretch{1.15}
+
+
+\bibliography{literature}
+
+
+%
+% Kopfzeile
+%
+\pagestyle{fancyplain}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
+\lhead[\fancyplain{}{\bfseries\thepage}]
+ {\fancyplain{}{\bfseries\rightmark}}
+\rhead[\fancyplain{}{\bfseries\leftmark}]
+ {\fancyplain{}{\bfseries\thepage}}
+\cfoot{\fancyplain{\bfseries\thepage}{}}
+
+%
+
+
+
+\begin{document}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Modify this
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Bachelor or Master thesis
+\ftgrad{Master Thesis}
+% title
+\fttitle{Community Embeddings with Bayesian Gaussian Mixture Model and Variational Inference} 
+% Author
+\ftauthor{Anton Irmfried Norbert Begehr} 
+\ftbetreuer{Olga A. Tsukanova}
+\ftdate{\today}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\makefttitle
+
+
+\pagenumbering{roman}
+
+
+\tableofcontents
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{Chapter/0_motivation.tex} 
+\input{Chapter/1_first_results.tex}
+
+
+\newpage
+\printbibliography
+
+
+\end{document}
