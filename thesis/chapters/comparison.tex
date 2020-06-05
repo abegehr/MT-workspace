@@ -36,11 +36,6 @@ As described in section \ref{sec:ComE_BGMM}, using standard GMM introduces the m
 
 The original ComE source-code by \citetitle{ComE_GH} was forked and altered to utilize a BGMM for the community embedding and community detection steps. The BGMM implementation of ComE is available in the GitHub repository \citetitle{ComE_BGMM_GH} at \citeurl{ComE_BGMM_GH}.\cite{ComE_BGMM_GH}
 
-\section{Visual Comparison of Results}
-\label{sec:compare_results_vis}
-
-TODO
-
 \section{Hyper-Parameters}
 \label{sec:results_hyper-params}
 
@@ -80,9 +75,6 @@ For each $K \in [2,3,4,15]$ embeddings based on ComE with GMM and ComE with BGMM
   \item Weights: bar chart of weight for each community.
 \end{enumerate}
 
-\subsection{Visualizations}
-\label{sec:results_vis}
-
 \newcommand{\visresults}[2]{
 \begin{figure}[H]
     \centering
@@ -109,28 +101,32 @@ For each $K \in [2,3,4,15]$ embeddings based on ComE with GMM and ComE with BGMM
 \end{figure}
 }
 
-\subsubsection{$K=2$:}
+\subsection{$K=2$}
+\label{sec:results_k2}
 
 \visresults{GMM}{2}
 \visresults{BGMM}{2}
 
 The intended number of communities is two. Setting $K=2$ leads to similar results for both using a GMM and a BGMM for community detection and embedding. Although the labels are inverted, and the separation between both community assignments is slightly different, the overall community assignment and structure are similar.
 
-\subsubsection{$K=3$:}
+\subsection{$K=3$}
+\label{sec:results_k3}
 
 \visresults{GMM}{3}
 \visresults{BGMM}{3}
 
 Choosing $K=3$ leads to worse results when using a GMM in comparison to the BGMM. The GMM utilizes the three components, while the BGMM drops the unnecessary third component and utilizes only the two necessary components.
 
-\subsubsection{$K=4$:}
+\subsection{$K=4$}
+\label{sec:results_k4}
 
 \visresults{GMM}{4}
 \visresults{BGMM}{4}
 
 With $K=4$, the quality of embeddings based on the GMM further declines. The GMM utilizes all four communities. The result obtained by the BGMM also declines. The BGMM utilizes three communities.
 
-\subsubsection{$K=15$:}
+\subsection{$K=15$}
+\label{sec:results_k15}
 
 \visresults{GMM}{15}
 \visresults{BGMM}{15}
@@ -138,8 +134,9 @@ With $K=4$, the quality of embeddings based on the GMM further declines. The GMM
 Providing $K=15$ at initialization further underlines the potential advantage of BGMM over GMM. The GMM utilizes all 15 communities. It is clear that in this dataset of 34 nodes, no 15 communities are necessary for proper representation. The BGMM achieves a visually comparable quality to results at $K=2$ and $K=3$ by only utilizing 2 of the maximum 15 communities for representation.
 
 
-\subsection{Conclusion}
+\section{Conclusion}
+\label{sec:comparison_conclusion}
 
-From the visual comparison of embedding the Karate Club graph into two-dimensional euclidean space with ComE with GMM and ComE with BGMM, the hypothesized advantage of BGMM over GMM for unknown numbers of communities $K$ when embedding with ComE becomes clearer. The exemplary observed advantage will be explored further under varying conditions and quantified in the next steps.
+From the visual comparison of embedding the Karate Club graph into two-dimensional euclidean space with ComE with GMM and ComE with BGMM, the hypothesized advantage of BGMM over GMM for unknown numbers of communities $K$ when embedding with ComE becomes clear. The exemplary observed advantage will be explored further under varying conditions and quantified in the next steps.
 
 
