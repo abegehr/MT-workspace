@@ -54,45 +54,45 @@
  {\fancyplain{}{\bfseries\thepage}}
 \cfoot{\fancyplain{\bfseries\thepage}{}}
 
-%
-
-
 
 \begin{document}
 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Modify this
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-% Bachelor or Master thesis
+%%% Cover
 \ftgrad{Master Thesis}
-% title
 \fttitle{Community Embeddings with Bayesian Gaussian Mixture Model and Variational Inference} 
-% Author
 \ftauthor{Anton Irmfried Norbert Begehr} 
 \ftbetreuer{Olga A. Tsukanova}
 \ftdate{\today}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-
 \makefttitle
-
-
 \pagenumbering{roman}
 
+%%% Thesis Question
+\begin{center}
+	\topskip0pt
+	\vspace*{\fill}
+	
+	\text{\huge Question}\\[0.6em]
+	How does utilizing a Bayesian Gaussian Mixture Model with Variational Inference instead of a Gaussian Mixture Model with Expectation Maximization influence Community Embedding performance?
+	
+	\vskip 3em
+	
+	\text{\huge Hypothesis}\\[0.6em]
+	Utilizing a Bayesian Gaussian Mixture Model with Variational Inference for ComE's Community Embeddings instead of a Gaussian Mixture model with Expectation Maximization can improve performance under certain conditions. 
+	
+	\vspace*{\fill}
+\end{center}
 
+%%% ToC
 \tableofcontents
 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% Chapters
+\pagenumbering{arabic}
 \input{chapters/0_motivation.tex}
 \input{chapters/1_first_results.tex}
 
-
+%%% Bibliography
 \newpage
 \printbibliography
-
 
 \end{document}
