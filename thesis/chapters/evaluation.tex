@@ -101,10 +101,17 @@ ks = [5]  # number of communities to initialize the GMM/BGMM with
 \end{lstlisting} %TODO write in table with latin letters for param-names
 
 
+\citeauthor{ComE} state to achieve a NMI of over $0.7$ using their ComE algorithm with GMM and EM as well as the knowledge that the DBLP dataset has 5 classes ($K=5$).\cite{ComE}
+
+Using the derivation of ComE with BGMM,\cite{ComE_BGMM_GH} a NMI of $0.X$ was achieved using the hyper-parameters above and a weight concentration prior of $1e-5$.
+
+It is to be expected that ComE with BGMM will outperform ComE with GMM when $K \neq 5$ because of the hypothesis stated in section \ref{ch:motivation}.
+
+// evaluation of ComE GMM vs BGMM on $K \neq 5$. %TODO
+
 \section{Comparison}
 
-//Comparison of results over all datasets
-%TODO
+//Comparison of results over all datasets %TODO
 
 
 
