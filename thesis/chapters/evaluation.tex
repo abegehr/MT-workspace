@@ -35,14 +35,34 @@ The following table is copied from the original \citeyear{ComE} paper \citetitle
 
 \section{Evaluation Metrics}
 
-The results are evaluated on Macro-F1, Micro-F1, Conductance, and NMI where applicable. Convergence and Efficiency are considered as meta-metrics.
+The resulting community embeddings are evaluated based on proven metrics.
 
-TODO: which metric for community detection and which for node classification?
+For the task of \textit{community detection}, the resulting community embeddings are evaluated with Conductance and Normalized Mutual Information (NMI).
 
+\begin{itemize}
+  \item Conductance: fraction of total edge volume that points outside the community.\cite{DBLP:journals/corr/abs-1205-6233}
+  \item Normalized Mutual Information (NMI): normalization of the mutual information (MI) score between 0 (no mutual information) and 1 (perfect correlation). Mutual information is independent of the absolute values of the labels and considers only information content.\cite{scikit-learn}
+\end{itemize}
+
+For the task of \textit{node classification}, the resulting node embeddings are evaluated with Macro- and Micro-F1.
+
+\begin{itemize}
+  \item Micro-F1: weighted average of the precision and recall, where an F1 score reaches its best value at 1 and worst score at 0. Micro denotes that metrics are calculated globally.\cite{scikit-learn}
+  \item Macro-F1: weighted average of the precision and recall, where an F1 score reaches its best value at 1 and worst score at 0. Macro denotes that metric are calculated for each label and the unweighted mean is used.\cite{scikit-learn}
+\end{itemize}
+
+Convergence and Efficiency are considered as meta-metrics.
+
+
+\section{Hyper-Parameters}
+
+For best comparability, this paper's evaluation utilizes the same hyper-parameters as the original ComE paper by \citeauthor{ComE}.\cite{ComE}
+
+%TODO more detail on hyper-parameters
 
 \section{Results by Dataset}
 
-TODO: do one of the following
+%TODO do one of the following
 
 \subsection{Blog Catalog}
 
