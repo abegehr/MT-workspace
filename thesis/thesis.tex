@@ -1,0 +1,104 @@
+\documentclass[11pt,fleqn,a4paper,headsepline, numbers=noenddot,bibliography=totoc,oneside, version=first,listof=totoc,ngerman,english]{scrreprt}
+
+\usepackage{scrhack}
+\usepackage{finalthesis}
+\usepackage{fancyheadings}
+\usepackage[style=numeric, backend=bibtex, language=english, maxbibnames=99, mincitenames=2]{biblatex}
+
+\usepackage{pdfsync}
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+
+\usepackage[all]{xy}
+\usepackage{a4wide}
+\usepackage{longtable,multicol}
+\usepackage{eurosym}
+\usepackage{alltt}
+\usepackage{float}
+\usepackage[small, bf]{caption}
+\usepackage{subcaption}
+\usepackage{helvet}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage[active]{srcltx}
+\usepackage{cancel}
+\usepackage{eepic}
+\usepackage{epic}
+\usepackage{enumerate}
+\usepackage{color}
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm} 
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[normalem]{ulem}
+\usepackage{listings}
+\usepackage{csquotes}
+
+\setstretch{1.15}
+
+
+\bibliography{literature}
+
+
+%
+% Kopfzeile
+%
+\pagestyle{fancyplain}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
+\lhead[\fancyplain{}{\bfseries\thepage}]
+ {\fancyplain{}{\bfseries\rightmark}}
+\rhead[\fancyplain{}{\bfseries\leftmark}]
+ {\fancyplain{}{\bfseries\thepage}}
+\cfoot{\fancyplain{\bfseries\thepage}{}}
+
+
+\begin{document}
+
+%%% Cover
+\ftgrad{Master Thesis}
+\fttitle{Community Embeddings with Bayesian Gaussian Mixture Model and Variational Inference} 
+\ftauthor{Anton Irmfried Norbert Begehr} 
+\ftbetreuer{Olga A. Tsukanova}
+\ftdate{\today}
+
+\makefttitle
+\pagenumbering{roman}
+
+%%% Thesis Question
+\begin{center}
+	\topskip0pt
+	\vspace*{\fill}
+	
+	\text{\huge Question}\\[0.6em]
+	Under which circumstances does a Bayesian Gaussian Mixture Model with Variational Inference instead of a Gaussian Mixture Model with Expectation Maximization improve Community Embeddings?
+	
+	\vskip 3em
+	
+	\text{\huge Hypothesis}\\[0.6em]
+	Utilizing a Bayesian Gaussian Mixture Model with Variational Inference for ComE's Community Embeddings instead of a Gaussian Mixture model with Expectation Maximization can improve performance under certain conditions. 
+	
+	\vspace*{\fill}
+\end{center}
+
+%%% ToC
+\tableofcontents
+
+%%% Chapters
+\pagenumbering{arabic}
+\input{chapters/motivation.tex} % 2/10
+\input{chapters/comparison.tex} % 7/10
+\input{chapters/evaluation.tex} % 0/10
+\input{chapters/theory.tex} % 0/10
+\input{chapters/application.tex} % 0/10
+\input{chapters/implementation.tex} % 0/10
+\input{chapters/conclusion.tex} % 0/10
+
+%%% Bibliography
+\newpage
+\printbibliography
+
+\end{document}
