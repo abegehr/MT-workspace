@@ -81,7 +81,24 @@ For best comparability, this paper's evaluation utilizes the same hyper-paramete
 \subsection{DBLP}
 \label{ssec:eval_DBLP}
 
-%TODO
+The following hyper-parameters were used:
+
+\begin{lstlisting}[language=Python]
+number_walks = 10  # γ: number of walks for each node
+walk_length = 80  # l: length of each walk
+representation_size = 128  # size of the embedding
+num_workers = 10  # number of thread
+num_iter = 2  # number of overall iteration
+reg_covar = 0.00001  # regularization coefficient to ensure positive covar
+batch_size = 50
+window_size = 10  # ζ: windows size used to compute the context embedding
+negative = 5  # m: number of negative sample
+lr = 0.025  # learning rate
+alpha_betas = [(10, 5)]  # Trade-off parameter for context/community embedding
+down_sampling = 0.0
+weight_concentration_prior = 1e-5  # dirichlet concentration of each BGMM component to (de)activate components
+ks = [5]  # number of communities to initialize the GMM/BGMM with
+\end{lstlisting} %TODO write in table with latin letters for param-names
 
 
 \section{Comparison}
