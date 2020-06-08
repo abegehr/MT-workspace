@@ -6,3 +6,25 @@ In their original \citeyear{ComE} paper \citetitle{ComE}, \citeauthor{ComE} iden
 In this chapter ComE with BGMM and VI are quantitatively evaluated against standard ComE with GMM and EM on both community detection and node classification.
 
 The resulting community embeddings are evaluated on multiple quantitative metrics against multiple datasets.
+
+\section{Datasets}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{ c || c | c | c | c | p{9.8em} } 
+ dataset & node count & edge count & class count & labels per node & tasks \\
+ \hline
+ \hline
+ Blog Catalog & 10,312 & 333,983 & 39 & $\geq1$ & community detection, and node classification \\
+ \hline
+ Flickr & 80,513 & 5,899,882 & 195 & $\geq1$ & community detection, and node classification \\
+ \hline
+ Wikipedia & 4,777 & 184,812 & 40 & $\geq1$ & community detection, and node classification \\
+ \hline
+ DBLP & 13,184 & 48,018 & 5 & $1$ & graph visualization, community detection, and node classification \\
+ \hline
+ Karate Club & 34 & 78 & 2 & $\geq1$ & graph visualization \\
+\end{tabular}
+\caption{Table to test captions and labels}
+\label{table:1}
+\end{table}
