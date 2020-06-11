@@ -41,44 +41,44 @@ The original ComE source-code by \citetitle{ComE_GH} was forked and altered to u
 
 The following hyper-parameters were used for computing both ComE with GMM and BGMM results:
 
-\begin{table}[h!]
+\begin{table}[H]
 	\centering
-	\begin{tabular}{ l | p{12em} | c | r | r } 
-		 parameter & description & notation & value & applied to \\
+	\begin{tabular}{ l | c | r } 
+		 parameter & notation & value \\
 		 \hline
 		 \hline
-		 number\_walks & number of walks for each node & \gamma & 10 & GMM, BGMM \\
+		 number\_walks & $\gamma$ & 10 \\
 		 \hline
-		 walk\_length & length of each walk & \ell & 80 & GMM, BGMM \\
+		 walk\_length & $\ell$ & 80 \\
 		 \hline
-		 representation\_size & dimensionality of the embedding & \matcal{D} & 2 & GMM, BGMM \\
+		 representation\_size & $D$ & 2 \\
 		 \hline
-		 num\_workers & number of threads & \empty & 10 & GMM, BGMM \\
+		 num\_workers & \empty & 10 \\
 		 \hline
-		 num\_iter & number of overall iterations & \matcal{N} & 1 & GMM, BGMM \\
+		 num\_iter & $N$ & 1 \\
 		 \hline
-		 reg\_covar & regularization coefficient to ensure positive covariance & \empty & 0.00001 & GMM, BGMM \\
+		 reg\_covar & \empty & 0.00001 \\
 		 \hline
-		 batch\_size & size of the batch & \empty & 50 & GMM, BGMM \\
+		 batch\_size & \empty & 50 \\
 		 \hline
-		 window\_size & windows size used to compute the context embedding & \zeta & 10 & GMM, BGMM \\
+		 window\_size & $\zeta$ & 10 \\
 		 \hline
-		 negative & number of negative samples & \mathcal{m} & 5 & GMM, BGMM \\
+		 negative & $m$ & 5 \\
 		 \hline
-		 lr & learning rate & \empty & 0.025 & GMM, BGMM \\
+		 lr & \empty & 0.025 \\
 		 \hline
-		 alpha & Trade-off parameter for context embedding & \alpha & 0.1 & GMM, BGMM \\
+		 alpha & $\alpha$ & 0.1 \\
 		 \hline
-		 beta & Trade-off parameter for community embedding & \beta & 0.1 & GMM, BGMM \\
+		 beta & $\beta$ & 0.1 \\
 		 \hline
-		 down\_sampling & \empty & \empty & 0.0 & GMM, BGMM \\
+		 down\_sampling & \empty & 0.0 \\
 		 \hline
-		 concentration & BGMM weight concentration prior & \Gamma & $10^{-5}$ & BGMM \\
+		 concentration & $\Gamma$ & $10^{-5}$ \\
 		 \hline
-		 K & number of communities & \mathcal{K} & $[2,3,4,15]$ & GMM, BGMM \\
+		 k & $K$ & $[2,3,4,15]$ \\
 		 
 	\end{tabular}
-	\caption{Hyper-Parameters used for the DBLP dataset.}
+	\caption{Hyper-Parameters used for the Karateclub dataset. See table \ref{table:params_ComE} for descriptions of hyper-parameters.}
 	\label{table:params_DBLP}
 \end{table}
 
