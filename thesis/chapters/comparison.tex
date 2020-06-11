@@ -41,25 +41,51 @@ The original ComE source-code by \citetitle{ComE_GH} was forked and altered to u
 
 The following hyper-parameters were used for computing both ComE with GMM and BGMM results:
 
-\begin{lstlisting}[language=Python]
-number_walks = 10  # number of walks for each node
-walk_length = 80  # length of each walk
-representation_size = 2  # size of the embedding
-num_workers = 10  # number of thread
-num_iter = 1  # number of overall iteration
-reg_covar = 0.00001  # regularization coefficient to ensure positive covar
-batch_size = 50
-window_size = 10  # windows size used to compute the context embedding
-negative = 5  # number of negative sample.
-lr = 0.025  # learning rate
-alpha_betas = [(0.1, 0.1)]
-down_sampling = 0.0
-\end{lstlisting} %TODO write in table with latin letters for param-names
+\begin{table}[h!]
+	\centering
+	\begin{tabular}{ l | p{12em} | c | r | r } 
+		 parameter & description & notation & value & applied to \\
+		 \hline
+		 \hline
+		 number\_walks & number of walks for each node & \gamma & 10 & GMM, BGMM \\
+		 \hline
+		 walk\_length & length of each walk & \ell & 80 & GMM, BGMM \\
+		 \hline
+		 representation\_size & dimensionality of the embedding & \matcal{D} & 2 & GMM, BGMM \\
+		 \hline
+		 num\_workers & number of threads & \empty & 10 & GMM, BGMM \\
+		 \hline
+		 num\_iter & number of overall iterations & \matcal{N} & 1 & GMM, BGMM \\
+		 \hline
+		 reg\_covar & regularization coefficient to ensure positive covariance & \empty & 0.00001 & GMM, BGMM \\
+		 \hline
+		 batch\_size & size of the batch & \empty & 50 & GMM, BGMM \\
+		 \hline
+		 window\_size & windows size used to compute the context embedding & \zeta & 10 & GMM, BGMM \\
+		 \hline
+		 negative & number of negative samples & \mathcal{m} & 5 & GMM, BGMM \\
+		 \hline
+		 lr & learning rate & \empty & 0.025 & GMM, BGMM \\
+		 \hline
+		 alpha & Trade-off parameter for context embedding & \alpha & 0.1 & GMM, BGMM \\
+		 \hline
+		 beta & Trade-off parameter for community embedding & \beta & 0.1 & GMM, BGMM \\
+		 \hline
+		 down\_sampling & \empty & \empty & 0.0 & GMM, BGMM \\
+		 \hline
+		 concentration & BGMM weight concentration prior & \Gamma & $10^{-5}$ & BGMM \\
+		 \hline
+		 K & number of communities & \mathcal{K} & $[2,3,4,15]$ & GMM, BGMM \\
+		 
+	\end{tabular}
+	\caption{Hyper-Parameters used for the DBLP dataset.}
+	\label{table:params_DBLP}
+\end{table}
 
 As stated in section \ref{subsec:BGMM_advantages}, ComE with BGMM requires one additional hyper-parameter, the $weight\_concentration\_prior$, which determines the Dirichlet concentration of each BGMM component to drop unused components. The following hyper-parameter is applied only for ComE with BGMM:
 
 \begin{lstlisting}[language=Python]
-weight_concentration_prior = 1e-5
+weight_concentration_prior = 10^{-5}
 \end{lstlisting}
 
 In addition to the hyper-parameters listed above, the number of communities $K$ needs to be defined as a hyper-parameter. To compare results, multiple values for $K \in [2,3,4,15]$ will be tested and compared in section \ref{sec:results_results}.

@@ -94,19 +94,58 @@ batch_size = 50
 window_size = 10  # ζ: windows size used to compute the context embedding
 negative = 5  # m: number of negative sample
 lr = 0.025  # learning rate
-alpha_betas = [(10, 5)]  # Trade-off parameter for context/community embedding
+alpha_betas = [(0.1, 0.1)]  # trade-off parameter for context/community embedding
 down_sampling = 0.0
 weight_concentration_prior = 1e-5  # dirichlet concentration of each BGMM component to (de)activate components
 ks = [5]  # number of communities to initialize the GMM/BGMM with
 \end{lstlisting} %TODO write in table with latin letters for param-names
 
+\begin{table}[h!]
+	\centering
+	\begin{tabular}{ l | p{16em} | c | r } 
+		 parameter & description & notation & value \\
+		 \hline
+		 \hline
+		 number\_walks & number of walks for each node & \gamma & 10 \\
+		 \hline
+		 walk\_length & length of each walk & \ell & 80 \\
+		 \hline
+		 representation\_size & dimensionality of the embedding & \matcal{D} & 128 \\
+		 \hline
+		 num\_workers & number of threads & \empty & 10 \\
+		 \hline
+		 num\_iter & number of overall iterations & \matcal{N} & 2 \\
+		 \hline
+		 reg\_covar & regularization coefficient to ensure positive covariance & \empty & 0.00001 \\
+		 \hline
+		 batch\_size & size of the batch & \empty & 50 \\
+		 \hline
+		 window\_size & windows size used to compute the context embedding & \zeta & 10 \\
+		 \hline
+		 negative & number of negative samples & \mathcal{m} & 5 \\
+		 \hline
+		 lr & learning rate & \empty & 0.025 \\
+		 \hline
+		 alpha & Trade-off parameter for context embedding & \alpha & 0.1 \\
+		 \hline
+		 beta & Trade-off parameter for community embedding & \beta & 0.1 \\
+		 \hline
+		 down\_sampling & \empty & \empty & 0.0 \\
+		 \hline
+		 concentration & BGMM weight concentration prior & \Gamma & $10^{-5}$ \\
+		 \hline
+		 K & number of communities & \mathcal{K} & 80 \\
+		 
+	\end{tabular}
+	\caption{Hyper-Parameters used for the DBLP dataset.}
+	\label{table:params_DBLP}
+\end{table}
+
 
 \citeauthor{ComE} state a NMI of over $0.7$ using their ComE algorithm with GMM and EM as well as the knowledge that the DBLP dataset includes 5 classes ($K=5$).\cite{ComE} It is not clearly stated how many iterations are ran specifically on DBLP, but it is stated that ComE converges within two or three iterations.\cite{ComE}
+Using the derivation of ComE with BGMM,\cite{ComE_BGMM_GH} a NMI of $\sim{0.737}$ was achieved using the hyper-parameters above and a weight concentration prior of $1e-5$.
 
-Using the derivation of ComE with BGMM,\cite{ComE_BGMM_GH} a NMI of $0.2$ was achieved using the hyper-parameters above and a weight concentration prior of $1e-5$.
-
-// An NMI of $0.2$ is definitely insufficient. There must be some issue with hyper-parameters or at another place. This needs to be investigated. %TODO!
-
+Achieving an almost identical NMI with standard ComE with GMM and EM as well as with ComE with BGMM and VI shows in this example, that GMMs and BGMMs act comparably, at least under optimal conditions, where K is know.
 It is to be expected that ComE with BGMM will outperform ComE with GMM when $K \neq 5$ because of the hypothesis stated after visual comparison on the Karateclub dataset in section \ref{ch:motivation}.
 
 //TODO Evaluation of ComE GMM vs BGMM on $K \neq 5$.
