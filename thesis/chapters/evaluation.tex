@@ -147,8 +147,42 @@ See table \ref{table:params_ComE} for a descriptions of the hyper-parameters.
 \subsection{Results – Community Detection}
 
 \subsubsection{Conductance}
+// Example of how the Conductance will be presented:
+(Experiments have not been run yet. Values are placeholders.)
 
-%TODO
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}
+		\pgfplotstableread[row sep=\\,col sep=&]{
+		    K	& GMM	& BGMM	\\
+		    2	& 0.5	& 0.5	\\
+		    5	& 0.5	& 0.5	\\
+		    10	& 0.5	& 0.5	\\
+		    20	& 0.5	& 0.5	\\
+	    }\mydata
+	    
+		\begin{axis}[
+	            ybar,
+	            bar width=.5cm,
+	            width=\textwidth,
+	            height=.5\textwidth,
+	            legend style={at={(0.5,1)},
+	                anchor=north,legend columns=-1},
+	            symbolic x coords={2,5,10,20},
+	            xtick=data,
+	            nodes near coords,
+	            nodes near coords align={vertical},
+	            ymin=0,ymax=1,
+	            xlabel={$K$},
+	            ylabel={Conductance},
+	        ]
+	        \addplot table[x=K,y=GMM]{\mydata};
+	        \addplot table[x=K,y=BGMM]{\mydata};
+	        \legend{GMM, BGMM}
+	    \end{axis}
+	\end{tikzpicture}
+	\caption{Achieved conductance on DBLP dataset. Smaller conductance is better.} \label{fig:dblp_nmi}
+\end{figure}
 
 \subsubsection{NMI}
 
@@ -158,11 +192,48 @@ Using the derivation of ComE with BGMM,\cite{ComE_BGMM_GH} a NMI of $\sim{0.737}
 Achieving an almost identical NMI with standard ComE with GMM and EM as well as with ComE with BGMM and VI shows in this example, that GMMs and BGMMs act comparably, at least under optimal conditions, where K is know.
 It is to be expected that ComE with BGMM will outperform ComE with GMM when $K \neq 5$ because of the hypothesis stated after visual comparison on the Karateclub dataset in section \ref{ch:motivation}.
 
-//TODO Evaluation of ComE GMM vs BGMM on $K \neq 5$? How to standardize this?
+//TODO Evaluation of ComE GMM vs BGMM on $K \neq 5$.
+
+// Example of how the NMI will be presented:
+(Experiments for $K\neq5$ have not been run yet. Values are estimates.)
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}
+		\pgfplotstableread[row sep=\\,col sep=&]{
+		    K	& GMM	& BGMM	\\
+		    2	& 0.2	& 0.2	\\
+		    5	& 0.7	& 0.737	\\
+		    10	& 0.4	& 0.7	\\
+		    20	& 0.3	& 0.7	\\
+	    }\mydata
+	    
+		\begin{axis}[
+	            ybar,
+	            bar width=.5cm,
+	            width=\textwidth,
+	            height=.5\textwidth,
+	            legend style={at={(0.5,1)},
+	                anchor=north,legend columns=-1},
+	            symbolic x coords={2,5,10,20},
+	            xtick=data,
+	            nodes near coords,
+	            nodes near coords align={vertical},
+	            ymin=0,ymax=1,
+	            xlabel={$K$},
+	            ylabel={NMI},
+	        ]
+	        \addplot table[x=K,y=GMM]{\mydata};
+	        \addplot table[x=K,y=BGMM]{\mydata};
+	        \legend{GMM, BGMM}
+	    \end{axis}
+	\end{tikzpicture}
+	\caption{Achieved NMI on DBLP dataset. Bigger NMI is better.} \label{fig:dblp_nmi}
+\end{figure}
 
 \subsection{Results – Node Classification}
 
-%TODO
+//TODO how to present results from node classification (micro-/macro-F1)? See table on original ComE paper p385.
 
 
 \section{Comparison}
