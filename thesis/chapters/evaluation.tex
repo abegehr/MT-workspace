@@ -55,32 +55,51 @@ For the task of \textit{node classification}, the resulting node embeddings are 
 Convergence and Efficiency are used as meta-metrics.
 
 
-\section{Hyper-Parameters}
+\section{Comparability}
 
-For best comparability, this paper's evaluation utilizes the same hyper-parameters as the original ComE paper by \citeauthor{ComE}.\cite{ComE}
+The aim of this quantitative evaluation is to evaluate if results of ComE with BGMM and VI are comparable to the results achieved in the original ComE paper with GMM. The hypothesized advantage of using ComE with BGMM instead of standard ComE with GMM will be quantitatively evaluated.
 
-%TODO more detail on hyper-parameters
+\subsection{Hyper-Parameters}
 
-\section{Results by Dataset: Community Detection}
+For best comparability, this paper's quantitative evaluation utilizes the same hyper-parameters as the original ComE paper by \citeauthor{ComE} if not stated otherwise.\cite{ComE}
 
-Community detection is evaluated on the datasets Blog Catalog, Flickr, Wikipedia, and DBLP. Evaluation metrics are conductance and NMI (normalized mutual information) where applicable (see section \ref{sec:eval_metrics}).
+\subsubsection{Number of Communities $K$}
 
-\subsection{Blog Catalog}
+For comparability, results are computed with the true number of communities $K^\ast$ as used in the original ComE paper. To evaluate the hypothesized advantage of utilizing a BGMM for community embeddings when the number of communities $K$ is unknown, next to the true number of communities $K^\ast$, results are evaluated for more values of $K$. Ultimately, the datasets are evaluated against the following values for $K$:
 
-%TODO
+\begin{enumerate}
+   \item $K_1 = K^\ast$. The true number of communities is chosen, for comparability to the original ComE paper.
+   \item $K_2 = \floor*{2K^\ast}$. The factor $2$ multitude of the true number of communities $K^\ast$ is chosen to evaluate the hypothesized advantage of utilizing BGMM for community embeddings with an unknown number of communities $K$.
+   \item $K_3 = \floor*{4K^\ast}$. The factor $4$ multitude of the true number of communities $K^\ast$ is chosen to evaluate the hypothesized advantage of utilizing BGMM for community embeddings with an unknown number of communities $K$. Here with a factor of $4$.
+   \item $K_4 = \floor*{\dfrac{K^\ast}{2}}$. The factor $\dfrac{1}{2}$ multitude of the true number of communities $K^\ast$ is chosen to evaluate choosing the number of communities $K$ too small and therefore not allowing the model to fit the data effectively, as a controlling experiment.
+\end{enumerate}
 
-\subsection{Flickr}
+\subsubsection{Weight Concentration Prior}
 
-%TODO
+BGMM's weight concentration prior (concentration) is set to $10^{-5}$ for all datasets if not stated otherwise. Without much experimentation, it is experienced that a concentration of $10^{-5}$ leads to results comparable to those achieved with ComE with GMM and the true number of communities $K$. %TODO same weight_concentration_prior for all datasets?
+The concentration hyper-parameter is only applicable for ComE with BGMM, not for standard ComE with GMM.
 
-\subsection{Wikipedia}
 
-%TODO
+\section{Dataset: Blog Catalog}
 
-\subsection{DBLP}
-\label{ssec:eval_DBLP}
+//TODO
 
-The following hyper-parameters were used:
+
+\section{Dataset: Flickr}
+
+//TODO
+
+
+\section{Dataset: Wikipedia}
+
+//TODO
+
+
+\section{Dataset: DBLP}
+
+\subsection{Hyper-Parameters}
+
+The following hyper-parameters were used for evaluating the DBLP dataset:
 
 \begin{table}[H]
 	\centering
@@ -114,15 +133,24 @@ The following hyper-parameters were used:
 		 \hline
 		 down\_sampling & \empty & 0.0 \\
 		 \hline
-		 concentration & $\Gamma$ & $10^{-5}$ \\
-		 \hline
 		 k & $K$ & $5$ \\
+		 \hline
+		 concentration & $\Gamma$ & $10^{-5}$ \\
 		 
 	\end{tabular}
-	\caption{Hyper-Parameters used for the DBLP dataset. See table \ref{table:params_ComE} for descriptions of hyper-parameters.}
+	\caption{Hyper-Parameters used for the DBLP dataset.}
 	\label{table:params_DBLP}
 \end{table}
 
+See table \ref{table:params_ComE} for a descriptions of the hyper-parameters.
+
+\subsection{Results – Community Detection}
+
+\subsubsection{Conductance}
+
+%TODO
+
+\subsubsection{NMI}
 
 \citeauthor{ComE} state a NMI of over $0.7$ using their ComE algorithm with GMM and EM as well as the knowledge that the DBLP dataset includes 5 classes ($K=5$).\cite{ComE} It is not clearly states how many iterations are ran specifically on DBLP, but it is stated that ComE converges within two or three iterations.\cite{ComE}
 Using the derivation of ComE with BGMM,\cite{ComE_BGMM_GH} a NMI of $\sim{0.737}$ is achieved using the hyper-parameters above and a weight concentration prior of $1e-5$.
@@ -130,7 +158,12 @@ Using the derivation of ComE with BGMM,\cite{ComE_BGMM_GH} a NMI of $\sim{0.737}
 Achieving an almost identical NMI with standard ComE with GMM and EM as well as with ComE with BGMM and VI shows in this example, that GMMs and BGMMs act comparably, at least under optimal conditions, where K is know.
 It is to be expected that ComE with BGMM will outperform ComE with GMM when $K \neq 5$ because of the hypothesis stated after visual comparison on the Karateclub dataset in section \ref{ch:motivation}.
 
-//TODO Evaluation of ComE GMM vs BGMM on $K \neq 5$.
+//TODO Evaluation of ComE GMM vs BGMM on $K \neq 5$? How to standardize this?
+
+\subsection{Results – Node Classification}
+
+%TODO
+
 
 \section{Comparison}
 
