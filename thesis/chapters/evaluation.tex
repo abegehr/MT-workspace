@@ -34,6 +34,7 @@ The following table is copied from the original \citeyear{ComE} paper \citetitle
 \citeauthor{ComE} use the listed datasets for evaluating ComE. The table shows the dataset name, node count, edge count, class count, labels per node, as well as evaluated tasks.
 
 \section{Evaluation Metrics}
+\label{sec:eval_metrics}
 
 The resulting community embeddings are evaluated based on proven metrics.
 
@@ -60,11 +61,9 @@ For best comparability, this paper's evaluation utilizes the same hyper-paramete
 
 %TODO more detail on hyper-parameters
 
-\section{Results by Dataset}
+\section{Results by Dataset: Community Detection}
 
-//Evaluate community detection and node classification on the following datasets with all evaluation metrics listed above. DBLP is evaluated on NMI. See \ref{ssec:eval_DBLP}.
-
-%TODO! do one of the following
+Community detection is evaluated on the datasets Blog Catalog, Flickr, Wikipedia, and DBLP. Evaluation metrics are conductance and NMI (normalized mutual information) where applicable (see section \ref{sec:eval_metrics}).
 
 \subsection{Blog Catalog}
 
@@ -125,8 +124,8 @@ The following hyper-parameters were used:
 \end{table}
 
 
-\citeauthor{ComE} state a NMI of over $0.7$ using their ComE algorithm with GMM and EM as well as the knowledge that the DBLP dataset includes 5 classes ($K=5$).\cite{ComE} It is not clearly stated how many iterations are ran specifically on DBLP, but it is stated that ComE converges within two or three iterations.\cite{ComE}
-Using the derivation of ComE with BGMM,\cite{ComE_BGMM_GH} a NMI of $\sim{0.737}$ was achieved using the hyper-parameters above and a weight concentration prior of $1e-5$.
+\citeauthor{ComE} state a NMI of over $0.7$ using their ComE algorithm with GMM and EM as well as the knowledge that the DBLP dataset includes 5 classes ($K=5$).\cite{ComE} It is not clearly states how many iterations are ran specifically on DBLP, but it is stated that ComE converges within two or three iterations.\cite{ComE}
+Using the derivation of ComE with BGMM,\cite{ComE_BGMM_GH} a NMI of $\sim{0.737}$ is achieved using the hyper-parameters above and a weight concentration prior of $1e-5$.
 
 Achieving an almost identical NMI with standard ComE with GMM and EM as well as with ComE with BGMM and VI shows in this example, that GMMs and BGMMs act comparably, at least under optimal conditions, where K is know.
 It is to be expected that ComE with BGMM will outperform ComE with GMM when $K \neq 5$ because of the hypothesis stated after visual comparison on the Karateclub dataset in section \ref{ch:motivation}.
