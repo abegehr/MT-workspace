@@ -41,25 +41,51 @@ The original ComE source-code by \citetitle{ComE_GH} was forked and altered to u
 
 The following hyper-parameters were used for computing both ComE with GMM and BGMM results:
 
-\begin{lstlisting}[language=Python]
-number_walks = 10  # number of walks for each node
-walk_length = 80  # length of each walk
-representation_size = 2  # size of the embedding
-num_workers = 10  # number of thread
-num_iter = 1  # number of overall iteration
-reg_covar = 0.00001  # regularization coefficient to ensure positive covar
-batch_size = 50
-window_size = 10  # windows size used to compute the context embedding
-negative = 5  # number of negative sample.
-lr = 0.025  # learning rate
-alpha_betas = [(0.1, 0.1)]
-down_sampling = 0.0
-\end{lstlisting} %TODO write in table with latin letters for param-names
+\begin{table}[H]
+	\centering
+	\begin{tabular}{ l | c | r } 
+		 parameter & notation & value \\
+		 \hline
+		 \hline
+		 number\_walks & $\gamma$ & 10 \\
+		 \hline
+		 walk\_length & $\ell$ & 80 \\
+		 \hline
+		 representation\_size & $D$ & 2 \\
+		 \hline
+		 num\_workers & \empty & 10 \\
+		 \hline
+		 num\_iter & $N$ & 1 \\
+		 \hline
+		 reg\_covar & \empty & 0.00001 \\
+		 \hline
+		 batch\_size & \empty & 50 \\
+		 \hline
+		 window\_size & $\zeta$ & 10 \\
+		 \hline
+		 negative & $m$ & 5 \\
+		 \hline
+		 lr & \empty & 0.025 \\
+		 \hline
+		 alpha & $\alpha$ & 0.1 \\
+		 \hline
+		 beta & $\beta$ & 0.1 \\
+		 \hline
+		 down\_sampling & \empty & 0.0 \\
+		 \hline
+		 concentration & $\Gamma$ & $10^{-5}$ \\
+		 \hline
+		 k & $K$ & $[2,3,4,15]$ \\
+		 
+	\end{tabular}
+	\caption{Hyper-Parameters used for the Karateclub dataset. See table \ref{table:params_ComE} for descriptions of hyper-parameters.}
+	\label{table:params_DBLP}
+\end{table}
 
 As stated in section \ref{subsec:BGMM_advantages}, ComE with BGMM requires one additional hyper-parameter, the $weight\_concentration\_prior$, which determines the Dirichlet concentration of each BGMM component to drop unused components. The following hyper-parameter is applied only for ComE with BGMM:
 
 \begin{lstlisting}[language=Python]
-weight_concentration_prior = 1e-5
+weight_concentration_prior = 10^{-5}
 \end{lstlisting}
 
 In addition to the hyper-parameters listed above, the number of communities $K$ needs to be defined as a hyper-parameter. To compare results, multiple values for $K \in [2,3,4,15]$ will be tested and compared in section \ref{sec:results_results}.
