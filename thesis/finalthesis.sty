@@ -23,53 +23,38 @@
 \gdef\ftgrad#1{\gdef\@ftgrad{#1}}
 \def\@ftgrad{Fehlender Abschlussgrad}
 
-\newcommand\makefttitle{\begin{titlepage}%
-
+\newcommand\makefttitle{
 \let\footnotesize\small
 \let\footnoterule\relax
-%\null\vfil
-\vskip 60\p@
+
 \begin{center}
-  \textsc{\huge National Research University} \\[0.3em]%
-  \textsc{\huge Higher School of Economics} \\[1em]%
-  \textsc{\Large Faculty of Business and Management} \\[1em]%
-  \textsc{\large MSc in Big Data Systems}%
+	\textsc{\LARGE National Research University} \\[0.3em]
+	\textsc{\LARGE Higher School of Economics} \\[1em]
+	\textsc{\Large Faculty of Business and Management} \\[1em]
+	\textsc{\large MSc in Big Data Systems}
+	\vskip1cm
+	
+	\includegraphics[height=6cm]{Images/unilogo_en.png}%
+	\vskip 3em
+	
+	{\Large \@ftgrad}
+	\vskip 3em
+	
+	{\Large \bfseries \@fttitle}
+	\vskip 3em
+	
+	{\LARGE \bfseries \@ftauthor}
+    \vskip 3em
+    
+    \begin{tabular}{rl}
+    	%  1. Examiner:& \@ftgutachter \\      
+    	%  2. Examiner:& \@ftzweitgutachter \\
+    	Supervisor:& \@ftbetreuer \\
+    	Date: & \@ftdate \\
+    \end{tabular}       
 
-   %\vskip 5em%
-%  {\font\wappen=crz scaled 830 \wappen ROMUNHSG0}%
-\vskip1cm%
-\includegraphics[height=6cm]{Images/unilogo_en.png}%
+	\vfil\null
+\end{center}
 
-%
-  \vskip 3em%
-  \begin{minipage}[c]{12cm}%
-  \begin{center}%
-  {\LARGE \@ftgrad}%
-  \vskip 3em%
-  {\LARGE \bfseries \@fttitle}%
-  \vskip 3em%
-  {\large
-   \lineskip .75em%
-    \begin{tabular}[t]{c}%
-		{}\\
-	  \\
-      {\LARGE\bfseries\@ftauthor}
-    \end{tabular}}%
-    \vskip 6em%
-   
-  \begin{tabular}{rl}
-%  1. Examiner:& \@ftgutachter \\      
-%  2. Examiner:& \@ftzweitgutachter \\       
-  Supervisor:& \@ftbetreuer \\       
-  Date: & \@ftdate \\
-   \end{tabular}       
-  \end{center}
-  \end{minipage}
-  
-  \vfill 
 
-\end{center}\par
-\vfil\null
-\end{titlepage}%
-
-\setcounter{footnote}{0}}
+}
