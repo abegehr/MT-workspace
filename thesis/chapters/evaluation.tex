@@ -1,5 +1,4 @@
-\chapter{Quantitative Evaluation}
-\label{ch:evaluation}
+\section{Quantitative Evaluation}
 
 In their original \citeyear{ComE} paper \citetitle{ComE}, \citeauthor{ComE} identify three evaluation tasks for experimentation: graph visualization, community detection and node classification.\cite{ComE}
 
@@ -7,7 +6,8 @@ In this chapter ComE with BGMM and VI are quantitatively evaluated against stand
 
 The resulting community embeddings are evaluated on multiple quantitative metrics against multiple datasets.
 
-\section{Datasets}
+
+\subsection{Datasets}
 
 The following table is copied from the original \citeyear{ComE} paper \citetitle{ComE} by \citeauthor{ComE}:
 
@@ -33,8 +33,8 @@ The following table is copied from the original \citeyear{ComE} paper \citetitle
 
 \citeauthor{ComE} use the listed datasets for evaluating ComE. The table shows the dataset name, node count, edge count, class count, labels per node, as well as evaluated tasks.
 
-\section{Evaluation Metrics}
-\label{sec:eval_metrics}
+
+\subsection{Evaluation Metrics}
 
 The resulting community embeddings are evaluated based on proven metrics.
 
@@ -55,11 +55,9 @@ For the task of \textit{node classification}, the resulting node embeddings are 
 Convergence and Efficiency are used as meta-metrics.
 
 
-\section{Comparability}
+\subsection{Comparability}
 
 The aim of this quantitative evaluation is to evaluate if results of ComE with BGMM and VI are comparable to the results achieved in the original ComE paper with GMM. The hypothesized advantage of using ComE with BGMM instead of standard ComE with GMM will be quantitatively evaluated.
-
-\subsection{Hyper-Parameters}
 
 For best comparability, this paper's quantitative evaluation utilizes the same hyper-parameters as the original ComE paper by \citeauthor{ComE} if not stated otherwise.\cite{ComE}
 
@@ -80,24 +78,24 @@ BGMM's weight concentration prior (concentration) is set to $10^{-5}$ for all da
 The concentration hyper-parameter is only applicable for ComE with BGMM, not for standard ComE with GMM.
 
 
-\section{Dataset: Blog Catalog}
+\subsection{Dataset: Blog Catalog}
 
 //TODO
 
 
-\section{Dataset: Flickr}
+\subsection{Dataset: Flickr}
 
 //TODO
 
 
-\section{Dataset: Wikipedia}
+\subsection{Dataset: Wikipedia}
 
 //TODO
 
 
-\section{Dataset: DBLP}
+\subsection{Dataset: DBLP}
 
-\subsection{Hyper-Parameters}
+\subsubsection{Hyper-Parameters}
 
 The following hyper-parameters were used for evaluating the DBLP dataset:
 
@@ -144,9 +142,9 @@ The following hyper-parameters were used for evaluating the DBLP dataset:
 
 See table \ref{table:params_ComE} for a descriptions of the hyper-parameters.
 
-\subsection{Results – Community Detection}
+\subsubsection{Results – Community Detection}
 
-\subsubsection{Conductance}
+\subsubsubsection{Conductance}
 // Example of how the Conductance will be presented:
 (Experiments have not been run yet. Values are placeholders.)
 
@@ -184,7 +182,7 @@ See table \ref{table:params_ComE} for a descriptions of the hyper-parameters.
 	\caption{Achieved conductance on DBLP dataset. Smaller conductance is better.} \label{fig:dblp_nmi}
 \end{figure}
 
-\subsubsection{NMI}
+\subsubsubsection{NMI}
 
 \citeauthor{ComE} state a NMI of over $0.7$ using their ComE algorithm with GMM and EM as well as the knowledge that the DBLP dataset includes 5 classes ($K=5$).\cite{ComE} It is not clearly states how many iterations are ran specifically on DBLP, but it is stated that ComE converges within two or three iterations.\cite{ComE}
 Using the derivation of ComE with BGMM,\cite{ComE_BGMM_GH} a NMI of $\sim{0.737}$ is achieved using the hyper-parameters above and a weight concentration prior of $1e-5$.
@@ -231,12 +229,12 @@ It is to be expected that ComE with BGMM will outperform ComE with GMM when $K \
 	\caption{Achieved NMI on DBLP dataset. Bigger NMI is better.} \label{fig:dblp_nmi}
 \end{figure}
 
-\subsection{Results – Node Classification}
+\subsubsection{Results – Node Classification}
 
 //TODO how to present results from node classification (micro-/macro-F1)? See table on original ComE paper p385.
 
 
-\section{Comparison}
+\subsection{Comparison}
 
 //TODO Comparison of results over all datasets
 
