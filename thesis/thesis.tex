@@ -1,7 +1,7 @@
 \documentclass[14pt,fleqn,a4paper,headsepline, numbers=noenddot,bibliography=totoc,oneside, version=first,listof=totoc,ngerman,english,
 	tikz]{scrreprt}
 
-\usepackage[a4paper, left=3cm, right=1.5cm, top=2cm, bottom=3cm, foot=1cm, includehead]{geometry} % margins
+\usepackage[a4paper]{geometry} % margins
 \usepackage{mathptmx} % Times New Roman
 \linespread{1.15} % line spacing
 \parindent=1.25cm % paragraph indent
@@ -56,13 +56,17 @@
 \pagenumbering{arabic}
 
 %%% Cover
-\ftgrad{Master Thesis}
+\ftgrad{Master's Thesis}
 \fttitle{Community Embeddings with Bayesian Gaussian Mixture Model and Variational Inference for Recommendations}
 \ftauthor{Anton Irmfried Norbert Begehr} 
 \ftbetreuer{Olga A. Tsukanova, Ph.D.}
 \ftdate{\today}
 
 \makefttitle
+\thispagestyle{empty} % hide page number on cover page
+
+% margins
+\newgeometry{left=3cm, right=1.5cm, top=2cm, bottom=3cm, foot=1cm}
 
 %%% ToC
 \tableofcontents
@@ -71,11 +75,12 @@
 \input{chapters/motivation.tex} % 2/10
 \input{chapters/related} % 2/10
 \input{chapters/comparison.tex} % 7/10
-\input{chapters/evaluation.tex} % 4/10
+\input{chapters/evaluation.tex} % 6/10
 \input{chapters/theory.tex} % 0/10
 \input{chapters/application.tex} % 0/10
 \input{chapters/implementation.tex} % 0/10
 \input{chapters/conclusion.tex} % 0/10
+% => 17
 
 %%% Bibliography
 \newpage
