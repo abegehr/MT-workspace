@@ -8,11 +8,242 @@ The purpose of this chapter is to outline the need and use-cases of recommender 
 
 \section{Theory}
 
-The simplest model that allows for recommendations contains users, items, and the consumption of said items by said users:
-
-
-
 The purpose of a recommender system is to suggest relevant items to users.\cite{Rocca19} Relevancy or non-relevancy of items is determined by the consumption or non-consumption behavior of users respective to the recommended item.
+
+This section introduces the theory of recommender systems by defining required data models and applicable recommendation techniques.
+
+\subsection{Data Model}
+\label{sec:rec_dm}
+
+Recommender systems require the data to adhere to specific data models. In this subsection, the possible data models for recommendation are detailed.
+
+\subsubsection{Consumption}
+
+A simple data model that allows for recommendations contains users, items, and the consumption of said items by said users:
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[node distance=6cm]
+		\node (user) [user] {User};
+		\node (item) [item, right of=user] {Item};
+		\path [arrow] (user) edge node[above]{consume} (item);
+	\end{tikzpicture}
+	\caption{Consumption data model supporting recommendations}
+	\label{fig:rec_dm1}
+\end{figure}
+
+Figure \ref{fig:rec_dm1} shows a simple data model for supporting recommendations: users consume items. Users are necessary, as they are receiving recommendations. Items are necessary, as the item is the recommended entity. Consumption relationships are necessary, as increasing or facilitating consumption is the goal of recommender systems.
+
+Naturally, recommendations start to make sense, when the number of users and items is significantly large. Imagine a vast network of users, items, and the consume relationship between users and items.
+
+\subsubsection{Rated Consumption}
+
+The simple consumption-based data model can be extended by weighting the relation between users and items through a rating:
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[node distance=6cm]
+		\node (user) [user] {User};
+		\node (item) [item, right of=user] {Item};
+		\path [arrow] (user) edge node[above]{rating} node[below]{$\star\star\star\star\star$} (item);
+	\end{tikzpicture}
+	\caption{Consumption with ratings data model supporting recommendations}
+	\label{fig:rec_dm2}
+\end{figure}
+
+The data model extended by ratings, depicted in figure \ref{fig:rec_dm2} can used for example for movie streaming services and e-commerce shops. Ratings are often times necessary to make useful recommendations. For example, it is not solely important, if a user watched a movie, but also if the user liked or disliked the movie.
+
+\subsubsection{Social}
+
+Next to consumption and rating data models supporting recommendations, there is an even simpler model, which supports recommender systems. In the social data model, no distinction is made between users and items. Users are both the subject and object of the recommendation.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[node distance=6cm]
+		\node (user) [user] {User};
+		\path [arrow] (user) edge[loop right] node[right]{related} (user);
+	\end{tikzpicture}
+	\caption{Social data model supporting recommendations}
+	\label{fig:rec_dm2}
+\end{figure}
+
+The social data model is often sufficient for describing the special recommendations use-case of friend suggestions.
+
+\subsubsection{Rated Social}
+
+The social data model for recommendations can, just as the consumption data model, be extended to include ratings.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[node distance=6cm]
+		\node (user) [user] {User};
+		\path [arrow] (user) edge[loop right] node[right]{rating} node[left]{$\star\star\star$} (user);
+	\end{tikzpicture}
+	\caption{Social data model supporting recommendations}
+	\label{fig:rec_dm2}
+\end{figure}
+
+In social networks the social data model is mostly sufficient for friend suggestion recommendations, since the edge between users signifies a positive connection and is not rated in the popular social networks. Nevertheless, the rated social data model can be applicable in use-cases like online dating, where users often like and dislike or quantitatively rate other users or, for example, social scoring applications, where customers rate employees on their performance.
+
+\subsubsection{Attributes}
+
+In addition to the four data models described above, users and nodes more often than not contain metadata attributes, which can be and often are valuable for computing recommendations as well.
+
+User attributes, which can be valuable for recommender systems include among others: age, sex, job status, and relationship status.
+
+Item attributes valuable for recommender systems are domain specific. Regarding Movie recommendations, attributes of interest include among others: movie title, features actors, genre, release date, average rating.
+
+Utilizing user and item attributes in recommendation computation is denoted as a content-based recommendation method. Content-based methods are further described in section \ref{sec:rec_content}.
+
+
+\subsection{Collaborative Filtering Methods}
+
+Collaborative filtering (CF) is a popular, widely explored method for recommender systems. CF is based on the assumption that users like items similar to other items they like, and items that are liked by other users with similar taste.\cite{Grover17} A user's taste is defined through the items liked by that user. Similar taste is defined through a largely intersecting set of liked items.
+
+CF uses the known preferences of a set of users to make predictions or recommendations of the unknown preferences for other users.\cite{Su2009ASO} A user's preferences are defined through the items a user has consumed, liked, or positively rated.
+
+\subsubsection{Example for Consumption Data Models}
+
+Let's evaluate a simple example to clarify collaborative filtering. Examine the bellow graph dataset in figure \ref{fig:rec_cf1}:
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[node distance=4.2cm]
+		\node (A) [user] {User A};
+		\node (B) [user, right of=A] {User B};
+		\node (C) [user, below of=A] {User C};
+		\node (1a) [item, above left of=A] {Pizza};
+		\node (1b) [item, above right of=B] {Pizza};
+		\node (2a) [item, left of=A] {Salad};
+		\node (2b) [item, right of=B] {Salad};
+		\node (3b) [item, below right of=B] {Coke};
+		\node (4c) [item, left of=C] {Bicycle};
+		\node (5c) [item, below of=C] {Air Pump};
+		
+		\path [arrow] (A) edge node[right]{buy} (1a);
+		\path [arrow] (A) edge node[above]{buy} (2a);
+		\path [arrow] (B) edge node[left]{buy} (1b);
+		\path [arrow] (B) edge node[above]{buy} (2b);
+		\path [arrow] (B) edge node[right]{buy} (3b);
+		\path [arrow] (C) edge node[above]{buy} (4c);
+		\path [arrow] (C) edge node[above]{buy} (5c);
+	\end{tikzpicture}
+	\caption{Example consumption dataset with users A, B, and C, and items pizza, salad, coke, bicycle, and airpump}
+	\label{fig:rec_cf1}
+\end{figure}
+
+Now consider what a good recommendation system would do. A rational recommendation system will first examine tastes or preferences of the included users. It will then evaluate how similar users are based on their tastes. In real-world cases, similarity between users can also be determined by user metadata attributes.
+
+There are three possible similarity relationships between the three users. Users A and C's tastes are not similar, because they do not purchase any of the same items. Users B and C's tastes are not similar, because they do not purchase any of the same items. Users A and B's tastes are similar, because they do both purchase pizza and salad.
+
+The evaluation results in a new similarity edge between Users A and B, which can be seen in figure \ref{fig:rec_cf2}.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[node distance=4.2cm]
+		\node (A) [user] {User A};
+		\node (B) [user, right of=A] {User B};
+		\node (C) [user, below of=A] {User C};
+		\node (1a) [item, above left of=A] {Pizza};
+		\node (1b) [item, above right of=B] {Pizza};
+		\node (2a) [item, left of=A] {Salad};
+		\node (2b) [item, right of=B] {Salad};
+		\node (3b) [item, below of=B] {Coke};
+		\node (4c) [item, left of=C] {Bicycle};
+		\node (5c) [item, below left of=C] {Air Pump};
+		
+		\path [<->, draw, thick] (A) edge node[above]{similar} (B);
+		\path [arrow] (A) edge node[right]{buy} (1a);
+		\path [arrow] (A) edge node[above]{buy} (2a);
+		\path [arrow] (B) edge node[left]{buy} (1b);
+		\path [arrow] (B) edge node[above]{buy} (2b);
+		\path [arrow] (B) edge node[right]{buy} (3b);
+		\path [arrow] (C) edge node[above]{buy} (4c);
+		\path [arrow] (C) edge node[above]{buy} (5c);
+	\end{tikzpicture}
+	\caption{Example consumption dataset with user similarities determined}
+	\label{fig:rec_cf2}
+\end{figure}
+
+Now that the similarity between users is determined and can be utilized by the recommender system for computing recommendations for users to consume items, the tastes of similar users can be used to recommend consumption of items to other users.
+
+User A has similar tastes to user B. from the items consumed by user B, one is not consumed by user A: coke. The recommender system will recommend user A to consume coke.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[node distance=4.2cm]
+		\node (A) [user] {User A};
+		\node (B) [user, right of=A] {User B};
+		\node (C) [user, below of=A] {User C};
+		\node (1a) [item, above left of=A] {Pizza};
+		\node (1b) [item, above right of=B] {Pizza};
+		\node (2a) [item, left of=A] {Salad};
+		\node (2b) [item, right of=B] {Salad};
+		\node (3b) [item, below of=B] {Coke};
+		\node (4c) [item, left of=C] {Bicycle};
+		\node (5c) [item, below left of=C] {Air Pump};
+		
+		\path [<->, draw, thick] (A) edge node[above]{similar} (B);
+		\path [arrow] (A) edge node[right]{buy} (1a);
+		\path [arrow] (A) edge node[above]{buy} (2a);
+		\path [arrow] (B) edge node[left]{buy} (1b);
+		\path [arrow] (B) edge node[above]{buy} (2b);
+		\path [arrow] (B) edge node[right]{buy} (3b);
+		\path [arrow] (C) edge node[above]{buy} (4c);
+		\path [arrow] (C) edge node[above]{buy} (5c);
+		\path [arrow] (3b) edge node[left]{recommend} (A);
+	\end{tikzpicture}
+	\caption{Example consumption dataset with recommendation computed by collaborative filtering (CF)}
+	\label{fig:rec_cf3}
+\end{figure}
+
+Ultimately, a recommendation has been determined through collaborative filtering (CF): 'User A is recommended to consume coke.'
+
+
+\subsubsection{Example for Social Data Models}
+
+Just as for consumption datasets, collaborative filtering (CF) can be used to compute recommendations on social datasets as well. Let's consider a simple example for determining recommendations with CF on a social dataset.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[node distance=4.2cm]
+		\node (A) [user] {User A};
+		\node (B) [user, right of=A] {User B};
+		\node (C) [user, below of=A] {User C};
+		
+		\path [-, draw, thick] (A) edge node[above]{similar} (B);
+		\path [arrow] (A) edge node[right]{buy} (1a);
+		\path [arrow] (A) edge node[above]{buy} (2a);
+		\path [arrow] (B) edge node[left]{buy} (1b);
+		\path [arrow] (B) edge node[above]{buy} (2b);
+		\path [arrow] (B) edge node[right]{buy} (3b);
+		\path [arrow] (C) edge node[above]{buy} (4c);
+		\path [arrow] (C) edge node[above]{buy} (5c);
+		\path [arrow] (3b) edge node[left]{recommend} (A);
+	\end{tikzpicture}
+	\caption{Example consumption dataset with recommendation computed by collaborative filtering (CF)}
+	\label{fig:rec_cf3}
+\end{figure}
+
+
+
+\subsection{Content-Based Mathods}
+\label{sec:rec_content}
+
+// TODO
+
+
+\subsection{Evaluation}
+
+As showcased in section \ref{sec:rec_use} recommender systems are utilized for a multitude of use-cases and are essential for business success especially in the highly competitive technology sphere.
+
+This section provides an overview of the methods of evaluating recommendation systems researched in academia.
+
+
+Match Prediction
+
+
+Top-N and Hitrate
 
 
 
@@ -20,38 +251,33 @@ The purpose of a recommender system is to suggest relevant items to users.\cite{
 \section{Use-Case}
 \label{sec:rec_use}
 
-Recommender systems have developed in parallel with the web.\cite{Bobadilla2013RecommenderSS} Most successful online businesses are dependent on good recommender systems that fulfill their purpose and provide user's with effective recommendations.
-This section discusses some of the most prominent and common use-cases for recommender systems at time of writing.
+Recommender systems have developed in parallel with the web.\cite{Bobadilla2013RecommenderSS} Successful online businesses, and those that want to be successful, are dependent on good recommender systems that fulfill their purpose and provide user's with effective recommendations.
+This section discusses some examples of prominent and popular use-cases for recommender systems at time of writing.
 
--Facebook: Friend Suggestions
--Netflix: Movie Recommendations
--Amazon: Product Recommendations
--Youtube: Video Recommendations
+\subsection{Netflix: Movie Recommendations}
 
+In 2006, Netflix announced a machine learning and data mining competition including a price, called the Netflix Prize, of \$1 million for whoever could improve the accuracy of their existing recommendater system, called Cinematch, by 10\%.\cite{Amatriain2013BigP}
+After a year and 2000 hours of work, the Korbell team won the first progress prize with a 8.43\% improvement.\cite{Amatriain2013BigP}
 
-\section{Types}
+In their recommender system model, the Korbell team included a combination of 107 algorithms, of which Netflix choose the two best performning algorithms from the ensamble: Matrix factorization (MF)\cite{Koren2009MatrixFT} and Restricted Boltzmann Machines (RBM)\cite{Salakhutdinov2007RestrictedBM}.\cite{Amatriain2013BigP}
+To extend their recommender system with Matrix factorization and Restricted Boltzmann Machines, Netflix had to make major changes to the algorithms, allowing the algorithms to consider multiple billion entries, instead of the 100 million the algorithms were built for and making the algorithms work in a live system with new data streaming in, instead of working on an existing, closed dataset.\cite{Amatriain2013BigP}
 
-As showcased in section \ref{sec:rec_use} recommender systems are utilized for a multitude of use-cases and are essential for business success especially in the highly competitive technology sphere.
+The Netflix Prize clearly demonstrates that recommender system are an essential business asset and in addition to requiring exceptional performance, need to run with big data in live system, providing great recommendations to user almost instantly.
 
-This section provides an overview of the types of recommendation systems researched in academia and reportedly in-use at businesses at the time of writing.
-
-
-\subsection{Content Recommender Systems}
-
-// TODO
-
-\subsection{Social Recommender Systems}
-
-// TODO
+Netflix utilizes all data which is available, including user ratings and interactions, as well as content metadata.\cite{Amatriain2013BigP} Therefore, Netflix utilizes a combination of collaborative filtering and content based methods with the rated consumption data model (see section \ref{sec:rec_dm}) for computing valuable recommendations for their users.
 
 
-\section{Evaluation}
+\subsection{Amazon: Product Recommendations}
 
-Match Prediction
+//TODO
 
+\subsection{Youtube: Video Recommendations}
 
-Top-N and Hitrate
+//TODO
 
+\subsection{Facebook: Friend Suggestions}
+
+//TODO
 
 
 
