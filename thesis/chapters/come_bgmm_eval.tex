@@ -1,0 +1,244 @@
+\chapter{Community Embeddings with BGMM and VI – Quantitative Evaluation}
+
+In their original \citeyear{ComE} paper \citetitle{ComE}, \citeauthor{ComE} identify three evaluation tasks for experimentation: graph visualization, community detection and node classification.\cite{ComE} Community detection and node classification can be quantitatively evaluated.
+
+In this chapter community embeddings based on a standard Gaussian Mixture Model with Expectation Maximization (GMM+EM) and community embeddings based on a Bayesian Gaussian Mixture Model with Variational Inference (BGMM+VI) are evaluated quantitatively.
+
+Higher-dimensional node and community embeddings are computed on larger graph-datasets using multiple values for the hyper-parameter number of communities $K$ to demonstrate the advantage of BGMM+VI over GMM+EM under specific conditions.
+
+\section{Datasets}
+
+The following table is copied from the original \citeyear{ComE} paper \citetitle{ComE} by \citeauthor{ComE}:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ c || c | c | c | c | p{9.8em} } 
+ dataset & node count & edge count & class count & labels per node & tasks \\
+ \hline
+ \hline
+ Blog Catalog & 10,312 & 333,983 & 39 & $\geq1$ & community detection, and node classification \\
+ \hline
+ Flickr & 80,513 & 5,899,882 & 195 & $\geq1$ & community detection, and node classification \\
+ \hline
+ Wikipedia & 4,777 & 184,812 & 40 & $\geq1$ & community detection, and node classification \\
+ \hline
+ DBLP & 13,184 & 48,018 & 5 & $1$ & graph visualization, community detection, and node classification \\
+ \hline
+ Karate Club & 34 & 78 & 2 & $\geq1$ & graph visualization (as seen in chapter \ref{ch:comparison}) \\
+\end{tabular}
+\caption{Datasets used by \citeauthor{ComE} to evaluate ComE.\cite{ComE}}
+\label{table:evaluation_datasets}
+\end{table}
+
+\citeauthor{ComE} use the listed datasets for evaluating ComE. The table shows the dataset name, node count, edge count, class count, labels per node, as well as evaluated tasks.
+
+
+\section{Evaluation Metrics}
+
+The resulting community embeddings are evaluated based on proven metrics.
+
+For the task of \textit{community detection}, the resulting community embeddings are evaluated with Conductance and Normalized Mutual Information (NMI).
+
+\begin{itemize}
+  \item Conductance: fraction of total edge volume that points outside the community.\cite{DBLP:journals/corr/abs-1205-6233}
+  \item Normalized Mutual Information (NMI): normalization of the mutual information (MI) score between 0 (no mutual information) and 1 (perfect correlation). Mutual information is independent of the absolute values of the labels and considers only information content.\cite{scikit-learn}
+\end{itemize}
+
+For the task of \textit{node classification}, the resulting node embeddings are evaluated with Macro- and Micro-F1.
+
+\begin{itemize}
+  \item Micro-F1: weighted average of the precision and recall, where an F1 score reaches its best value at 1 and worst score at 0. Micro denotes that metrics are calculated globally.\cite{scikit-learn}
+  \item Macro-F1: weighted average of the precision and recall, where an F1 score reaches its best value at 1 and worst score at 0. Macro denotes that metric are calculated for each label and the unweighted mean is used.\cite{scikit-learn}
+\end{itemize}
+
+Convergence and Efficiency are used as meta-metrics.
+
+
+\section{Comparability}
+
+The aim of this quantitative evaluation is to evaluate if results of ComE with BGMM and VI are comparable to the results achieved in the original ComE paper with GMM. The hypothesized advantage of using ComE with BGMM instead of standard ComE with GMM will be quantitatively evaluated.
+
+For best comparability, this paper's quantitative evaluation utilizes the same hyper-parameters as the original ComE paper by \citeauthor{ComE} if not stated otherwise.\cite{ComE}
+
+\subsection{Number of Communities $K$}
+
+For comparability, results are computed with the true number of communities $K^\ast$ as used in the original ComE paper. To evaluate the hypothesized advantage of utilizing a BGMM for community embeddings when the number of communities $K$ is unknown, next to the true number of communities $K^\ast$, results are evaluated for more values of $K$. Ultimately, the datasets are evaluated against the following values for $K$:
+
+\begin{enumerate}
+   \item $K_1 = K^\ast$. The true number of communities is chosen, for comparability to the original ComE paper.
+   \item $K_2 = 2K^\ast$. The factor $2$ multitude of the true number of communities $K^\ast$ is chosen to evaluate the hypothesized advantage of utilizing BGMM for community embeddings with an unknown number of communities $K$.
+   \item $K_3 = 4K^\ast$. The factor $4$ multitude of the true number of communities $K^\ast$ is chosen to evaluate the hypothesized advantage of utilizing BGMM for community embeddings with an unknown number of communities $K$. Here with a factor of $4$.
+   \item $K_4 = \floor*{\dfrac{K^\ast}{2}}$. The factor $\dfrac{1}{2}$ multitude of the true number of communities $K^\ast$ is chosen to evaluate choosing the number of communities $K$ too small and therefore not allowing the model to fit the data effectively, as a controlling experiment.
+\end{enumerate}
+
+\subsection{Weight Concentration Prior}
+
+BGMM's weight concentration prior (concentration) is set to $10^{-5}$ for all datasets if not stated otherwise. Without much experimentation, it is experienced that a concentration of $10^{-5}$ leads to results comparable to those achieved with ComE with GMM and the true number of communities $K$. //TODO same weight_concentration_prior for all datasets?
+The concentration hyper-parameter is only applicable for ComE with BGMM, not for standard ComE with GMM.
+
+
+\section{Dataset: Blog Catalog}
+
+//TODO
+
+
+\section{Dataset: Flickr}
+
+//TODO
+
+
+\section{Dataset: Wikipedia}
+
+//TODO
+
+
+\section{Dataset: DBLP}
+
+\subsection{Hyper-Parameters}
+
+The following hyper-parameters were used for evaluating the DBLP dataset:
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{ l | c | r } 
+		 parameter & notation & value \\
+		 \hline
+		 \hline
+		 number\_walks & $\gamma$ & 10 \\
+		 \hline
+		 walk\_length & $\ell$ & 80 \\
+		 \hline
+		 representation\_size & $D$ & 128 \\
+		 \hline
+		 num\_workers & \empty & 10 \\
+		 \hline
+		 num\_iter & \empty & 2 \\
+		 \hline
+		 reg\_covar & \empty & 0.00001 \\
+		 \hline
+		 batch\_size & \empty & 50 \\
+		 \hline
+		 window\_size & $\zeta$ & 10 \\
+		 \hline
+		 negative & $m$ & 5 \\
+		 \hline
+		 lr & \empty & 0.025 \\
+		 \hline
+		 alpha & $\alpha$ & 0.1 \\
+		 \hline
+		 beta & $\beta$ & 0.1 \\
+		 \hline
+		 down\_sampling & \empty & 0.0 \\
+		 \hline
+		 k & $K$ & $5$ \\
+		 \hline
+		 concentration & $\Gamma$ & $10^{-5}$ \\
+		 
+	\end{tabular}
+	\caption{Hyper-Parameters used for the DBLP dataset.}
+	\label{table:params_DBLP}
+\end{table}
+
+See table \ref{table:params_ComE} for a descriptions of the hyper-parameters.
+
+\subsection{Results – Community Detection}
+
+\subsubsection{Conductance}
+// Example of how the Conductance will be presented:
+(Experiments have not been run yet. Values are placeholders.)
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}
+		\pgfplotstableread[row sep=\\,col sep=&]{
+		    K	& GMM	& BGMM	\\
+		    2	& 0.5	& 0.5	\\
+		    5	& 0.5	& 0.5	\\
+		    10	& 0.5	& 0.5	\\
+		    20	& 0.5	& 0.5	\\
+	    }\mydata
+	    
+		\begin{axis}[
+	            ybar,
+	            bar width=.5cm,
+	            width=\textwidth,
+	            height=.5\textwidth,
+	            legend style={at={(0.5,1)},
+	                anchor=north,legend columns=-1},
+	            symbolic x coords={2,5,10,20},
+	            xtick=data,
+	            nodes near coords,
+	            nodes near coords align={vertical},
+	            ymin=0,ymax=1,
+	            xlabel={$K$},
+	            ylabel={Conductance},
+	        ]
+	        \addplot table[x=K,y=GMM]{\mydata};
+	        \addplot table[x=K,y=BGMM]{\mydata};
+	        \legend{GMM, BGMM}
+	    \end{axis}
+	\end{tikzpicture}
+	\caption{Achieved conductance on DBLP dataset. Smaller conductance is better.} \label{fig:dblp_nmi}
+\end{figure}
+
+\subsubsection{NMI}
+
+\citeauthor{ComE} state a NMI of over $0.7$ using their ComE algorithm with GMM and EM as well as the knowledge that the DBLP dataset includes 5 classes ($K=5$).\cite{ComE} It is not clearly states how many iterations are ran specifically on DBLP, but it is stated that ComE converges within two or three iterations.\cite{ComE}
+Using the derivation of ComE with BGMM,\cite{ComE_BGMM_GH} a NMI of $\sim{0.737}$ is achieved using the hyper-parameters above and a weight concentration prior of $1e-5$.
+
+Achieving an almost identical NMI with standard ComE with GMM and EM as well as with ComE with BGMM and VI shows in this example, that GMMs and BGMMs act comparably, at least under optimal conditions, where K is know.
+It is to be expected that ComE with BGMM will outperform ComE with GMM when $K \neq 5$ because of the hypothesis stated after visual comparison on the Karateclub dataset in section \ref{ch:motivation}.
+
+//TODO Evaluation of ComE GMM vs BGMM on $K \neq 5$.
+
+// Example of how the NMI will be presented:
+(Experiments for $K\neq5$ have not been run yet. Values are estimates.)
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}
+		\pgfplotstableread[row sep=\\,col sep=&]{
+		    K	& GMM	& BGMM	\\
+		    2	& 0.2	& 0.2	\\
+		    5	& 0.7	& 0.737	\\
+		    10	& 0.4	& 0.7	\\
+		    20	& 0.3	& 0.7	\\
+	    }\mydata
+	    
+		\begin{axis}[
+	            ybar,
+	            bar width=.5cm,
+	            width=\textwidth,
+	            height=.5\textwidth,
+	            legend style={at={(0.5,1)},
+	                anchor=north,legend columns=-1},
+	            symbolic x coords={2,5,10,20},
+	            xtick=data,
+	            nodes near coords,
+	            nodes near coords align={vertical},
+	            ymin=0,ymax=1,
+	            xlabel={$K$},
+	            ylabel={NMI},
+	        ]
+	        \addplot table[x=K,y=GMM]{\mydata};
+	        \addplot table[x=K,y=BGMM]{\mydata};
+	        \legend{GMM, BGMM}
+	    \end{axis}
+	\end{tikzpicture}
+	\caption{Achieved NMI on DBLP dataset. Bigger NMI is better.} \label{fig:dblp_nmi}
+\end{figure}
+
+\subsection{Results – Node Classification}
+
+//TODO how to present results from node classification (micro-/macro-F1)? See table on original ComE paper p385.
+
+
+\section{Comparison}
+
+//TODO Comparison of results over all datasets
+
+
+
+
+
+
