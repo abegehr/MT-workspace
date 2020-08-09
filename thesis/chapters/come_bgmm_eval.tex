@@ -1,13 +1,12 @@
-\section{Quantitative Evaluation}
+\chapter{Quantitative Evaluation of ComE with BGMM and VI}
 
-In their original \citeyear{ComE} paper \citetitle{ComE}, \citeauthor{ComE} identify three evaluation tasks for experimentation: graph visualization, community detection and node classification.\cite{ComE}
+In their original \citeyear{ComE} paper \citetitle{ComE}, \citeauthor{ComE} identify three evaluation tasks for experimentation: graph visualization, community detection and node classification.\cite{ComE} Community detection and node classification can be quantitatively evaluated.
 
-In this chapter ComE with BGMM and VI are quantitatively evaluated against standard ComE with GMM and EM on both community detection and node classification.
+In this chapter community embeddings based on a standard Gaussian Mixture Model with Expectation Maximization (GMM+EM) and community embeddings based on a Bayesian Gaussian Mixture Model with Variational Inference (BGMM+VI) are evaluated quantitatively.
 
-The resulting community embeddings are evaluated on multiple quantitative metrics against multiple datasets.
+Higher-dimensional node and community embeddings are computed on larger graph-datasets using multiple values for the hyper-parameter number of communities $K$ to demonstrate the advantage of BGMM+VI over GMM+EM under specific conditions.
 
-
-\subsection{Datasets}
+\section{Datasets}
 
 The following table is copied from the original \citeyear{ComE} paper \citetitle{ComE} by \citeauthor{ComE}:
 
@@ -34,7 +33,7 @@ The following table is copied from the original \citeyear{ComE} paper \citetitle
 \citeauthor{ComE} use the listed datasets for evaluating ComE. The table shows the dataset name, node count, edge count, class count, labels per node, as well as evaluated tasks.
 
 
-\subsection{Evaluation Metrics}
+\section{Evaluation Metrics}
 
 The resulting community embeddings are evaluated based on proven metrics.
 
@@ -55,13 +54,13 @@ For the task of \textit{node classification}, the resulting node embeddings are 
 Convergence and Efficiency are used as meta-metrics.
 
 
-\subsection{Comparability}
+\section{Comparability}
 
 The aim of this quantitative evaluation is to evaluate if results of ComE with BGMM and VI are comparable to the results achieved in the original ComE paper with GMM. The hypothesized advantage of using ComE with BGMM instead of standard ComE with GMM will be quantitatively evaluated.
 
 For best comparability, this paper's quantitative evaluation utilizes the same hyper-parameters as the original ComE paper by \citeauthor{ComE} if not stated otherwise.\cite{ComE}
 
-\subsubsection{Number of Communities $K$}
+\subsection{Number of Communities $K$}
 
 For comparability, results are computed with the true number of communities $K^\ast$ as used in the original ComE paper. To evaluate the hypothesized advantage of utilizing a BGMM for community embeddings when the number of communities $K$ is unknown, next to the true number of communities $K^\ast$, results are evaluated for more values of $K$. Ultimately, the datasets are evaluated against the following values for $K$:
 
@@ -72,30 +71,30 @@ For comparability, results are computed with the true number of communities $K^\
    \item $K_4 = \floor*{\dfrac{K^\ast}{2}}$. The factor $\dfrac{1}{2}$ multitude of the true number of communities $K^\ast$ is chosen to evaluate choosing the number of communities $K$ too small and therefore not allowing the model to fit the data effectively, as a controlling experiment.
 \end{enumerate}
 
-\subsubsection{Weight Concentration Prior}
+\subsection{Weight Concentration Prior}
 
-BGMM's weight concentration prior (concentration) is set to $10^{-5}$ for all datasets if not stated otherwise. Without much experimentation, it is experienced that a concentration of $10^{-5}$ leads to results comparable to those achieved with ComE with GMM and the true number of communities $K$. %TODO same weight_concentration_prior for all datasets?
+BGMM's weight concentration prior (concentration) is set to $10^{-5}$ for all datasets if not stated otherwise. Without much experimentation, it is experienced that a concentration of $10^{-5}$ leads to results comparable to those achieved with ComE with GMM and the true number of communities $K$. //TODO same weight_concentration_prior for all datasets?
 The concentration hyper-parameter is only applicable for ComE with BGMM, not for standard ComE with GMM.
 
 
-\subsection{Dataset: Blog Catalog}
+\section{Dataset: Blog Catalog}
 
 //TODO
 
 
-\subsection{Dataset: Flickr}
+\section{Dataset: Flickr}
 
 //TODO
 
 
-\subsection{Dataset: Wikipedia}
+\section{Dataset: Wikipedia}
 
 //TODO
 
 
-\subsection{Dataset: DBLP}
+\section{Dataset: DBLP}
 
-\subsubsection{Hyper-Parameters}
+\subsection{Hyper-Parameters}
 
 The following hyper-parameters were used for evaluating the DBLP dataset:
 
@@ -142,9 +141,9 @@ The following hyper-parameters were used for evaluating the DBLP dataset:
 
 See table \ref{table:params_ComE} for a descriptions of the hyper-parameters.
 
-\subsubsection{Results – Community Detection}
+\subsection{Results – Community Detection}
 
-\subsubsubsection{Conductance}
+\subsubsection{Conductance}
 // Example of how the Conductance will be presented:
 (Experiments have not been run yet. Values are placeholders.)
 
@@ -182,7 +181,7 @@ See table \ref{table:params_ComE} for a descriptions of the hyper-parameters.
 	\caption{Achieved conductance on DBLP dataset. Smaller conductance is better.} \label{fig:dblp_nmi}
 \end{figure}
 
-\subsubsubsection{NMI}
+\subsubsection{NMI}
 
 \citeauthor{ComE} state a NMI of over $0.7$ using their ComE algorithm with GMM and EM as well as the knowledge that the DBLP dataset includes 5 classes ($K=5$).\cite{ComE} It is not clearly states how many iterations are ran specifically on DBLP, but it is stated that ComE converges within two or three iterations.\cite{ComE}
 Using the derivation of ComE with BGMM,\cite{ComE_BGMM_GH} a NMI of $\sim{0.737}$ is achieved using the hyper-parameters above and a weight concentration prior of $1e-5$.
@@ -229,14 +228,17 @@ It is to be expected that ComE with BGMM will outperform ComE with GMM when $K \
 	\caption{Achieved NMI on DBLP dataset. Bigger NMI is better.} \label{fig:dblp_nmi}
 \end{figure}
 
-\subsubsection{Results – Node Classification}
+\subsection{Results – Node Classification}
 
 //TODO how to present results from node classification (micro-/macro-F1)? See table on original ComE paper p385.
 
 
-\subsection{Comparison}
+\section{Comparison}
 
 //TODO Comparison of results over all datasets
+
+
+
 
 
 
