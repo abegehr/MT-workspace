@@ -97,6 +97,7 @@ Utilizing user and item attributes in recommendation computation is denoted as a
 
 
 \subsection{Collaborative Filtering Methods}
+\label{sec:rec_cf}
 
 Collaborative filtering (CF) is a popular, widely explored method for recommender systems. CF is based on the assumption that users like items similar to other items they like, and items that are liked by other users with similar taste.\cite{Grover17} A user's taste is defined through the items liked by that user. Similar taste is defined through a largely intersecting set of liked items.
 
@@ -298,22 +299,39 @@ While the above recommender system based on collaborative filtering (CF) does pr
 \subsection{Content Based Methods}
 \label{sec:rec_content}
 
-Content-based recommender systems 
+In contrast to collaboration filtering methods for recommender systems, content-based recommender systems do not solely rely on user and item interactions but also consider user and item attributes. The attributes correspond to the user or item attributes mentioned in section \ref{sec:rec_dm}.
 
+User attributes to consider for recommendations with content based methods could include among others: age, gender, job status, relationship status, living situation, children.
 
-\subsection{Evaluation}
+The value of attributes of items are widely domain specific. For the example of movie recommender systems, the item attributes can include among others: movie title, director, featured actors, genre, year of production.
 
-As showcased in section \ref{sec:rec_use} recommender systems are utilized for a multitude of use-cases and are essential for business success especially in the highly competitive technology sphere.
+Collaboration filter (CF) methods, suffer from the cold start problem, which describes the scenario where new users, who do not yet have many interactions with other users and items, will not get valuable recommendations from recommender systems working solely with CF methods. Content based recommender systems suffer far less from the cold start problem than CF methods, because users attributes are often times available immediately after registration.\cite{Rocca19}
 
-This section provides an overview of the methods of evaluating recommendation systems researched in academia.
+In their \citeyear{Pereira2016SurveyOC} paper \citetitle{Pereira2016SurveyOC}, \citeauthor{Pereira2016SurveyOC} survey content based recommender systems.
 
+While content based recommender systems do provide the advantage of not suffering from the cold start problem as CF methods do, solely content based recommender systems miss a great part of the available data in terms of user and item interactions. Solely content based recommender systems will not further be considered in this work.
 
-Match Prediction
+\subsection{Other and Hybrid Recommender Systems}
 
+In their \citeyear{ano2017HybridRS} paper \citetitle{ano2017HybridRS}, \citeauthor{ano2017HybridRS} identify four types of recommendation strategies as listed below.\cite{ano2017HybridRS}
 
-Top-N and Hitrate
+\begin{enumerate}
+	\item Collaborative Filtering (CF)
+	\item Content Based Filtering
+	\item Demographic Filtering
+	\item Knowledge Based Filtering
+\end{enumerate}
 
+Collaborative filtering (CF) was examined in detail in section \ref{sec:rec_cf} and is the recommendation strategy of focus of this work, because Graph and community embedding is used to generate recommendations based on the CF assumption that the graph of users and items contains information valuable for recommendations.
 
+Content based filtering was briefly discussed in section \ref{sec:rec_content}. Content based filtering includes attributes of users and items for computing recommendations.
+
+Demographic filtering specifically targets demographic user attributes such as age, gender, and education for generating recommendations.\cite{ano2017HybridRS}
+
+Knowledge based filtering methods utilize special domain knowledge about the user or the item that is used to generate recommendations. One example of knowledge based filtering methods is constraint based recommender systems\cite{ano2017HybridRS}
+
+In addition to the four recommendation strategies collaborative filtering (CF), content based filtering, demographic filtering, knowledge based filtering, there is the concept of hybrid recommender systems.
+Hybrid recommender systems combine two or more recommendation strategies with different configurations in an ensemble.\cite{ano2017HybridRS} Hybrid recommender systems are super powerful and mostly used in practice,\cite{Amatriain2013BigP} because the hybrid recommender system ensemble benefits from the advantages of each included recommender system and recommendation strategy.
 
 
 \section{Use-Case}
@@ -348,5 +366,21 @@ Netflix utilizes all data which is available, including user ratings and interac
 //TODO
 
 
+\subsection{Evaluation}
+
+As showcased in section \ref{sec:rec_use}, recommender systems are utilized for a multitude of use-cases and are essential for business success in the highly competitive space of online business.
+To find the best recommendation system, academics and companies need to be able to evaluate recommender systems agains baselines and other recommender systems to find the highest performer.
+
+This section provides an overview of the two most prominent methods of evaluating recommendation systems in academia and in the real-world.
+
+
+\subsubsection{Link Prediction}
+
+Link prediction is an established method for testing recommender systems. To evaluate recommender systems with link prediction techniques, the given dataset is split into a training and test split. Usually a big proportion of the test data is utilized for the test dataset. The size of the test dataset is doubled with pairs of sampled unconnected nodes to add negative samples to the test dataset for testing. Then the recommender system is trained on the training dataset. Once the model is fully trained, 
+
+
+\subsubsection{Top-N and Hitrate}
+
+//TDOO
 
 
