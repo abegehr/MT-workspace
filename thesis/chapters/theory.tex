@@ -1,10 +1,14 @@
 \chapter{Generating Social Recommendations}
 
-In this chapter, the algorithm and different options of generating recommendations for social graphs is reviewed in detail. The use-case 
+In this chapter, the algorithm and different options of generating recommendations for social graphs is reviewed in detail. The use-case for recommendations based on community embeddings is friend suggestions, corresponding to the social graph data model in section \ref{sec:rec_dm}. For evaluation top-$N$ with hit rate as performance metric is chosen, due to the real-life application of top-$N$ and hit rate in comparison to standard link prediction evaluation, as described in section \ref{sec:rec_eval}.
+
+To outline the process of computing a graph embedding and generating recommendations based on the computed node and community embeddings and to visualize the advantages and disadvantages of the proposed recommender system, the small karate club dataset, as introduced in section \ref{sec:karate_club}, is used.
+
+Ultimately, the runtime of the proposed recommender system is evaluated and optimization strategies are shared.
 
 \section{Motivation for using Graph Embeddings for Recommender Systems}
 
-//TODO
+Community preserving graph embeddings aim to embed nodes near to one-another which have a high proximity.\cite{Goyal_2018} ComE specifically optimizes for first-, second-, and higher-order proximity in its embeddings.\cite{ComE} Preserving node proximity in the embedding, while having the advantages of an embedding, allows to interpret the distance between node embeddings as similarities, or in the case of friend suggestions, friendship, or possible friendships, between nodes.
 
 \section{Visual Example}
 
