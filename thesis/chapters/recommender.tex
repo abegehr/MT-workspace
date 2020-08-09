@@ -370,7 +370,7 @@ Netflix utilizes all data which is available, including user ratings and interac
 //TODO
 
 
-\subsection{Evaluation}
+\section{Evaluation}
 
 As showcased in section \ref{sec:rec_use}, recommender systems are utilized for a multitude of use-cases and are essential for business success in the highly competitive space of online business.
 To find the best recommendation system, academics and companies need to be able to evaluate recommender systems agains baselines and other recommender systems to find the highest performer.
@@ -378,14 +378,14 @@ To find the best recommendation system, academics and companies need to be able 
 This section provides an overview of the two most prominent methods of evaluating recommendation systems in academia and in the real-world.
 
 
-\subsubsection{Link Prediction}
+\subsection{Link Prediction}
 
 Link prediction is an established method for testing recommender systems. To evaluate recommender systems with link prediction, the given dataset is split into train and test parts. Usually a large proportion of the test data is utilized for the test dataset. The size of the test dataset is doubled with pairs of sampled unconnected nodes to add negative samples to the test dataset for testing. Then the recommender system is trained on the training dataset.
 
 Once the model is fully trained, connections are predicted for node pairs mentioned in the test dataset. Mean average error (MAE) or root mean square error (RMSE) are used as metric for the model error. Model accuracy or area under the curve (AUC) are commonly used as model performance metric.
 
 
-\subsubsection{Top-$N$ and Hit Rate}
+\subsection{Top-$N$ and Hit Rate}
 
 The top-$N$ recommendations with hit rate approach to evaluating recommendation systems offers a more realistic alternative to standard link prediction evaluation. A top-$N$ list is a list of $N$ items to be recommended for a specific user. To evaluate recommender systems with the top-$N$ and hit rate approach, first the dataset is split into train and test data. The test data is chosen more sparsely than for link prediction evaluation. For each user only one or a low number of already consumed or rated items or friends are chosen for the test dataset. Then the model is trained on the training data.
 
