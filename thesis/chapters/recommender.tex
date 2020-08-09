@@ -376,11 +376,29 @@ This section provides an overview of the two most prominent methods of evaluatin
 
 \subsubsection{Link Prediction}
 
-Link prediction is an established method for testing recommender systems. To evaluate recommender systems with link prediction techniques, the given dataset is split into a training and test split. Usually a big proportion of the test data is utilized for the test dataset. The size of the test dataset is doubled with pairs of sampled unconnected nodes to add negative samples to the test dataset for testing. Then the recommender system is trained on the training dataset. Once the model is fully trained, 
+Link prediction is an established method for testing recommender systems. To evaluate recommender systems with link prediction, the given dataset is split into train and test parts. Usually a large proportion of the test data is utilized for the test dataset. The size of the test dataset is doubled with pairs of sampled unconnected nodes to add negative samples to the test dataset for testing. Then the recommender system is trained on the training dataset.
+
+Once the model is fully trained, connections are predicted for node pairs mentioned in the test dataset. Mean average error (MAE) or root mean square error (RMSE) are used as metric for the model error. Model accuracy or area under the curve (AUC) are commonly used as model performance metric.
 
 
-\subsubsection{Top-N and Hitrate}
+\subsubsection{Top-$N$ and Hit Rate}
 
-//TDOO
+The top-$N$ recommendations with hit rate approach to evaluating recommendation systems offers a more realistic alternative to standard link prediction evaluation. A top-$N$ list is a list of $N$ items to be recommended for a specific user. To evaluate recommender systems with the top-$N$ and hit rate approach, first the dataset is split into train and test data. The test data is chosen more sparsely than for link prediction evaluation. For each user only one or a low number of already consumed or rated items or friends are chosen for the test dataset. Then the model is trained on the training data.
+
+Once the model is trained, a list of top-$N$ recommendations is generated for each test-user. If the test-item corresponding to the test-user is in the test-user's top-$N$ list, a hit is counted, otherwise a miss is counted. The hit rate is defined as quotient of hits over all test-users.
+
+Utilizing the top-$N$ approach with hit rate to evaluating recommender systems is advantageous to evaluating recommender systems by the standard link prediction approach, because the top-$N$ approach is more realistic for actual recommender system use-cases. When you open Netflix, Amazon, Youtube, or Facebook friend suggestions, one or multiple top-$N$ recommendation lists are generated and displayed. If you click on an item and buy, watch, or befriend, that is a hit, otherwise it is a miss.
+
+
+
+
+
+
+
+
+
+
+
+
 
 
