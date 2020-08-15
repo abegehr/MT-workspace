@@ -58,6 +58,7 @@ The simple consumption-based data model can be extended by weighting the relatio
 The data model extended by ratings, depicted in figure \ref{fig:rec_dm2} can used for example for movie streaming services and e-commerce shops. Ratings are often times necessary to make useful recommendations. For example, it is not solely important, if a user watched a movie, but also if the user liked or disliked the movie.
 
 \subsubsection{Social}
+\label{sec:social_dm}
 
 Next to consumption and rating data models supporting recommendations, there is an even simpler model, which supports recommender systems. In the social data model, no distinction is made between users and items. Users are both the subject and object of the recommendation.
 
@@ -387,6 +388,7 @@ Once the model is fully trained, connections are predicted for node pairs mentio
 
 
 \subsection{Top-$N$ and Hit Rate}
+\label{sec:topn_hitrate}
 
 The top-$N$ recommendations with hit rate approach to evaluating recommendation systems offers a more realistic alternative to standard link prediction evaluation. A top-$N$ list is a list of $N$ items to be recommended for a specific user. To evaluate recommender systems with the top-$N$ and hit rate approach, first the dataset is split into train and test data. The test data is chosen more sparsely than for link prediction evaluation. For each user only one or a low number of already consumed or rated items or friends are chosen for the test dataset. Then the model is trained on the training data.
 
