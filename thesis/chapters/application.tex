@@ -17,7 +17,9 @@ The dataset, which will be used to generate and then evaluate friend suggestions
 
 The \citetitle{social_circles_fb} dataset was downloaded from the \citeauthor{social_circles_fb}'s Stanford Network Analysis Project (SNAP) at \citeurl{social_circles_fb}.\cite{social_circles_fb}
 
-The following dataset statistics are published with the \citetitle{social_circles_fb} dataset:
+\subsection{Dataset Statistics}
+
+The following dataset statistics are published with the \citetitle{social_circles_fb} dataset at \citeurl{social_circles_fb}:
 
 \begin{table}[H]
 	\centering
@@ -25,22 +27,34 @@ The following dataset statistics are published with the \citetitle{social_circle
 		 Attribute & Value \\
 		 \hline
 		 \hline
-		 Nodes & 4039 \\
+		 Nodes & $4039$ \\
 		 \hline
-		 Edges & 88234 \\
+		 Edges & $88234$ \\
 		 \hline
-		 Nodes in largest WCC & 4039 \\
+		 Nodes in largest WCC & $4039$ \\
 		 \hline
-		 Edges in largest WCC & 88234 \\
+		 Edges in largest WCC & $88234$ \\
 		 \hline
-		 Nodes in largest SCC & 4039 \\
+		 Nodes in largest SCC & $4039$ \\
 		 \hline
-		 Edges in largest SCC & 88234 \\
+		 Edges in largest SCC & $88234$ \\
+		 \hline
+		 Average clustering coefficient & $0.6055$ \\
+		 \hline
+		 Number of triangles & $1612010$ \\
+		 \hline
+		 Fraction of closed triangles & $0.2647$ \\
+		 \hline
+		 Diameter (longest shortest path) & $8$ \\
+		 \hline
+		 90-percentile effective diameter & $4.7$ \\
 		 
 	\end{tabular}
 	\caption{Dataset statistics of the \citetitle{social_circles_fb} graph.\cite{social_circles_fb}}
 	\label{table:params_DBLP}
 \end{table}
+
+\subsection{WCC and SCC}
 
 WCC stands for weakly connected component. A WCC is connected subgraph, in that, from any node part of the WCC, all other nodes of the WCC can be reached in a finite number of steps, while disregarding direction of edges.
 
@@ -50,7 +64,13 @@ For undirected graphs, the distinction between WCC and SCC cannot be made, since
 
 The \citetitle{social_circles_fb}'s WCC and SCC are equal, since the graph is undirected. The number of nodes and edges of the \citetitle{social_circles_fb} dataset are equal to the number of nodes and edges of the graph's WCC and SCC; therefore, the \cite{social_circles_fb} graph of Facebook friendships contains no segregated subgraphs. This means that from each user in the graph, each other user can be reached in a finite number of hops or in-between friendships.
 
-The maximum number of hops needed to connect two users is represented by the diameter of the graph. A graph's diameter is also called the graph's longest shortest path. The \citetitle{social_circles_fb} graph's longest shortest path is 8. A social graph's diameter of 8 in the same order of magnitude, and therefore aligned to, to the concept of six degrees of separation. Six degrees of separation is the concept, that any two people on this planet can be connected by an average number of six hops. In their \citeyear{Zhang2009SixDO} paper \citetitle{Zhang2009SixDO}, \citeauthor{Zhang2009SixDO} present their mathematical analysis and measurements suggesting, that the concept of six degrees of separation hold in the online shpere of social media as well or even especially.\cite{Zhang2009SixDO}. \citeauthor{Lawrence2015AnalysisOS} further examine the concept of six degrees of separation in their \citeyear{Lawrence2015AnalysisOS} paper \citetitle{Lawrence2015AnalysisOS}.\cite{Lawrence2015AnalysisOS}
+\subsection{Degrees of Separation}
+
+The maximum number of hops needed to connect two users is represented by the diameter of the graph. A graph's diameter is also called the graph's longest shortest path.
+
+The \citetitle{social_circles_fb} graph's diameter or longest shortest path is 8. This means that all pairs of nodes are connected by at most 8 hops. A better measure for the average connectivity of the graph is the 90-percentile effective diameter, which can be obtained by determining distances between all nodes on the graph, sorting the distances ascending, and finding the threshold for which $90\%$ of distances are smaller than the threshold and the remaining $10\%$ of distances are larger or equal to the threshold.\cite{kunegis_blog_path_length} In his blogpost, \citeauthor{kunegis_blog_path_length} determins the 90-percentine effective diameter to be 4.71 for the Slashdot Zoo social network dataset.\cite{kunegis_blog_path_length, slashdot} The Slashdot Zoo network can be considered a comparable graph dataset on structure and size, even though there are multiple types of edges possible, while the \cite{social_circles_fb} graph dataset has just one type of edge: friendship. The Slashdot Zoo dataset is further explored and described by \citeauthor{DBLP:journals/corr/abs-1205-6233} is his \citeyear{DBLP:journals/corr/abs-1205-6233} PHD thesis \citetitle{DBLP:journals/corr/abs-1205-6233} and was published first in the \citeyear{slashdot} \citetitle{slashdot} paper and then as part of the \citeyear{KONECT} \citetitle{KONECT} article.\cite{slashdot, KONECT}
+
+A social graph's diameter of 8 in the same order of magnitude, and therefore aligned to, to the concept of six degrees of separation. Six degrees of separation is the concept, that any two people on this planet can be connected by an average number of six hops. In their \citeyear{Zhang2009SixDO} paper \citetitle{Zhang2009SixDO}, \citeauthor{Zhang2009SixDO} present their mathematical analysis and measurements suggesting, that the concept of six degrees of separation hold in the online shpere of social media as well or even especially.\cite{Zhang2009SixDO}. \citeauthor{Lawrence2015AnalysisOS} further examine the concept of six degrees of separation in their \citeyear{Lawrence2015AnalysisOS} paper \citetitle{Lawrence2015AnalysisOS}.\cite{Lawrence2015AnalysisOS}
 
 //TODO add fb_graph.png
 
