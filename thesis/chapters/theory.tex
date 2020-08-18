@@ -95,6 +95,24 @@ The node classification, plotted as node color, shown in figure \ref{fig:karatec
 
 As can be seen in figure \ref{fig:karateclub/spring}, the two communities in the \citetitle{KarateClubDS} dataset are correctly identified, in spite of the number of communities being initialized with $K=5$. Thanks to the Bayesian approach to community modeling and optimization through variational inference, three unused communities are dropped, which leaves the correct two communities present in \citetitle{KarateClubDS} dataset. The node classification obtained is similar to the node classification published in the \citeyear{ComE} original ComE paper by \citeauthor{ComE}.\cite{ComE}
 
+\subsection{Training and Testing Split}
+
+In this section, \citetitle{KarateClubDS} is split into training and testing parts. 
+
+//TODO
+
+\subsection{Generating Recommendations}
+
+In this section, friend suggestions for the three most-connected users in \citetitle{KarateClubDS} are generated in form of a top-$N$ recommendations list per user.
+
+//TODO
+
+\subsection{Evaluating Recommendations}
+
+In this section, the top-$n$ friend suggestions, generated for the top three most-connected users in \cite{KarateClubDS}, are evaluated against the three removed test edges.
+
+//TODO
+
 \section{Runtime Evaluation and Optimization}
 
 //TODO evaluate runtime and underline that communities can be used to reduce quadratic runtime of cross-joining all users for distance measurement (=link prediction).
