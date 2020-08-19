@@ -138,7 +138,13 @@ The result of splitting \citetitle{KarateClubDS} into training and testing datas
 
 In this section, first node and community embeddings and node classifications are generated with ComE with BGMM and VI from the \citetitle{KarateClubDS} training dataset, then friend suggestions for the testing users are generated in form of a top-$N$ recommendations list per user.
 
-\subsubsection{Generating Embeddings}
+\subsubsection{Computing Embeddings}
+
+Node and community embeddings are computed by ComE with Bayesian Gaussian Mixture Model and Variation Inference (ComE BGMM+VI). The theory of ComE BGMM+VI is described in greater detail in section \ref{sec:ComE_BGMM}.
+
+The embedding algorithm used is ComE with BGMM+VI, based on ComE from the original \citeyear{ComE} paper \citetitle{ComE} by \citeauthor{ComE} and similar to the infinite communities, Bayesian approach introduced with ComE+ in the \citeyear{ComE+} paper \citetitle{ComE+} by \citeauthor{ComE+}.\cite{ComE, ComE+}
+
+While \citeauthor{ComE} did publish a code reference on Github for ComE at \citeurl{ComE_GH}, \citeauthor{ComE+} did not release code with their introduction of ComE+.\cite{ComE+, ComE_GH} This thesis provides code for ComE BGMM+VI at \citeurl{ComE_BGMM_GH}, which is based on the original ComE codebase by \citeauthor{ComE}.\cite{ComE_BGMM_GH}
 
 ComE with BGMM and VI is run with the hyper-parameters listed in figure \ref{table:params_DBLP} on the training dataset (see section \ref{sec:srec_visual_split}).
 
@@ -161,13 +167,13 @@ ComE with BGMM and VI is run with the hyper-parameters listed in figure \ref{tab
     \label{fig:karateclub/train_embedding}
 \end{figure}
 
-Figure \ref{fig:karateclub/train_embedding} shows the embedding generated from \citetitle{KarateClubDS} testing dataset. Although the three testing edges have been removed, the overall graph structure is still present and the two communities are still correctly identified by ComE with Bayesian Gaussian Mixture Model and Variational Inference.
+Figure \ref{fig:karateclub/train_embedding} shows the embedding generated from \citetitle{KarateClubDS} testing dataset. Although the three testing edges have been removed, the overall graph structure remains and the two communities are still correctly identified by ComE with Bayesian Gaussian Mixture Model and Variational Inference, even though the number of communities is initialized with $K=5$.
 
 Comparing figure \ref{fig:karateclub/spring} with figure \ref{fig:karateclub/train_embedding}, it is visible, that the three testing edges as referenced in section \ref{sec:srec_visual_split} are removed from the training dataset.
 
 \subsubsection{Computing Friend Suggestions}
 
-Now that embeddings are generated, top-$N$ friend suggestion recommendations are generated from the training embeddings for testing.
+Now that embeddings are generated, top-$N$ friend suggestion recommendations are generated from the training node and community embeddings for testing.
 
 To determine friend suggestions from the node and community embeddings for the three test users, for each test user, a list of all users of the same community is generated in descending order by euclidean distance between embeddings.
 
@@ -236,6 +242,8 @@ To determine friend suggestions from the node and community embeddings for the t
 \end{table}
 
 //TODO compute and enter correct data into table \ref{table:karateclub_emb_dists}.
+
+From this ranked list of users in the same community, the top-$N$ users, by embedding distance, are chosen to be presented to the testing user as friend suggestion.
 
 
 \subsection{Evaluating Recommendations}
