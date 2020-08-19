@@ -175,7 +175,7 @@ Comparing figure \ref{fig:karateclub/spring} with figure \ref{fig:karateclub/tra
 
 Now that embeddings are generated, top-$N$ friend suggestion recommendations are generated from the training node and community embeddings for testing.
 
-To determine friend suggestions from the node and community embeddings for the three test users, for each test user, a list of all users of the same community is generated in descending order by euclidean distance between embeddings.
+For each testing user, a ranked list of other users, who do not yet have a friendship edge to the original user and are in the same community, is generated. A test user's friend suggestion list is ordered in descending order by euclidean distance between the user's node's embeddings.
 
 \begin{table}[H]
 	\centering
@@ -185,74 +185,88 @@ To determine friend suggestions from the node and community embeddings for the t
 			 Node & Distance \\
 			 \hline
 			 \hline
-			 33 & 17 \\
+			 24 & $0.137181$ \\
 			 \hline
-			 0 & 16 \\
+			 25 & $0.214332$ \\
 			 \hline
-			 32 & 12 \\
-			 \hline
-			 2 & 10 \\
-			 \hline
-			 1 & 9 \\
+			 \textbf{23} & $0.543287$ \\
 			 
 		\end{tabular}
 		\caption{user 33}
     \end{subfigure}%
-    %
     \begin{subfigure}{.3\textwidth}
 		\begin{tabular}{ c | r } 
 			 Node & Distance \\
 			 \hline
 			 \hline
-			 33 & 17 \\
+			 \textbf{1} & $0.322270$ \\
 			 \hline
-			 0 & 16 \\
-			 \hline
-			 32 & 12 \\
-			 \hline
-			 2 & 10 \\
-			 \hline
-			 1 & 9 \\
+			 16 & $1.030336$ \\
 			 
 		\end{tabular}
 		\caption{user 0}
     \end{subfigure}%
-    %
     \begin{subfigure}{.3\textwidth}
 		\begin{tabular}{ c | r } 
 			 Node & Distance \\
 			 \hline
 			 \hline
-			 33 & 17 \\
+			 25 & $0.039816$ \\
 			 \hline
-			 0 & 16 \\
+			 24 & $0.045994$ \\
 			 \hline
-			 32 & 12 \\
+			 27 & $0.182484$ \\
 			 \hline
-			 2 & 10 \\
+			 26 & $0.255288$ \\
 			 \hline
-			 1 & 9 \\
+			 28 & $0.356683$ \\
+			 \hline
+			 9 & $0.501317$ \\
+			 \hline
+			 \textbf{30} & $0.668306$ \\
 			 
 		\end{tabular}
 		\caption{user 32}
-    \end{subfigure}%
-    %
+    \end{subfigure}
+    
 	\caption{Testing users distances in embedding to all users of same community membership, descending by distance.}
 	\label{table:karateclub_emb_dists}
 \end{table}
 
-//TODO compute and enter correct data into table \ref{table:karateclub_emb_dists}.
+//TODO include friends and users from other communities in lists for better overview?
 
-From this ranked list of users in the same community, the top-$N$ users, by embedding distance, are chosen to be presented to the testing user as friend suggestion.
+We can see that the testing user's removed edges make it to the lists successfully; therefore, the removed friends are in the same community as the test users and positive recommendations can be made.
 
+From these ranked lists of users in the same community that are not yet friends, the top-$N$ users, by embedding distance, are chosen to be presented to the testing user as friend suggestion.
 
 \subsection{Evaluating Recommendations}
 \label{sec:srec_visual_eval}
 
 In this section, the top-$n$ friend suggestions, generated for the testing users, are evaluated against the three removed test edges.
 
-//TODO
+The ranked lists of friend-suggestions shown in figure \ref{fig:karateclub_emb_dists} can now be used to determine top-$N$ friend suggestions for each testing user and evaluate the recommendations my the hit rate metric, as introduced in section \ref{sec:topn_hitrate}. For comparability, the hit rate is plotted against all values for $N$ in the top-$N$ recommendations for each testing user until the hit rate reaches total hits:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.6\textwidth]{images/karateclub/hit_rates.png}
+	\caption{Hit rates from top-$N$ recommendations on \citetitle{KarateClubDS}.}
+    \label{fig:karateclub/hit_rates}
+\end{figure}
+
+Figure \ref{fig:karateclub/hit_rates} shows promising results for this small, visual-test dataset \citetitle{KarateClubDS}. The achieved hit rate starts at $33\%$ for $N=1$, reaches $67\%$ at $N=3$, and maxes out at $100\%$ for $N=7$. This means, that when presenting one of our test users, in this simple example, with three friend suggestions, at least in $66\%$ of cases a friend suggestion would be of interest.
+
+While the hit rate achieved in the simple example on the small \citetitle{KarateClubDS} here, does look promising, a larger dataset needs to be tested in order to quantitatively evaluate the recommendation systems performance. In chapter \ref{ch:facebook} the friend suggestion recommender system presented here is evaluated against the \citetitle{social_circles_fb} graph.
 
 \section{Runtime Evaluation and Optimization}
 
 //TODO evaluate runtime and underline that communities can be used to reduce quadratic runtime of cross-joining all users for distance measurement (=link prediction).
+
+//TODO algorithm in pseudo code
+
+
+
+
+
+
+
+
