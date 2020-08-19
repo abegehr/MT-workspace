@@ -44,7 +44,7 @@ In this section the small \citetitle{KarateClubDS} dataset will be used to visua
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{images/karateclub/spring.png}
-	\caption{\citetitle{KarateClubDS} graph plotted with the Python network package networkx and spring layout.\cite{networkx}}
+	\caption{\citetitle{KarateClubDS} plotted with the Python network package networkx and spring layout.\cite{networkx}}
     \label{fig:karateclub/spring}
 \end{figure}
 
@@ -96,20 +96,152 @@ The node classification, plotted as node color, shown in figure \ref{fig:karatec
 As can be seen in figure \ref{fig:karateclub/spring}, the two communities in the \citetitle{KarateClubDS} dataset are correctly identified, in spite of the number of communities being initialized with $K=5$. Thanks to the Bayesian approach to community modeling and optimization through variational inference, three unused communities are dropped, which leaves the correct two communities present in \citetitle{KarateClubDS} dataset. The node classification obtained is similar to the node classification published in the \citeyear{ComE} original ComE paper by \citeauthor{ComE}.\cite{ComE}
 
 \subsection{Training and Testing Split}
+\label{sec:srec_visual_split}
 
-In this section, \citetitle{KarateClubDS} is split into training and testing parts. 
+In this section, \citetitle{KarateClubDS} is split into training and testing parts. The training dataset will be used in section \ref{sec:srec_visual_rec} to generate friend suggestions. The testing dataset will be used in section \ref{sec:srec_visual_eval} to evaluate friend suggestions.
 
-//TODO
+The chosen format for recommendations is a top-$N$ list of friend suggestions per testing user, as described in section \ref{sec:topn_hitrate}. For evaluation, the leave-one-out (LOO) method is used, where for each testing user one edge is left out, then if the left out edge is in the user's top-$N$ recommendations, a hit is counted, otherwise a miss is recorded. The leave-one-out method is widely used in literature for evaluating recommender systems.\cite{Zhao2019ATS, He2017NeuralCF}
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{ c | r } 
+		 Node & Degree \\
+		 \hline
+		 \hline
+		 33 & 17 \\
+		 \hline
+		 0 & 16 \\
+		 \hline
+		 32 & 12 \\
+		 \hline
+		 2 & 10 \\
+		 \hline
+		 1 & 9 \\
+		 
+	\end{tabular}
+	\caption{\citetitle{KarateClubDS}'s user nodes with the highest degree (most edges), descending, top five.\cite{KarateClubDS}}
+	\label{table:karateclub_users_desc}
+\end{table}
+
+For users 33 (degree: 17), 0 (degree: 16), and 32 (degree: 12), each one edge is removed. The following edges are removed from the training dataset and added to the testing dataset:
+
+\begin{enumerate}
+   \item For user 33, the edge to user 23 is removed from the training data and added to the testing data.
+   \item For user 0, the edge to user 1 is removed from the training data and added to the testing data.
+   \item For user 32, the edge to user 30 is removed from the training data and added to the testing data.
+\end{enumerate}
+
+The result of splitting \citetitle{KarateClubDS} into training and testing datasets is a training dataset with 34 nodes and 75 edges and a testing dataset with 3 edges to test for for 3 testing users.
 
 \subsection{Generating Recommendations}
+\label{sec:srec_visual_rec}
 
-In this section, friend suggestions for the three most-connected users in \citetitle{KarateClubDS} are generated in form of a top-$N$ recommendations list per user.
+In this section, first node and community embeddings and node classifications are generated with ComE with BGMM and VI from the \citetitle{KarateClubDS} training dataset, then friend suggestions for the testing users are generated in form of a top-$N$ recommendations list per user.
 
-//TODO
+\subsubsection{Generating Embeddings}
+
+ComE with BGMM and VI is run with the hyper-parameters listed in figure \ref{table:params_DBLP} on the training dataset (see section \ref{sec:srec_visual_split}).
+
+\begin{figure}[H]
+    \centering
+    
+    \begin{subfigure}{.5\textwidth}
+        \centering
+        \includegraphics[width=1\linewidth]{images/karateclub/graph_5.png}
+		\caption{graph}
+    \end{subfigure}%
+    %
+    \begin{subfigure}{.5\textwidth}
+        \centering
+        \includegraphics[width=1\linewidth]{images/karateclub/embeddings_5.png}
+		\caption{embedding}
+    \end{subfigure}%
+	%
+	\caption{\citetitle{KarateClubDS} training dataset (a) spring layout graph and (b) node and community embedding and node classification.}
+    \label{fig:karateclub/train_embedding}
+\end{figure}
+
+Figure \ref{fig:karateclub/train_embedding} shows the embedding generated from \citetitle{KarateClubDS} testing dataset. Although the three testing edges have been removed, the overall graph structure is still present and the two communities are still correctly identified by ComE with Bayesian Gaussian Mixture Model and Variational Inference.
+
+Comparing figure \ref{fig:karateclub/spring} with figure \ref{fig:karateclub/train_embedding}, it is visible, that the three testing edges as referenced in section \ref{sec:srec_visual_split} are removed from the training dataset.
+
+\subsubsection{Computing Friend Suggestions}
+
+Now that embeddings are generated, top-$N$ friend suggestion recommendations are generated from the training embeddings for testing.
+
+To determine friend suggestions from the node and community embeddings for the three test users, for each test user, a list of all users of the same community is generated in descending order by euclidean distance between embeddings.
+
+\begin{table}[H]
+	\centering
+	
+    \begin{subfigure}{.3\textwidth}
+		\begin{tabular}{ c | r } 
+			 Node & Distance \\
+			 \hline
+			 \hline
+			 33 & 17 \\
+			 \hline
+			 0 & 16 \\
+			 \hline
+			 32 & 12 \\
+			 \hline
+			 2 & 10 \\
+			 \hline
+			 1 & 9 \\
+			 
+		\end{tabular}
+		\caption{user 33}
+    \end{subfigure}%
+    %
+    \begin{subfigure}{.3\textwidth}
+		\begin{tabular}{ c | r } 
+			 Node & Distance \\
+			 \hline
+			 \hline
+			 33 & 17 \\
+			 \hline
+			 0 & 16 \\
+			 \hline
+			 32 & 12 \\
+			 \hline
+			 2 & 10 \\
+			 \hline
+			 1 & 9 \\
+			 
+		\end{tabular}
+		\caption{user 0}
+    \end{subfigure}%
+    %
+    \begin{subfigure}{.3\textwidth}
+		\begin{tabular}{ c | r } 
+			 Node & Distance \\
+			 \hline
+			 \hline
+			 33 & 17 \\
+			 \hline
+			 0 & 16 \\
+			 \hline
+			 32 & 12 \\
+			 \hline
+			 2 & 10 \\
+			 \hline
+			 1 & 9 \\
+			 
+		\end{tabular}
+		\caption{user 32}
+    \end{subfigure}%
+    %
+	\caption{Testing users distances in embedding to all users of same community membership, descending by distance.}
+	\label{table:karateclub_emb_dists}
+\end{table}
+
+//TODO compute and enter correct data into table \ref{table:karateclub_emb_dists}.
+
 
 \subsection{Evaluating Recommendations}
+\label{sec:srec_visual_eval}
 
-In this section, the top-$n$ friend suggestions, generated for the top three most-connected users in \cite{KarateClubDS}, are evaluated against the three removed test edges.
+In this section, the top-$n$ friend suggestions, generated for the testing users, are evaluated against the three removed test edges.
 
 //TODO
 
