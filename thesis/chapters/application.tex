@@ -119,7 +119,28 @@ From the low-resolution and two-dimensional plotted graph of the \citetitle{soci
 
 \section{Training and Testing Split}
 
-//TODO
+In this section the training and testing dataset split performed on the \citetitle{social_circles_fb} graph dataset is described.
+
+To properly evaluate the friend suggestion recommendations generated in section \ref{sec:fb_rec}, the data needs to be split into training and testing datasets. Friend suggestions will be generated from the training dataset only and will be evaluated on the testing dataset.
+
+To determine the best training-testing split for the data, first, the whole \citetitle{social_circles_fb} graph is explored.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/fb/degree_hist.png}
+    \caption{\citetitle{social_circles_fb} graph's degree histogram plotted with \citetitle{jeff_reback_2020_3964380}.\cite{jeff_reback_2020_3964380, mckinney-proc-scipy-2010}}
+    \label{fig:fb_degree_hist}
+\end{figure}
+
+Figure \ref{fig:fb_degree_hist} shows the distribution of node's degrees, in other words user's friend count, of the \citetitle{social_circles_fb} graph. The friend counts are clearly pareto distributed for the \citetitle{social_circles_fb} graph. A pareto distribution describes is characterized by the observation, that the majority of nodes have a small number of connections, while a few nodes have a the mayority of connections.\cite{Newman2004PowerLP}
+
+Since many users, in the \citetitle{social_circles_fb} graph, have a low number of friends, recommendations are not computed for all users, but only for users with at least 50 friends. The threshold of 50 friends for considering users for the testing dataset has be set, because generating friend suggestions soeley based on the friendship graph's structure for users who are not established in the structure seems counter intuitive. 1169 of the 4039 users of the \citetitle{social_circles_fb} graph have at least 50 connections and will be used for testing friend suggestions.
+
+Now that the testing users are identified, next, the leave-one-out method is employed for obtaining one testing friendship per testing user. The friendship chosen to leave out for testing for each testing user is chosen randomly using NumPy's random choice.\cite{oliphant2006guide, van2011numpy}
+
+Since they do not add information to the training set, users with one connection are removed from the dataset. Before the removal of singularly connected users, the \citetitle{social_circles_fb} graph had 88234 edges, while after the removal 88159 edges were still present. Therefore 75 edges and users were removed through filtering to users with more than one connection.
+
+//TODO training and testing dataset statistics.
 
 \section{Generating Recommendations}
 \label{sec:fb_rec}
@@ -144,4 +165,30 @@ Similar to the process described in section \ref{sec:srec_visual}, recommendatio
 \section{Evaluation}
 \label{sec:fb_eval}
 
-//TODO
+Friend suggestions were generated for testing users of the \citetitle{social_circles_fb} graph dataset in the previous sections. In this section, the resulting friend suggestions are evaluated through the hit rate metric.
+
+The following two charts show the hit rates for top-$N$ recommendations where $N$ is the number of recommendations tested. A recommendation is a hit, if the top-$N$ recommendations includes the testing edge, otherwise a miss is counted. The hit-rate is the number of hits over all tests. Hit rates are presented in dependance of the number of recommendations $N$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/fb/hit_rates.png}
+    \caption{Hit rates of friend suggestions generated in section \ref{sec:fb_rec} on linear $N$ scale.}
+    \label{fig:fb_hit_rates}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/fb/hit_rates_log.png}
+    \caption{Hit rates of friend suggestions generated in section \ref{sec:fb_rec} on log $N$ scale.}
+    \label{fig:fb_hit_rates}
+\end{figure}
+
+Two hit rate lines are shown. The blue line shows the hit rates when generating recommendations by comparing all users. The red line shows the hit rate when generating recommendations from only users in the same community as the testing user.
+
+The hit rates obtained from all users and from users only in the same community as the testing user are both satisfying results.
+
+//TODO describe evaluation
+
+
+
+
