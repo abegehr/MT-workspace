@@ -1,2 +1,272 @@
-\chapter{Theory}
+\chapter{Generating Social Recommendations}
+\label{ch:social_rec}
+
+In this chapter, the process for generating recommendations for social graphs is reviewed in detail. The chosen use-case is friend suggestions, corresponding to the social graph data model in section \ref{sec:rec_dm}. For evaluation top-$N$ with hit rate as performance metric is used, due to the real-life application of top-$N$ and hit rate in comparison to standard link prediction evaluation, as described in section \ref{sec:rec_eval}.
+
+To outline the process of computing a graph embedding and generating recommendations based on the computed node and community embeddings and to visualize the advantages and disadvantages of the proposed recommender system, the small karate club dataset, as introduced in section \ref{sec:karate_club}, is used.
+
+A clear case is made for using community embeddings for friend suggestion recommender systems and supported by visual evidence.
+
+The runtime of the proposed recommender system is evaluated. While generating friend suggestions for one user is achievable in linear time, this means that generating friend suggestion recommendations for all users requires quadratic time. An optimization strategies is shared, which reduces the required runtime for generating a users recommendation by only considering users in the same community. This optimization reduces the runtime for generating friend suggestions for all user with precomputed embeddings to $O(\frac{N^2}{K})$, where $N$ is the number of users and $K$ is the number of communities.
+
+\section{Motivation for using Graph Embeddings for Recommender Systems}
+\label{sec:srec_motiv}
+
+For generating social recommendations in form of friend suggestions, we will assume the simplest social data model as described in \ref{sec:rec_dm}. The referenced data model includes only one type of node and one type of edge: users and friendship relations. More complex versions of the social data model could incorporate, for example, friendship ratings (weights), negative friendships (enemyship), or time dependency (timestamps). Attributes going beyond the simply users and friendships will not be considered here for simplicity.
+
+Community preserving graph embeddings aim to embed nodes near to one-another which have a high proximity.\cite{Goyal_2018} ComE specifically optimizes first-, second-, and higher-order proximity in its node embeddings and embeds communities as a Gaussian Mixture Model which allows clustering and classification of nodes.\cite{ComE}
+
+Node embeddings are computed with ComE based on first-, second-, and higher-order proximity of friendships between users, therefore allowing for the following three proximity correspondencies:
+
+\begin{enumerate}
+   \item First-order proximity corresponds to a user's direct friends. Users that are directly linked through a friendship should have adjacent embeddings.
+   \item Second-order proximity corresponds to a user's friends of friends. Users that have many of the same friends should have adjacent embeddings.
+   \item Higher-order (community) proximity corresponds to a user's groups of friends. Users that are in the same group of friends should have adjacent embeddings.
+\end{enumerate}
+
+The three correspondencies of user nodes's first-, second-, and higher-order proximity to a user's network of friends, clearly align the embedding goal of ComE with a correspondence measure between users.
+
+As described in chapter \ref{ch:motivation}, visually underlined in chapter \ref{ch:come_visual}, and quantitatively evaluated in chapter \ref{ch:come_eval}, utilizing a Bayesian Gaussian Mixture model with Variational Inference (BGMM+VI) can be advantageous over the standard Gaussian Mixture Model with Expectation Maximization (GMM+EM) for ComE's community embeddings, especially when the number of communities $K$ is unknown. ComE utilizes the hyper-parameter of number of communities $K$ for optimizing higher-proximity through community embedding. Since the number of communities in friendship graphs can be assumed unknown, the variant of ComE which takes a Bayesian approach to community embeddings as described in \ref{ch:motivation} will be utilized.
+
+The simple social data model with only users as nodes and friendships as edges, allows defining distance in node embedding as a measure of friendship, or friendship possibility, between user nodes. Employing ComE with a Bayesian Gaussian Mixture Model and Variational Inference for community embedding allows optimizing of higher-order proximity even with incomplete knowledge of the number of communities $K$.
+
+\section{Visual Example}
+\label{sec:srec_visual}
+
+In this section the motivation for generating friend suggestions using node and community embeddings, as presented in section \ref{sec:srec_motiv}, is underlined with a visual example of generating and evaluating friend suggestions on a small dataset, \citetitle{KarateClubDS}.
+
+\subsection{Dataset}
+
+The \citetitle{KarateClubDS} dataset, as introduced on section \ref{sec:karate_club}, was utilized in chapter \ref{ch:come_visual} to visually underline the advantage of utilizing a Bayesian Gaussian Mixture Model with Variational Inference instead of a standard Gaussian Mixture Model with Expectation Maximization for ComE's community embedding step when the knowledge of number of communities is incomplete.
+
+In this section the small \citetitle{KarateClubDS} dataset will be used to visually underline the possibility of using node embedding and classifications generated by ComE with BGMM and VI especially for generating social recommendations in form of friend suggestions for people nodes on the karate club graph.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/karateclub/spring.png}
+	\caption{\citetitle{KarateClubDS} plotted with the Python network package networkx and spring layout.\cite{networkx}}
+    \label{fig:karateclub/spring}
+\end{figure}
+
+Figure \ref{fig:karateclub/spring} shows the 34 nodes and 78 edges of the \citetitle{KarateClubDS} dataset plotted as a graph with the Python network package networkx and integrated spring layout.\cite{networkx} The spring layout simulates a fore-directed-representation of the network, by treating edges as springs pulling nodes together and treating nodes as repelling objects, sometimes called an anti-gravity force.\cite{networkx} Spring layout aims to preserve first-order proximity, while spreading out the graph.
+
+The node classification, plotted as node color, shown in figure \ref{fig:karateclub/spring} was obtained by running ComE with BGMM and VI with the following hyper-parameters:
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{ l | c | r } 
+		 parameter & notation & value \\
+		 \hline
+		 \hline
+		 number\_walks & $\gamma$ & 10 \\
+		 \hline
+		 walk\_length & $\ell$ & 80 \\
+		 \hline
+		 representation\_size & $D$ & 2 \\
+		 \hline
+		 num\_workers & \empty & 10 \\
+		 \hline
+		 num\_iter & $N$ & 3 \\
+		 \hline
+		 reg\_covar & \empty & 0.00001 \\
+		 \hline
+		 batch\_size & \empty & 50 \\
+		 \hline
+		 window\_size & $\zeta$ & 10 \\
+		 \hline
+		 negative & $m$ & 5 \\
+		 \hline
+		 lr & \empty & 0.025 \\
+		 \hline
+		 alpha & $\alpha$ & 0.1 \\
+		 \hline
+		 beta & $\beta$ & 0.1 \\
+		 \hline
+		 down\_sampling & \empty & 0.0 \\
+		 \hline
+		 concentration & $\Gamma$ & $10^{-5}$ \\
+		 \hline
+		 k & $K$ & $5$ \\
+		 
+	\end{tabular}
+	\caption{Hyper-Parameters used for the Karateclub dataset for generating friend suggestions. See table \ref{table:params_ComE} for descriptions of hyper-parameters.}
+	\label{table:params_DBLP}
+\end{table}
+
+As can be seen in figure \ref{fig:karateclub/spring}, the two communities in the \citetitle{KarateClubDS} dataset are correctly identified, in spite of the number of communities being initialized with $K=5$. Thanks to the Bayesian approach to community modeling and optimization through variational inference, three unused communities are dropped, which leaves the correct two communities present in \citetitle{KarateClubDS} dataset. The node classification obtained is similar to the node classification published in the \citeyear{ComE} original ComE paper by \citeauthor{ComE}.\cite{ComE}
+
+\subsection{Training and Testing Split}
+\label{sec:srec_visual_split}
+
+In this section, \citetitle{KarateClubDS} is split into training and testing parts. The training dataset will be used in section \ref{sec:srec_visual_rec} to generate friend suggestions. The testing dataset will be used in section \ref{sec:srec_visual_eval} to evaluate friend suggestions.
+
+The chosen format for recommendations is a top-$N$ list of friend suggestions per testing user, as described in section \ref{sec:topn_hitrate}. For evaluation, the leave-one-out (LOO) method is used, where for each testing user one edge is left out, then if the left out edge is in the user's top-$N$ recommendations, a hit is counted, otherwise a miss is recorded. The leave-one-out method is widely used in literature for evaluating recommender systems.\cite{Zhao2019ATS, He2017NeuralCF}
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{ c | r } 
+		 Node & Degree \\
+		 \hline
+		 \hline
+		 33 & 17 \\
+		 \hline
+		 0 & 16 \\
+		 \hline
+		 32 & 12 \\
+		 \hline
+		 2 & 10 \\
+		 \hline
+		 1 & 9 \\
+		 
+	\end{tabular}
+	\caption{\citetitle{KarateClubDS}'s user nodes with the highest degree (most edges), descending, top five.\cite{KarateClubDS}}
+	\label{table:karateclub_users_desc}
+\end{table}
+
+For users 33 (degree: 17), 0 (degree: 16), and 32 (degree: 12), each one edge is removed. The following edges are removed from the training dataset and added to the testing dataset:
+
+\begin{enumerate}
+   \item For user 33, the edge to user 23 is removed from the training data and added to the testing data.
+   \item For user 0, the edge to user 1 is removed from the training data and added to the testing data.
+   \item For user 32, the edge to user 30 is removed from the training data and added to the testing data.
+\end{enumerate}
+
+The result of splitting \citetitle{KarateClubDS} into training and testing datasets is a training dataset with 34 nodes and 75 edges and a testing dataset with 3 edges to test for for 3 testing users.
+
+\subsection{Generating Recommendations}
+\label{sec:srec_visual_rec}
+
+In this section, first node and community embeddings and node classifications are generated with ComE with BGMM and VI from the \citetitle{KarateClubDS} training dataset, then friend suggestions for the testing users are generated in form of a top-$N$ recommendations list per user.
+
+\subsubsection{Computing Embeddings}
+
+Node and community embeddings are computed by ComE with Bayesian Gaussian Mixture Model and Variation Inference (ComE BGMM+VI). The theory of ComE BGMM+VI is described in greater detail in section \ref{sec:ComE_BGMM}.
+
+The embedding algorithm used is ComE with BGMM+VI, based on ComE from the original \citeyear{ComE} paper \citetitle{ComE} by \citeauthor{ComE} and similar to the infinite communities, Bayesian approach introduced with ComE+ in the \citeyear{ComE+} paper \citetitle{ComE+} by \citeauthor{ComE+}.\cite{ComE, ComE+}
+
+While \citeauthor{ComE} did publish a code reference on Github for ComE at \citeurl{ComE_GH}, \citeauthor{ComE+} did not release code with their introduction of ComE+.\cite{ComE+, ComE_GH} This thesis provides code for ComE BGMM+VI at \citeurl{ComE_BGMM_GH}, which is based on the original ComE codebase by \citeauthor{ComE}.\cite{ComE_BGMM_GH}
+
+ComE with BGMM and VI is run with the hyper-parameters listed in figure \ref{table:params_DBLP} on the training dataset (see section \ref{sec:srec_visual_split}).
+
+\begin{figure}[H]
+    \centering
+    
+    \begin{subfigure}{.5\textwidth}
+        \centering
+        \includegraphics[width=1\linewidth]{images/karateclub/graph_5.png}
+		\caption{graph}
+    \end{subfigure}%
+    %
+    \begin{subfigure}{.5\textwidth}
+        \centering
+        \includegraphics[width=1\linewidth]{images/karateclub/embeddings_5.png}
+		\caption{embedding}
+    \end{subfigure}%
+	%
+	\caption{\citetitle{KarateClubDS} training dataset (a) spring layout graph and (b) node and community embedding and node classification.}
+    \label{fig:karateclub/train_embedding}
+\end{figure}
+
+Figure \ref{fig:karateclub/train_embedding} shows the embedding generated from \citetitle{KarateClubDS} testing dataset. Although the three testing edges have been removed, the overall graph structure remains and the two communities are still correctly identified by ComE with Bayesian Gaussian Mixture Model and Variational Inference, even though the number of communities is initialized with $K=5$.
+
+Comparing figure \ref{fig:karateclub/spring} with figure \ref{fig:karateclub/train_embedding}, it is visible, that the three testing edges as referenced in section \ref{sec:srec_visual_split} are removed from the training dataset.
+
+\subsubsection{Computing Friend Suggestions}
+
+Now that embeddings are generated, top-$N$ friend suggestion recommendations are generated from the training node and community embeddings for testing.
+
+For each testing user, a ranked list of other users, who do not yet have a friendship edge to the original user and are in the same community, is generated. A test user's friend suggestion list is ordered in descending order by euclidean distance between the user's node's embeddings.
+
+\begin{table}[H]
+	\centering
+	
+    \begin{subfigure}{.3\textwidth}
+		\begin{tabular}{ c | r } 
+			 Node & Distance \\
+			 \hline
+			 \hline
+			 24 & $0.137181$ \\
+			 \hline
+			 25 & $0.214332$ \\
+			 \hline
+			 \textbf{23} & $0.543287$ \\
+			 
+		\end{tabular}
+		\caption{user 33}
+    \end{subfigure}%
+    \begin{subfigure}{.3\textwidth}
+		\begin{tabular}{ c | r } 
+			 Node & Distance \\
+			 \hline
+			 \hline
+			 \textbf{1} & $0.322270$ \\
+			 \hline
+			 16 & $1.030336$ \\
+			 
+		\end{tabular}
+		\caption{user 0}
+    \end{subfigure}%
+    \begin{subfigure}{.3\textwidth}
+		\begin{tabular}{ c | r } 
+			 Node & Distance \\
+			 \hline
+			 \hline
+			 25 & $0.039816$ \\
+			 \hline
+			 24 & $0.045994$ \\
+			 \hline
+			 27 & $0.182484$ \\
+			 \hline
+			 26 & $0.255288$ \\
+			 \hline
+			 28 & $0.356683$ \\
+			 \hline
+			 9 & $0.501317$ \\
+			 \hline
+			 \textbf{30} & $0.668306$ \\
+			 
+		\end{tabular}
+		\caption{user 32}
+    \end{subfigure}
+    
+	\caption{Testing users distances in embedding to all users of same community membership, descending by distance.}
+	\label{table:karateclub_emb_dists}
+\end{table}
+
+//TODO include friends and users from other communities in lists for better overview?
+
+We can see that the testing user's removed edges make it to the lists successfully; therefore, the removed friends are in the same community as the test users and positive recommendations can be made.
+
+From these ranked lists of users in the same community that are not yet friends, the top-$N$ users, by embedding distance, are chosen to be presented to the testing user as friend suggestion.
+
+\subsection{Evaluating Recommendations}
+\label{sec:srec_visual_eval}
+
+In this section, the top-$n$ friend suggestions, generated for the testing users, are evaluated against the three removed test edges.
+
+The ranked lists of friend-suggestions shown in figure \ref{fig:karateclub_emb_dists} can now be used to determine top-$N$ friend suggestions for each testing user and evaluate the recommendations my the hit rate metric, as introduced in section \ref{sec:topn_hitrate}. For comparability, the hit rate is plotted against all values for $N$ in the top-$N$ recommendations for each testing user until the hit rate reaches total hits:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.6\textwidth]{images/karateclub/hit_rates.png}
+	\caption{Hit rates from top-$N$ recommendations on \citetitle{KarateClubDS}.}
+    \label{fig:karateclub/hit_rates}
+\end{figure}
+
+Figure \ref{fig:karateclub/hit_rates} shows promising results for this small, visual-test dataset \citetitle{KarateClubDS}. The achieved hit rate starts at $33\%$ for $N=1$, reaches $67\%$ at $N=3$, and maxes out at $100\%$ for $N=7$. This means, that when presenting one of our test users, in this simple example, with three friend suggestions, at least in $66\%$ of cases a friend suggestion would be of interest.
+
+While the hit rate achieved in the simple example on the small \citetitle{KarateClubDS} here, does look promising, a larger dataset needs to be tested in order to quantitatively evaluate the recommendation systems performance. In chapter \ref{ch:facebook} the friend suggestion recommender system presented here is evaluated against the \citetitle{social_circles_fb} graph.
+
+\section{Runtime Evaluation and Optimization}
+
+//TODO evaluate runtime and underline that communities can be used to reduce quadratic runtime of cross-joining all users for distance measurement (=link prediction).
+
+//TODO algorithm in pseudo code
+
+
+
+
+
+
+
 

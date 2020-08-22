@@ -1,4 +1,5 @@
 \chapter{Quantitative Evaluation of ComE with BGMM and VI}
+\label{ch:come_eval}
 
 In their original \citeyear{ComE} paper \citetitle{ComE}, \citeauthor{ComE} identify three evaluation tasks for experimentation: graph visualization, community detection and node classification.\cite{ComE} Community detection and node classification can be quantitatively evaluated.
 
@@ -73,7 +74,7 @@ For comparability, results are computed with the true number of communities $K^\
 
 \subsection{Weight Concentration Prior}
 
-BGMM's weight concentration prior (concentration) is set to $10^{-5}$ for all datasets if not stated otherwise. Without much experimentation, it is experienced that a concentration of $10^{-5}$ leads to results comparable to those achieved with ComE with GMM and the true number of communities $K$. //TODO same weight_concentration_prior for all datasets?
+BGMM's weight concentration prior (concentration) is set to $10^{-5}$ for all datasets if not stated otherwise. Without much experimentation, it is experienced that a concentration of $10^{-5}$ leads to results comparable to those achieved with ComE with GMM and the true number of communities $K$. //TODO same weight\_concentration\_prior for all datasets?
 The concentration hyper-parameter is only applicable for ComE with BGMM, not for standard ComE with GMM.
 
 
@@ -180,6 +181,8 @@ See table \ref{table:params_ComE} for a descriptions of the hyper-parameters.
 	\end{tikzpicture}
 	\caption{Achieved conductance on DBLP dataset. Smaller conductance is better.} \label{fig:dblp_nmi}
 \end{figure}
+
+//TODO enter values
 
 \subsubsection{NMI}
 
