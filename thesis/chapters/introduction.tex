@@ -41,7 +41,9 @@ The goal is to evaluate this hypothesis by building and evaluating such a system
 
 \section{Research Strategy and Structure}
 
-//TODO
+This research started with the eagerness to explore graph embeddings and specifically community embeddings. The research strategy initializes with exploring ComE and using the advantages of contemporary graph embeddings understand and model networks of entities. Multiple ideas for development of embeddings have been entertained, like incorporating edge weights, considering different use-cases like fraud detection, and building out a distributed version of ComE. Ultimately, the strategy aligned on extending ComE with a Bayesian approach to better capture a prior unknown number of communities and applying the use case of friend suggestion recommendations.
+
+Overall, the research strategy is explorative in a way structuring around the agile approach to research and development with exploration and multiple iterations over different ideas. Research structure was provided by regular feedback from my supervisor and colleagues.
 
 
 \subsection{Chapters}
@@ -58,10 +60,15 @@ In chapters \ref{ch:social_rec} and \ref{ch:facebook}, recommendations are gener
 
 \section{Principal Sources of Information}
 
-//TODO
+The principle sources of information are related to graph embeddings, community embeddings, the Gaussian mixture model, expectation maximization, bayesian variational inference, and recommender systems.
 
+The original ComE paper \citetitle{ComE} by \citeauthor{ComE} and the ComE+ paper \citetitle{ComE+} by \citeauthor{ComE+} in combination with the ComE source code have provided the basis and architecture for the community embeddings utilized in this work.\cite{ComE, ComE+, ComE_GH}
 
+Multiple surveys and articles on graph embeddings were consulted to build a full picture of the current state of graph embedding research. Especially the \citeyear{Goyal_2018} survey \citetitle{Goyal_2018} by \citeauthor{Goyal_2018} and the \citeyear{from-comm-to-structural-role-embeddings} paper \citetitle{from-comm-to-structural-role-embeddings} by \citeauthor{from-comm-to-structural-role-embeddings} have proven to be primary resources for understanding the current landscape of graph embedding research.\cite{Goyal_2018, from-comm-to-structural-role-embeddings}
 
+On part of comparing the Bayesian Gaussian mixture model with variation inference to the Gaussian mixture model with expectation maximization, the \citeyear{Bishop06} book \citetitle{Bishop06} by \citeauthor{Bishop06} includes essential statistics and information science knowledge and explanations.\cite{Bishop06}
+
+Many papers on recommender systems have been sighted to gaininsight into the wide recommender systems research space. Especially the surveys \citetitle{Beel2015r} published in \citeyear{Beel2015r} by \citeauthor{Beel2015r} and \citetitle{Bobadilla2013RecommenderSS} published in \citeyear{Bobadilla2013RecommenderSS} by \citeauthor{Bobadilla2013RecommenderSS}.\cite{Beel2015r, Bobadilla2013RecommenderSS} have provided a necessary overview. \citetitle{Cremonesi2010PerformanceOR} by \citeauthor{Cremonesi2010PerformanceOR} was cited for understanding the proper evaluation procedure and metric for recommender system of Top-$N$ recommendations with the hit rate metric.
 
 
 
