@@ -261,14 +261,13 @@ While the hit rate achieved in the simple example on the small \citetitle{Karate
 
 //TODO evaluate runtime and underline that communities can be used to reduce quadratic runtime of cross-joining all users for distance measurement (=link prediction).
 
-//TODO algorithm in pseudo code
-
+//TODO write algorithm in pseudo code:
 
 \begin{algorithm}
 \caption{Social Recommendations based on Node Embeddings}
 \begin{algorithmic} 
-\REQUIRE $n \geq 0 \vee x \neq 0$
-\ENSURE $y = x^n$
+\REQUIRE{graph $G = (V, E)$, maximum number of communities K, number of walks $\gamma$, walk length $\ell$, window size $\zeta$, representation size $D$, negative context size $m$, parameters ($\alpha$, $\beta$).}
+\ENSURE{node embedding $\phi$, context embedding $\phi'$, community embedding $\mathcal{N}(\psi_k,\Sigma_k)$, communities $C_k$.}
 \STATE $y \leftarrow 1$
 \IF{$n < 0$}
 \STATE $X \leftarrow 1 / x$
