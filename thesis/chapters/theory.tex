@@ -175,7 +175,7 @@ Comparing figure \ref{fig:karateclub/spring} with figure \ref{fig:karateclub/tra
 
 Now that embeddings are generated, top-$N$ friend suggestion recommendations are generated from the training node and community embeddings for testing.
 
-For each testing user, a ranked list of other users, who do not yet have a friendship edge to the original user and are in the same community, is generated. A test user's friend suggestion list is ordered in descending order by euclidean distance between the user's node's embeddings.
+For each testing user, a ranked list of other users, who do not yet have a friendship edge to the original user and are in the same community, is generated. A test user's friend suggestion list is ordered in ascending order by euclidean distance between the user's node's embeddings.
 
 \begin{table}[H]
 	\centering
@@ -229,7 +229,7 @@ For each testing user, a ranked list of other users, who do not yet have a frien
 		\caption{user 32}
     \end{subfigure}
     
-	\caption{Testing users distances in embedding to all users of same community membership, descending by distance.}
+	\caption{Testing users distances in embedding to all users of same community membership, ascending by distance.}
 	\label{table:karateclub_emb_dists}
 \end{table}
 
@@ -264,34 +264,57 @@ While the hit rate achieved in the simple example on the small \citetitle{Karate
 //TODO write algorithm in pseudo code:
 
 \begin{algorithm}
-\caption{Social Recommendations based on Node Embeddings}
-\begin{algorithmic} 
-\REQUIRE{graph $G = (V, E)$, maximum number of communities K, number of walks $\gamma$, walk length $\ell$, window size $\zeta$, representation size $D$, negative context size $m$, parameters ($\alpha$, $\beta$).}
-\ENSURE{node embedding $\phi$, context embedding $\phi'$, community embedding $\mathcal{N}(\psi_k,\Sigma_k)$, communities $C_k$.}
-\STATE $y \leftarrow 1$
-\IF{$n < 0$}
-\STATE $X \leftarrow 1 / x$
-\STATE $N \leftarrow -n$
-\ELSE
-\STATE $X \leftarrow x$
-\STATE $N \leftarrow n$
-\ENDIF
-\WHILE{$N \neq 0$}
-\IF{$N$ is even}
-\STATE $X \leftarrow X \times X$
-\STATE $N \leftarrow N / 2$
-\ELSE[$N$ is odd]
-\STATE $y \leftarrow y \times X$
-\STATE $N \leftarrow N - 1$
-\ENDIF
-\ENDWHILE
-\end{algorithmic}
+	\caption{Top-$N$ Social Recommendations based on Node Embeddings}
+	\begin{algorithmic}[1]
+		\Require{graph $G = (V, E)$, maximum number of communities K, number of walks $\gamma$, walk length $\ell$, window size $\zeta$, representation size $D$, negative context size $m$, parameters ($\alpha$, $\beta$), number of recommendations $N$.}
+		\Ensure{Top-$N$ recommendations for all nodes $R$.}
+		% run ComE BGMM+VI
+		\State node embedding $\phi$, context embedding $\phi'$, community assignment $\Pi$, community embedding $(\Psi,\Sigma)$ $\leftarrow ComE_{BGMM+VI}(G, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ \Comment{run ComE BGMM+VI.}
+		% generate ascending recommendation list for each node
+		\For{$i_1, \vec{v_1} \in enumerate(V)$}
+			\State $R_{i_1} \leftarrow SortedDict()$ \Comment{Init recommendations for node $i_1$.}
+			\For{$i_2, \vec{v_2} \in enumerate(V)$}
+				\State $d \leftarrow \|\vec{v_1} - \vec{v_2}\|)$ \Comment{Compute distance between nodes $i_1$ and $i_2$.}
+				\State $R_{i_1}[d] \leftarrow i_2$ \Comment{Add node $i_2$ to recommendations of node $i_1$ at distance $d$.}
+			\EndFor
+		\EndFor
+		% get Top-N recommendations for each node
+		\For{$i \in \abs{V}$} \Comment{Get top-$N$ recommendations for each node.}
+			\State $R_{i}  \leftarrow R_i.values()[:N]$ \Comment{$R_i$ values are sorted ascending by distance.}
+		\EndFor
+	\end{algorithmic}
 \end{algorithm}
 
 \begin{algorithm}
-\caption{Social Recommendations based on Node and Community Embeddings}
-\begin{algorithmic} 
-\end{algorithmic}
+	\caption{Top-$N$ Social Recommendations based on Node and Community Embeddings}
+	\begin{algorithmic}[1]
+		\Require{graph $G = (V, E)$, maximum number of communities K, number of walks $\gamma$, walk length $\ell$, window size $\zeta$, representation size $D$, negative context size $m$, parameters ($\alpha$, $\beta$), number of recommendations $N$.}
+		\Ensure{Top-$N$ recommendations for all nodes $R$.}
+		% run ComE BGMM+VI
+		\State node embedding $\phi$, context embedding $\phi'$, community assignment $\Pi$, community embedding $(\Psi,\Sigma)$ $\leftarrow ComE_{BGMM+VI}(G, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ \Comment{run ComE BGMM+VI.}
+		%  generate set of nodes for each community
+		\For{$k \in K$} \Comment{define sets of nodes $C_k$ per community $k$.}
+			\State $C_k \leftarrow \{\}$
+		\EndFor
+		\For{$i \in \abs{V}$} \Comment{fill sets of nodes $C_k$ per community $k$.}
+			\State $k \leftarrow \pi_i$
+			\State $C_k \overset{+}{\leftarrow} v$
+		\EndFor
+		% generate ascending recommendation list for each node from communities
+		\For{$k \in K$}
+			\For{$i_1, \vec{v_1} \in enumerate(C_k)$}
+				\State $R_{i_1} \leftarrow SortedDict()$ \Comment{Init recommendations for node $i_1$.}
+				\For{$i_2, \vec{v_2} \in enumerate(C_k)$}
+					\State $d \leftarrow \|\vec{v_1} - \vec{v_2}\|)$ \Comment{Compute distance between nodes $i_1$ and $i_2$.}
+					\State $R_{i_1}[d] \leftarrow i_2$ \Comment{Add node $i_2$ to recommendations of node $i_1$ at distance $d$.}
+				\EndFor
+			\EndFor
+		\EndFor
+		% get Top-N recommendations for each node
+		\For{$i \in \abs{V}$} \Comment{Get top-$N$ recommendations for each node.}
+			\State $R_{i}  \leftarrow R_i.values()[:N]$ \Comment{$R_i$ values are sorted ascending by distance.}
+		\EndFor
+	\end{algorithmic}
 \end{algorithm}
 
 
