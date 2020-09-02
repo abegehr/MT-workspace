@@ -275,7 +275,7 @@ While the hit rate achieved in the simple example on the small \citetitle{Karate
 			\State $R_{i_1} \leftarrow SortedDict()$ \Comment{Init recommendations for node $i_1$.}
 			\For{$i_2, \vec{v_2} \in enumerate(V)$}
 				\State $d \leftarrow \|\vec{v_1} - \vec{v_2}\|)$ \Comment{Compute distance between nodes $i_1$ and $i_2$.}
-				\State $R_{i_1}[d] \leftarrow i_2$ \Comment{Add node $i_2$ to recommendations of node $i_1$ at distance $d$.}
+				\State $R_{i_1}[d] \leftarrow i_2$ \Comment{Add node $i_2$ to recommendations of node $i_1$.}
 			\EndFor
 		\EndFor
 		% get Top-N recommendations for each node
@@ -306,7 +306,7 @@ While the hit rate achieved in the simple example on the small \citetitle{Karate
 				\State $R_{i_1} \leftarrow SortedDict()$ \Comment{Init recommendations for node $i_1$.}
 				\For{$i_2, \vec{v_2} \in enumerate(C_k)$}
 					\State $d \leftarrow \|\vec{v_1} - \vec{v_2}\|)$ \Comment{Compute distance between nodes $i_1$ and $i_2$.}
-					\State $R_{i_1}[d] \leftarrow i_2$ \Comment{Add node $i_2$ to recommendations of node $i_1$ at distance $d$.}
+					\State $R_{i_1}[d] \leftarrow i_2$ \Comment{Add node $i_2$ to recommendations of node $i_1$.}
 				\EndFor
 			\EndFor
 		\EndFor
