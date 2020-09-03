@@ -269,16 +269,14 @@ In this section the proposed algorithm for generating friend suggestions using c
 		\Require{graph $G = (V, E)$, maximum number of communities K, number of walks $\gamma$, walk length $\ell$, window size $\zeta$, representation size $D$, negative context size $m$, parameters ($\alpha$, $\beta$), number of recommendations $N$.}
 		\Ensure{Top-$N$ recommendations for all nodes $R$.}
 		% run ComE BGMM+VI
-		\State node embedding $\phi$, context embedding $\phi'$, community assignment $\Pi$, community embedding $(\Psi,\Sigma)$ $\leftarrow ComE_{BGMM+VI}(G, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ \Comment{run ComE BGMM+VI.}
+		\State node embedding $\Phi$, context embedding $\Phi'$, community assignment $\Pi$, community embedding $(\Psi,\Sigma)$ $\leftarrow ComE_{BGMM+VI}(G, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ \Comment{run ComE BGMM+VI.}
 		% generate ascending recommendation list for each node
-		\For{$i_1, \vec{v_1} \in enumerate(V)$}
-			\State $R_{i_1} \leftarrow SortedDict(size=N)$ \Comment{Init recommendations for node $i_1$.}
-			
-			\For{$i_2, \vec{v_2} \in enumerate(V)$}
-				\If {$(i_1, i_2) \notin E$} \Comment{Ignore users that are friends already.}				
-					\State $d \leftarrow \|\vec{v_1} - \vec{v_2}\|)$ \Comment{Compute distance between nodes $i_1$ and $i_2$.}
-					\State $R_{i_1}[d] \leftarrow i_2$ \Comment{Add node $i_2$ to recommendations of node $i_1$.}
-				\EndIf
+		\For{$v_1 \in V$}
+			\State $\overline{F_1} \leftarrow \{v \in V | (v, v_1) \notin E\}$ \Comment{Determine none-friends of user $v_1$.}
+			\State $R_1 \leftarrow SortedDict(size=N)$ \Comment{Init recommendations for node $v_1$.}
+			\For{$v_2 \in \overline{F_1}$}
+				\State $d \leftarrow \|\phi_1 - \phi_2\|)$ \Comment{Distance of $v_1$ and $v_2$ embeddings.}
+				\State $R_1[d] \leftarrow v_2$ \Comment{Add $v_2$ to recommendations of $v_1$ at distance $d$.}
 			\EndFor
 		\EndFor
 		% get Top-N recommendations for each node
