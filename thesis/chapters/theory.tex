@@ -269,14 +269,17 @@ In this section the proposed algorithm for generating friend suggestions using c
 		\Require{graph $G = (V, E)$, maximum number of communities K, number of walks $\gamma$, walk length $\ell$, window size $\zeta$, representation size $D$, negative context size $m$, parameters ($\alpha$, $\beta$), number of recommendations $N$.}
 		\Ensure{Top-$N$ recommendations for all nodes $R$.}
 		% run ComE BGMM+VI
-		\State node embedding $\Phi$, context embedding $\Phi'$, community assignment $\Pi$, community embedding $(\Psi,\Sigma)$ $\leftarrow ComE_{BGMM+VI}(G, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ \Comment{run ComE BGMM+VI.}
+		\State $\phi, \phi', \Pi, (\Psi,\Sigma) \leftarrow ComE_{BGMM+VI}(G, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ \Comment{Run ComE BGMM+VI.}
+		% find friends
+		\For{$(v, v') \in E$} \Comment{Determine sets of friends for each user.}
+			\State $F_v \leftarrow F_v \cup \{v'\}$
+			\State $F_{v'} \leftarrow F_{v'} \cup \{v\}$
+		\EndFor
 		% for each node
 		\For{$v \in V$}
-			% find non-friends
-			\State $\overline{F_v} \leftarrow \{v' \in V | v \neq v' \land (v, v') \notin E\}$ \Comment{Determine non-friends of user $v$.}
 			% generate ascending recommendation list for each node
-			\State $R_v \leftarrow SortedDict(size=N)$ \Comment{Init recommendations for node $v_1$.}
-			\For{$v' \in \overline{F_v}$} \Comment{For all non-friends of user $v$.}
+			\State $R_v \leftarrow SortedDict(size=N)$ \Comment{Init recommendations for node $v$.}
+			\For{$v' \in V \land v' \notin F_v \land v' \neq v$} \Comment{For all non-friends of user $v$.}
 				\State $d \leftarrow \|\phi_v - \phi_{v'}\|)$ \Comment{Distance of $v$ and $v'$ embeddings.}
 				\State $R_v[d] \leftarrow v'$ \Comment{Add $v'$ to $v$'s recommendations at distance $d$.}
 			\EndFor
@@ -290,18 +293,24 @@ Algorithm \ref{alg:friend_sug} describes in pseudocode how recommendations are c
 
 The referenced function in line 1 $ComE_{BGMM+VI}(G, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ is the ComE BGMM+VI algorithm as described in section \ref{sec:ComE_BGMM}. ComE BGMM+VI is based on the ComE algorithm presented by \citeauthor{ComE} in their paper \citetitle{ComE} as algorithm 1 on page 381 of the publication's in-proceeding. The runtime of ComE BGMM+VI is equivalent to the runtime of ComE in it's big-$O$ notation. ComE's time complexity is $O(\abs{V}\gamma\ell + \abs{V} + T_1 \dot (T_2\abs{V}K + K + \abs{E} + \abs{V}\gamma\ell + \abs{V}K))$, which is linear in time complexity to the graph size: $O(\abs{V} + \abs{E})$.\cite{ComE} $T_1$ is the number of iterations of ComE's closed loop consisting of node embedding, community detection, and community embedding to run. $T_2$ is the number of iterations to run expectation maximization or variational inference for community detection and embedding. 
 
-ComE uses a Gaussian Mixture Model and Expectation Maximization for community embedding, therefore heavily relying on the number of communities $K$ hyper-parameter for embedding quality. ComE BGMM+VI instead takes a Bayesian approach by utilizing a Bayesian Gaussian Mixture with Variational Inference for community embeddings. Variational Inference allows dropping unused communities and therefore is less dependent on the number of communities $K$ hyper-parameter. In their paper \citetitle{ComE+}, \citeauthor{ComE+} present a Bayesian approach to ComE as algorithm 45 of their publication's magazine. ComE+'s time complexity is $O(\abs{V}\gamma\ell + \abs{V} + T_1 \dot (T_2\abs{V}K + K + \abs{E} + \abs{V}\gamma\ell + \abs{V}K))$, which is linear in time complexity to the graph size: $O(\abs{V} + \abs{E})$.\cite{ComE+}
+ComE uses a Gaussian Mixture Model and Expectation Maximization for community embedding, therefore heavily relying on the number of communities $K$ hyper-parameter for embedding quality. ComE BGMM+VI instead takes a Bayesian approach by utilizing a Bayesian Gaussian Mixture with Variational Inference for community embeddings. Variational Inference allows dropping unused communities and therefore is less dependent on the number of communities $K$ hyper-parameter. In their paper \citetitle{ComE+}, \citeauthor{ComE+} present a Bayesian approach to ComE as algorithm 45 of their publication's magazine. ComE+'s time complexity is $O(\abs{V}\gamma\ell + \abs{V} + T_1 \dot (T_2\abs{V}K + K + \abs{E} + \abs{V}\gamma\ell + \abs{V}K))$ as well, which is linear in time complexity to the graph size: $O(\abs{V} + \abs{E})$.\cite{ComE+}
 
 The function $ComE_{BGMM+VI}(G, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ is made to return the generated node embedding $\phi$, context embedding $\phi'$, community assignment $\Pi$, and community embedding $(\Psi,\Sigma)$.
 
-Let us consider the full algorithm now:
+Let us consider the full algorithm's time complexity now:
 \begin{enumerate}
-	\item Line 1 generates node and community embeddings with $ComE_{BGMM+VI}$ in linear time to the graph size: $O(\abs{V}\gamma\ell + \abs{V} + T_1 \dot (T_2\abs{V}K + K + \abs{E} + \abs{V}\gamma\ell + \abs{V}K)) = O(\abs{V}\abs{E})$.
-	\item Lines 2 through 10 compute a dictionary of the Top-$N$ friend suggestions for each user sorted ascending by distances between the node embeddings. Computing distances between all nodes is quadratic runtime over the number number of nodes $\abs{V}$, since for each node all other nodes need to be considered for Top-$N$ shortest distances. Existing friends should not be re-suggested, therefore in line 5, existing edges between users are disregarded, taking $O(\abs{E})$. Adding an entry to a SortedDict() of size $N$, as shown in line 7, is done in $O(N)$ worst-case. This leads to a time complexity of $O(\abs{V}^2(E + N))$. //TODO update to new, better alg1
-	\item Lines 11 through 13 return the Top-$N$ friend suggestions for each user in $O(\abs{V})$.
+	\item Line 1: The node and community embeddings are generated with $ComE_{BGMM+VI}$ in linear time to the graph size: $O(\abs{V}\gamma\ell + \abs{V} + T_1 \dot (T_2\abs{V}K + K + \abs{E} + \abs{V}\gamma\ell + \abs{V}K)) = O(\abs{V}\abs{E})$.
+	\item Lines 2-5: All friends of each user are determined in $O(E)$.
+	\item Lines 6 through 13 compute a dictionary of the Top-$N$ friend suggestions for each user sorted ascending by distances between the node embeddings. Each node is considered: $O(\abs{V})$.
+	\begin{enumerate}
+		\item Line 7: A SortedDict is initialized in $O(1)$.
+		\item Lines 8-11: Iterating over all non-friends $v'$ of user $v$ is achieved in $O(\abs{V})$. The distance in embedding between user $v$ and $v'$ are calculated in line 9 in $O(1)$. In line 10, friend suggestions are added to user $v$'s sorted friends suggestions in $O(N)$. Lines 8-11 are achievable in $O(\abs{V}N)$.
+		\item Line 12: Friend suggestions are returned as lists of top-$N$ users in $O(1)$.
+	\end{enumerate}
+	Lines 6 through 13 are achieved in $O(\abs{V}^2N))$
 \end{enumerate}
 
-According to the analysis in the list above, the total time complexity of algorithm \ref{alg:friend_sug} is $O(\abs{V}\gamma\ell + \abs{V} + T_1 \dot (T_2\abs{V}K + K + \abs{E} + \abs{V}\gamma\ell + \abs{V}K) + \abs{V}^2(E + N) + \abs{V})$. We consider $\gamma$, $\ell$, $T_1$, $T_2$, and $N$ to be constant, therefore the resulting time complexity in big-O notation depends on the graph's size $(\abs{V}, \abs{E})$ and the number of communities $K$: $O(K + V^2E)$. We do not consider the number of communities as constant, as the number of communities is greatly dependent on the chosen dataset. The //TODO update to new, better alg1
+According to the analysis in the list above, the total time complexity of algorithm \ref{alg:friend_sug} is $O(\abs{V}\gamma\ell + \abs{V} + T_1 \dot (T_2\abs{V}K + K + \abs{E} + \abs{V}\gamma\ell + \abs{V}K) + \abs{E} + \abs{V}^2N)$. We consider $\gamma$, $\ell$, $T_1$, $T_2$, and $N$ as constant, therefore the resulting time complexity in big-O notation depends on the graph's size $(\abs{V}, \abs{E})$ and the number of communities $K$: $O(K + \abs{E} + \abs{V}^2N)$. The number of communities $K$ can also be considered as constant, in which case the time complexity is $O(\abs{E} + \abs{V}^2N)$.
 
 //TODO "now check algorithm \ref{alg:friend_sug_com}"
 
@@ -312,28 +321,27 @@ According to the analysis in the list above, the total time complexity of algori
 		\Require{graph $G = (V, E)$, maximum number of communities K, number of walks $\gamma$, walk length $\ell$, window size $\zeta$, representation size $D$, negative context size $m$, parameters ($\alpha$, $\beta$), number of recommendations $N$.}
 		\Ensure{Top-$N$ recommendations for all nodes $R$.}
 		% run ComE BGMM+VI
-		\State $\phi, \phi', \Pi, (\Psi,\Sigma) \leftarrow ComE_{BGMM+VI}(G, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ \Comment{run ComE BGMM+VI.}
-		%  generate set of nodes for each community //TODO update to new, better alg1
-		\For{$k \in K$} \Comment{define sets of nodes $C_k$ per community $k$.}
-			\State $C_k \leftarrow \{\}$
+		\State $\phi, \phi', \Pi, (\Psi,\Sigma) \leftarrow ComE_{BGMM+VI}(G, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ \Comment{Run ComE BGMM+VI.}
+		%  generate set of nodes for each community
+		\For{$v \in V$} \Comment{Generate nodes sets $C_k$ per community $k$.}
+			\State $k \leftarrow \pi_v$
+			\State $C_k \leftarrow C_k \cup \{v\}$
 		\EndFor
-		\For{$i \in \abs{V}$} \Comment{fill sets of nodes $C_k$ per community $k$.}
-			\State $k \leftarrow \pi_i$
-			\State $C_k \overset{+}{\leftarrow} v$
+		% find friends
+		\For{$(v, v') \in E$} \Comment{Determine sets of friends for each user.}
+			\State $F_v \leftarrow F_v \cup \{v'\}$
+			\State $F_{v'} \leftarrow F_{v'} \cup \{v\}$
 		\EndFor
-		% generate ascending recommendation list for each node from communities
-		\For{$i_1, \vec{v_1} \in enumerate(V)$}
-			\State $R_{i_1} \leftarrow SortedDict(size=N)$ \Comment{Init recommendations for node $i_1$.}
-			\For{$i_2, \vec{v_2} \in enumerate(V)$}
-				\If {$(i_1, i_2) \notin E$} \Comment{Ignore users that are friends already.}				
-					\State $d \leftarrow \|\vec{v_1} - \vec{v_2}\|)$ \Comment{Compute distance between nodes $i_1$ and $i_2$.}
-					\State $R_{i_1}[d] \leftarrow i_2$ \Comment{Add node $i_2$ to recommendations of node $i_1$.}
-				\EndIf
+		% for each node
+		\For{$v \in V$}
+			% generate ascending recommendation list for each node
+			\State $R_v \leftarrow SortedDict(size=N)$ \Comment{Init recommendations for node $v$.}
+			\For{$v' \in C_k \land v' \notin F_v \land v' \neq v$} \Comment{For all non-friends of user $v$.}
+				\State $d \leftarrow \|\phi_v - \phi_{v'}\|)$ \Comment{Distance of $v$ and $v'$ embeddings.}
+				\State $R_v[d] \leftarrow v'$ \Comment{Add $v'$ to $v$'s recommendations at distance $d$.}
 			\EndFor
-		\EndFor
-		% get Top-N recommendations for each node
-		\For{$i \in \abs{V}$} \Comment{Get top-$N$ recommendations for each node.}
-			\State $R_{i}  \leftarrow R_i.values()$ \Comment{$R_i$ values are sorted ascending by distance.}
+			% get Top-N recommendations for each node
+			\State $R_v  \leftarrow R_v.values()$ \Comment{Get top-$N$ recommendations for each node.}
 		\EndFor
 	\end{algorithmic}
 \end{algorithm}
