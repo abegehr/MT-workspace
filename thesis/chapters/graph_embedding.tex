@@ -1,11 +1,32 @@
-\chapter{Graph Embedding}
+\chapter{Community Embedding}
 \label{ch:motivation}
 
-There also is role embedding.\cite{from-comm-to-structural-role-embeddings} //TODO
+In this chapter graph and community embeddings are introduced. The community embeddings algorithm ComE is presented and extended towards a Bayesian approach, similar to ComE+.\cite{ComE, ComE+}
 
-Community Preserving Embedding vs Structural-equivalence Preserving Embedding.\cite{Goyal_2018} //TODO
+\section{From Graph to Community and Role Embedding}
+
+Graph embeddings are representations of graphs in lower-dimensional spaces. Utilizing graph embeddings has recently gained traction in the research community for representing and analyzing graph data.\cite{Goyal_2018} Possible applications of graph embeddings include node and graph classification, anomaly detection, link prediction, recommender systems, graph compression, and visualizations.\cite{rossi20tkdd-roles}
+
+Popular graph embedding algorithms include DeepWalk, introduced by \citeauthor{Perozzi2014DeepWalkOL} in their \citeyear{Perozzi2014DeepWalkOL} paper \citetitle{Perozzi2014DeepWalkOL}, and Node2Vec, introduced by \citeauthor{Grover2016node2vecSF} in their \citeyear{Grover2016node2vecSF} paper \citetitle{Grover2016node2vecSF}.\cite{Perozzi2014DeepWalkOL, Grover2016node2vecSF} Both DeepWalk and Node2Vec demonstrate competitive results for the use-case of multi-label classification and are promising options for graph embeddings.
+
+\subsection{Community Embeddings}
+
+Recently, a graph embedding algorithm has been altered and extended to include the concept of communities. Communities refer to groups of nodes which have a high inner connectivity and low outer connectivity to other communities.\cite{ComE} Proximity of nodes hereby is extended to include the concept of higher-order proximity, in addition to the prior concepts of first-order and second-order-proximity.\cite{ComE}
+
+The community embedding algorithm ComE, first published by \citeauthor{ComE} in their \citeyear{ComE} paper \citetitle{ComE} makes use of communities through recognizing higher-order proximity as relevant for graph embeddings and modeling communities through a Gaussian Mixture Model over node embeddings initialized by DeepWalk.\cite{ComE}
+
+\subsection{Role Embeddings}
+
+In addition to communities, graph embedding algorithms have been altered and extended to include the concepts of roles.\cite{Rossi2019FromCT} Roles refer to the structural significance of nodes in a network. Community embeddings measure proximity of nodes by interconnectivity between groups of nodes, while role embeddings measure proximity as structural similarity in form of the role nodes are playing in connecting other nodes.
+
+\citeauthor{Rossi2019FromCT} demonstrate a the concept of role embeddings in their \citeyear{Rossi2019FromCT} paper \citetitle{Rossi2019FromCT}.\cite{Rossi2019FromCT, Rossi2019FromCT} Figure 1 in the \citeyear{Goyal_2018} survey \citetitle{Goyal_2018} by \citeauthor{Goyal_2018} offers a compelling visual comparison between community and role embeddings.\cite{Goyal_2018}
+
+
+\section{Advantages of Graph Embeddings}
 
 //TODO advantages of graph embeddings over graph data: compression, feature vector, ...
+
+\section{//TODO from here…}
 
 In their \citeyear{6653} paper \citetitle{6653}, \citeauthor{6653} explore BGMMs with the Dirichlet process.\cite{6653} //TODO
 
@@ -14,8 +35,6 @@ In their \citeyear{6653} paper \citetitle{6653}, \citeauthor{6653} explore BGMMs
 //TODO Also check \cite{Attias99varbayfra}
 
 //TODO Also check \cite{Blei05variationalinference}
-
-Possible applications of graph embeddings include node and graph classification, anomaly detection, link prediction, recommender systems, graph compression, and visualizations.\cite{rossi20tkdd-roles}
 
 \section{ComE}
 \label{sec:ComE}
