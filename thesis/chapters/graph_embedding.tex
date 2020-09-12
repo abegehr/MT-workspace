@@ -7,6 +7,14 @@ In this chapter graph and community embeddings are introduced. The community emb
 
 Graph embeddings are representations of graphs in lower-dimensional spaces. Utilizing graph embeddings has recently gained traction in the research community for representing and analyzing graph data.\cite{Goyal_2018} Possible applications of graph embeddings include node and graph classification, anomaly detection, link prediction, recommender systems, graph compression, and visualizations.\cite{rossi20tkdd-roles}
 
+There are multiple advantages of graph embeddings over the original graph data-structure $G = (V, E)$:
+
+\begin{enumerate}
+	\item \textbf{Machine learning algorithms on graphs are limited.}\cite{Godec2018} ONly specific mathematics, statistics, and machine learning algorithms can be applied to the specific graph data-structure $G$ consisting of nodes $V$ and edges $E$.
+	\item \textbf{Vector operations are simpler and faster than comparable graph operations.}\cite{Godec2018} A graph embedding is a representation of a graph in lower-dimensional space of dimension $d$, therefore nodes are assigned a feature vector of size $d$, which can then be operated on using vector operations.
+	\item \textbf{Embeddings are compressed representations.}\cite{Godec2018} A trivial feature vector for a node $v \in V$ of the graph $G = (V, E)$ is of length $\abs{V}$ with an entry for each node $v_i \in V$ valued by the existing or non-existing, binary or weighted edge. When determining this trivial representation for all nodes $v \in V$, the adjacency matrix of size $\abs{V} \times \abs{V}$ is obtained. An embedding of the same graph $G = (V, E)$ is obtained through embedding $G$ into a $d$-dimensional space. The resulting embedding is of size $\abs{V} \times d$. An embedding is performed into a lower-dimensional space, therefore $d \ll \abs{V}$. 
+\end{enumerate}
+
 Popular graph embedding algorithms include DeepWalk, introduced by \citeauthor{Perozzi2014DeepWalkOL} in their \citeyear{Perozzi2014DeepWalkOL} paper \citetitle{Perozzi2014DeepWalkOL}, and Node2Vec, introduced by \citeauthor{Grover2016node2vecSF} in their \citeyear{Grover2016node2vecSF} paper \citetitle{Grover2016node2vecSF}.\cite{Perozzi2014DeepWalkOL, Grover2016node2vecSF} Both DeepWalk and Node2Vec demonstrate competitive results for the use-case of multi-label classification and are promising options for graph embeddings.
 
 \subsection{Community Embeddings}
@@ -20,11 +28,6 @@ The community embedding algorithm ComE, first published by \citeauthor{ComE} in 
 In addition to communities, graph embedding algorithms have been altered and extended to include the concepts of roles.\cite{Rossi2019FromCT} Roles refer to the structural significance of nodes in a network. Community embeddings measure proximity of nodes by interconnectivity between groups of nodes, while role embeddings measure proximity as structural similarity in form of the role nodes are playing in connecting other nodes.
 
 \citeauthor{Rossi2019FromCT} demonstrate a the concept of role embeddings in their \citeyear{Rossi2019FromCT} paper \citetitle{Rossi2019FromCT}.\cite{Rossi2019FromCT, Rossi2019FromCT} Figure 1 in the \citeyear{Goyal_2018} survey \citetitle{Goyal_2018} by \citeauthor{Goyal_2018} offers a compelling visual comparison between community and role embeddings.\cite{Goyal_2018}
-
-
-\section{Advantages of Graph Embeddings}
-
-//TODO advantages of graph embeddings over graph data: compression, feature vector, ...
 
 \section{//TODO from here…}
 
