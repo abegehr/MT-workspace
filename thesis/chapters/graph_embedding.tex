@@ -73,7 +73,11 @@ ComE does community detection and embedding by fitting a Gaussian mixture model 
 
 In the step of community detection and embedding, the node and context embeddings $(\Phi, \Phi')$ are fixed and the Gaussian mixture model's parameters $(\Pi, \Psi, \Sigma)$ are updated through expectation maximization. The next, updated values are calculated as follows:
 
-$$$ \pi $$$ 
+//TODO eqs
+ 
+\begin{align*}
+    \pi
+\end{align*}
 
 
 
@@ -82,6 +86,15 @@ $$$ \pi $$$
 
 \subsection{Node Embedding}
 \label{sec:ComE_step4}
+
+//TODO desc + eqs style
+
+\begin{align*}
+    O_1 &= -\sum_{(v_i, v_l) \in E} \log \sigma(\phi_l^T\phi_i) \\
+    \Delta_{ij} &= \log \sigma({\phi'}_j^T\phi_i) + \sum_{t=1}^m \mathbb{E}_{v_l \sim P_n(v_l)} [\log \sigma(-{\phi'}_l^T\phi_i)] \\
+    O_2 &= -\alpha \sum_{v_i \in V} \sum_{v_j \in C_i} \Delta_{ij} \\
+    O_3^{ComE+} &= -\frac{\beta}{K}(\mathbb{E}_q[\log p(W,\Phi|\rho,v)] - \mathbb{E}[\log q(W,K)])
+\end{align*}
 
 
 \subsection{Source Code}
