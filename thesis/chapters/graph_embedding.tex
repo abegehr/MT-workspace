@@ -37,23 +37,24 @@ In addition to communities, graph embedding algorithms have been altered and ext
 
 //TODO cite my first ComE experiment paper https://github.com/abegehr/ASDS\_ComE
 
-\citeauthor{ComE} developed the Community Embedding algorithm ComE in their \citeyear{ComE} paper \citetitle{ComE}.\cite{ComE}
+\citeauthor{ComE} developed the Community Embedding algorithm ComE in their \citeyear{ComE} paper \citetitle{ComE}.\cite{ComE} ComE consists of three parts: node embedding, community detection, and community embedding.
 
-ComE consists of three parts: node embedding, community detection, and community embedding.
+\citeauthor{ComE} indicate a closed-loop relationship between node embedding, community detection, and community embedding. The closed-loop is exploited in an iterative algorithm optimizing the graph embedding.
 
-\citeauthor{ComE} indicated a closed-loop relationship between node embedding, community detection, and community embedding. The closed-loop is exploited in an iterative algorithm optimizing the graph embedding.
+\subsection{Algorithm}
+\label{sec:ComE_alg}
 
-\subsection{Node Embedding}
+The ComE algorithm can be sketched out as follows:
 
-Random walks and Node2Vec generate node embeddings.
+\begin{enumerate}
+	\item Sample the graph by executing random walks.
+	\item Initialize the node embedding by DeepWalk\cite{Perozzi2014DeepWalkOL} with random walks.
+	\item Fit a Gaussian mixture model (GMM) representing communities to the node embeddings using the expectation maximization (EM) algorithm, while keeping the node embedding fixed. Yield the parameters of the GMM as the community embedding.
+	\item Use stochastic decent with first-, second-, and higher-order proximity optimization functions to adjust node embedding to Gaussian Mixture Model, keeping the GMM's parameters fixed. Yield the updated node embeddings adjusted by first-, second-, and higher-order proximity.
+	\item Repeat steps 3 and 4 at will. Step 3 is called community detection and embedding. Step 4 is called updating the node embedding.
+\end{enumerate}
 
-\subsection{Community Detection}
-
-A Gaussian Mixture Model (GMM) evaluates node embeddings and produces community detections.
-
-\subsection{Community Embedding}
-
-The GMM acts as the Community Embedding and is optimized by applying Expectation-Maximization (EM).
+For a pseudocode implementation including more detail, see algorithm 1 of the original ComE paper.\cite{ComE}
 
 \subsection{Closed Loop}
 
@@ -64,8 +65,7 @@ The GMM acts as the Community Embedding and is optimized by applying Expectation
     \label{fig:come/closed_loop}
 \end{figure}
 
-The loop is closed by accounting for node embeddings likelihood in the GMM when determining the next iteration node embeddings.
-
+As illustrated in section \ref{sec:ComE_alg} above, ComE implements a closed loop between node embedding, community detection, and community embedding. The closed loop is COmE's main advantage over previous methods for community embedding. Previous methods did node embedding and community detection separately and then produced a community embedding from the community detection and node embedding results.\cite{ComE, ASDSComE} \citeauthor{ComE} make use of the integral relationship between node embeddings and community embeddings through higher-order proximity and create this closed loop over multiple optimization functions.
 
 \subsection{Source Code}
 In addition to the original ComE paper, \citeauthor{ComE_GH} released an implementation of ComE in the GitHub repository \citetitle{ComE_GH} at \citeurl{ComE_GH}.\cite{ComE_GH} \citeauthor{ComE_GH}'s implementation \citetitle{ComE_GH} is used to generate community embeddings with GMM.
