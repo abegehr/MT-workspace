@@ -188,6 +188,8 @@ In their \citeyear{ComE+} paper \citetitle{ComE+}, \citeauthor{ComE+} present th
 
 In the step of community detection and embedding, the node and context embeddings $(\Phi, \Phi')$ are fixed and the Gaussian mixture model's parameters $(\Pi, \Psi, \Sigma)$ are updated through variational inference. The next, updated values are calculated as follows:\cite{ComE+}
 
+//TODO eqs. are not v-nice in ComE+ paper. Better get from sklearn of Bishop?
+
 \begin{align*}
     \pi_{ik} &= \frac{N_k}{\abs{V}},\\
     \psi_k &= \frac{1}{N_k} \sum_{i=1}^{\abs{V}}{\gamma_{ik}\phi_i},\\
