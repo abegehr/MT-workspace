@@ -96,11 +96,11 @@ After the node embedding initialization with DeepWalk and one round of community
 
 
 \subsection{Source Code}
-In addition to the original ComE paper, \citeauthor{ComE_GH} released an implementation of ComE in the GitHub repository \citetitle{ComE_GH} at \citeurl{ComE_GH}.\cite{ComE_GH} \citeauthor{ComE_GH}'s implementation \citetitle{ComE_GH} is used to generate community embeddings with GMM.
+\citeauthor{ComE} released an implementation of ComE with the original ComE paper \citetitle{ComE}, on GitHub in the repository \citetitle{ComE_GH}\footnote{\citeurl{ComE_GH}}.\cite{ComE_GH} The ComE implementation \citetitle{ComE_GH} used Gaussian mixture models with expectation maximization for modeling and learning community embeddings.
 
 \subsection{Hyper-Parameters GMM}
 
-ComE requires multiple hyper-parameters to be set prior to computation.\cite{ComE_GH}
+ComE requires multiple hyper-parameters to be set prior to computation. The following table lists important hyper-parameters, a description for each and the notation used in literature:
 
 \begin{table}[H]
 	\centering
@@ -137,27 +137,8 @@ ComE requires multiple hyper-parameters to be set prior to computation.\cite{Com
 		 k & number of communities & $K$ \\
 		 
 	\end{tabular}
-	\caption{Hyper-Parameters used by \citeauthor{ComE_GH}'s implementation of ComE.\cite{ComE_GH_GMM}}
+	\caption{Hyper-Parameters used by \citeauthor{ComE_GH}'s implementation of ComE.\cite{ComE_GH}}
 	\label{table:params_ComE}
-\end{table}
-
-\subsection{Hyper-Parameters BGMM}
-
-Switching from the original ComE's GMM to a BGMM will require one additional parameter: BGMM's weight concentration prior, or simply concentration. BGMM's concentration is a trade-off parameter between which directly influences the amount of components utilized for community embedding. A higher concentration parameter leads to more components active. A lower concentration parameter leads to less components active.
-
-ComE with BGMM and VI has the same hyper-parameters as ComE with GMM and EM and in addition also the following:
-
-\begin{table}[H]
-	\centering
-	\begin{tabular}{ l | p{12em} | c } 
-		 parameter & description & notation \\
-		 \hline
-		 \hline
-		 concentration & BGMM's weight concentration prior & $\Gamma $\\
-	
-	\end{tabular}
-	\caption{Hyper-Parameter added to ComE for supporting a BGMM.\cite{ComE_BGMM_GH}}
-	\label{table:params_ComE_BGMM}
 \end{table}
 
 
@@ -193,3 +174,22 @@ A BGMM with VI tends to utilize some components heavily while eliminating other 
 \subsection{BGMM for ComE – Outlook}
 
 This paper explores how a BGMM with VI effects ComE by replacing the GMM with EM for community detection and community embedding. A version of ComE was implemented using a BGMM and VI for community detection and embedding. The BGMM-based version of ComE is referenced as ComE\_BGMM. Results of ComE with a BGMM and VI are compared and evaluated to the results of the original ComE based on GMM and EM. The mathematical theory and implications of utilizing a BGMM with VI instead of a GMM with EM will be detailed out in later work.
+
+\subsection{Hyper-Parameters BGMM}
+
+Switching from the original ComE's GMM to a BGMM will require one additional parameter: BGMM's weight concentration prior, or simply concentration. BGMM's concentration is a trade-off parameter between which directly influences the amount of components utilized for community embedding. A higher concentration parameter leads to more components active. A lower concentration parameter leads to less components active.
+
+ComE with BGMM and VI has the same hyper-parameters as ComE with GMM and EM and in addition also the following:
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{ l | p{12em} | c } 
+		 parameter & description & notation \\
+		 \hline
+		 \hline
+		 concentration & BGMM's weight concentration prior & $\Gamma $\\
+	
+	\end{tabular}
+	\caption{Hyper-Parameter added to ComE for supporting a BGMM.\cite{ComE_BGMM_GH}}
+	\label{table:params_ComE_BGMM}
+\end{table}
