@@ -50,48 +50,7 @@ In this section the small \citetitle{KarateClubDS} dataset will be used to visua
 
 Figure \ref{fig:karateclub/spring} shows the 34 nodes and 78 edges of the \citetitle{KarateClubDS} dataset plotted as a graph with the Python network package networkx and integrated spring layout.\cite{networkx} The spring layout simulates a fore-directed-representation of the network, by treating edges as springs pulling nodes together and treating nodes as repelling objects, sometimes called an anti-gravity force.\cite{networkx} Spring layout aims to preserve first-order proximity, while spreading out the graph.
 
-The node classification, plotted as node color, shown in figure \ref{fig:karateclub/spring} was obtained by running ComE with BGMM and VI with the following hyper-parameters:
-
-\begin{table}[H]
-	\centering
-	\begin{tabular}{ l | c | r } 
-		 parameter & notation & value \\
-		 \hline
-		 \hline
-		 number\_walks & $\gamma$ & 10 \\
-		 \hline
-		 walk\_length & $\ell$ & 80 \\
-		 \hline
-		 representation\_size & $D$ & 2 \\
-		 \hline
-		 num\_workers & \empty & 10 \\
-		 \hline
-		 num\_iter & $N$ & 3 \\
-		 \hline
-		 reg\_covar & \empty & 0.00001 \\
-		 \hline
-		 batch\_size & \empty & 50 \\
-		 \hline
-		 window\_size & $\zeta$ & 10 \\
-		 \hline
-		 negative & $m$ & 5 \\
-		 \hline
-		 lr & \empty & 0.025 \\
-		 \hline
-		 alpha & $\alpha$ & 0.1 \\
-		 \hline
-		 beta & $\beta$ & 0.1 \\
-		 \hline
-		 down\_sampling & \empty & 0.0 \\
-		 \hline
-		 concentration & $\Gamma$ & $10^{-5}$ \\
-		 \hline
-		 k & $K$ & $5$ \\
-		 
-	\end{tabular}
-	\caption{Hyper-Parameters used for the Karateclub dataset for generating friend suggestions. See table \ref{table:params_ComE} for descriptions of hyper-parameters.}
-	\label{table:params_DBLP}
-\end{table}
+The node classification, plotted as node color, shown in figure \ref{fig:karateclub/spring} was obtained by running ComE with BGMM and VI with the hyper-parameters presented in table \ref{table:params_Karateclub}.
 
 As can be seen in figure \ref{fig:karateclub/spring}, the two communities in the \citetitle{KarateClubDS} dataset are correctly identified, in spite of the number of communities being initialized with $K=5$. Thanks to the Bayesian approach to community modeling and optimization through variational inference, three unused communities are dropped, which leaves the correct two communities present in \citetitle{KarateClubDS} dataset. The node classification obtained is similar to the node classification published in the \citeyear{ComE} original ComE paper by \citeauthor{ComE}.\cite{ComE}
 
@@ -139,6 +98,7 @@ The result of splitting \citetitle{KarateClubDS} into training and testing datas
 In this section, first node and community embeddings and node classifications are generated with ComE with BGMM and VI from the \citetitle{KarateClubDS} training dataset, then friend suggestions for the testing users are generated in form of a top-$N$ recommendations list per user.
 
 \subsubsection{Computing Embeddings}
+\label{sec:srec_visual_rec_come}
 
 Node and community embeddings are computed by ComE with Bayesian Gaussian Mixture Model and Variation Inference (ComE BGMM+VI). The theory of ComE BGMM+VI is described in greater detail in section \ref{sec:ComE_BGMM}.
 
@@ -146,7 +106,50 @@ The embedding algorithm used is ComE with BGMM+VI, based on ComE from the origin
 
 While \citeauthor{ComE} did publish a code reference on Github for ComE at \citeurl{ComE_GH}, \citeauthor{ComE+} did not release code with their introduction of ComE+.\cite{ComE+, ComE_GH} This thesis provides code for ComE BGMM+VI at \citeurl{ComE_BGMM_GH}, which is based on the original ComE codebase by \citeauthor{ComE}.\cite{ComE_BGMM_GH}
 
-ComE with BGMM and VI is run with the hyper-parameters listed in figure \ref{table:params_DBLP} on the training dataset (see section \ref{sec:srec_visual_split}).
+ComE with BGMM and VI is run with the hyper-parameters listed in the following table \ref{table:params_Karateclub} on the training dataset:
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{ l | c | r } 
+		 parameter & notation & value \\
+		 \hline
+		 \hline
+		 number\_walks & $\gamma$ & 10 \\
+		 \hline
+		 walk\_length & $\ell$ & 80 \\
+		 \hline
+		 representation\_size & $D$ & 2 \\
+		 \hline
+		 num\_workers & \empty & 10 \\
+		 \hline
+		 num\_iter & $N$ & 3 \\
+		 \hline
+		 reg\_covar & \empty & 0.00001 \\
+		 \hline
+		 batch\_size & \empty & 50 \\
+		 \hline
+		 window\_size & $\zeta$ & 10 \\
+		 \hline
+		 negative & $m$ & 5 \\
+		 \hline
+		 lr & \empty & 0.025 \\
+		 \hline
+		 alpha & $\alpha$ & 0.1 \\
+		 \hline
+		 beta & $\beta$ & 0.1 \\
+		 \hline
+		 down\_sampling & \empty & 0.0 \\
+		 \hline
+		 concentration & $\Gamma$ & $10^{-5}$ \\
+		 \hline
+		 k & $K$ & $5$ \\
+		 
+	\end{tabular}
+	\caption{Hyper-Parameters used for the Karateclub dataset for generating friend suggestions. See table \ref{table:params_ComE} for descriptions of hyper-parameters.}
+	\label{table:params_Karateclub}
+\end{table}
+
+The resulting node and community embeddings are visualized as a graph with classified nodes and as classified embeddings: 
 
 \begin{figure}[H]
     \centering
@@ -172,6 +175,7 @@ Figure \ref{fig:karateclub/train_embedding} shows the embedding generated from \
 Comparing figure \ref{fig:karateclub/spring} with figure \ref{fig:karateclub/train_embedding}, it is visible, that the three testing edges as referenced in section \ref{sec:srec_visual_split} are removed from the training dataset.
 
 \subsubsection{Computing Friend Suggestions}
+\label{sec:srec_visual_rec_fs}
 
 Now that embeddings are generated, top-$N$ friend suggestion recommendations are generated from the training node and community embeddings for testing.
 
