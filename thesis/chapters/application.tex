@@ -194,6 +194,46 @@ Community embeddings for the \citetitle{social_circles_fb} testing-graph are gen
 	\label{table:params_Karateclub}
 \end{table}
 
+Figure \ref{table:params_Karateclub} shows the hyper-parameters used for running ComE BGMM+VI and generating node and community embeddings and assignments. Notice that the representation size $D$ has been set to $128$ instead of two as for the small Karate Club graph, because two dimensions are not sufficient to capture the structure of the \citetitle{social_circles_fb} graph.
+
+The node and community embeddings in $128$ dimensions cannot effectively be plotted, but two select dimensions of the node embeddings can be plotted to gain a narrow perspective on the resulting node embeddings.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{.3\textwidth}
+        \centering
+        \includegraphics[width=1\linewidth]{images/fb/anim-0.png}
+        \caption{Iteration 1}
+    \end{subfigure}%
+    %
+    \begin{subfigure}{.3\textwidth}
+        \centering
+        \includegraphics[width=1\linewidth]{images/fb/anim-1.png}
+        \caption{Iteration 2}
+    \end{subfigure}%
+    %
+    \begin{subfigure}{.3\textwidth}
+        \centering
+        \includegraphics[width=1\linewidth]{images/fb/anim-2.png}
+        \caption{Iteration 3}
+    \end{subfigure}%
+    %
+    \caption{The first two dimensions of the resulting node embeddings after one, two, and three iterations of ComE's closed loop algorithm.}
+    \label{fig:fb_emb_anim}
+\end{figure}
+
+While figure \ref{fig:fb_emb_anim} shows mearly the first two dimensions, of the node embedding for the first, second, and third iteration of ComE, the general structure of communities is visible and the development of the node embedding shows manifestation of higher-order proximity in the node embeddings.
+
+Node are distributed over the $K=10$ communities as shown in the histogram in figure \ref{fig:fb_emb_weights}:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.66\linewidth]{images/fb/weights.png}
+    \caption{Weights of communities with $K=10$.}
+    \label{fig:fb_emb_weights}
+\end{figure}
+
+Tuning the number of communities and evaluating friend suggestions of multiple $K$'s is an idea of further interest to se the effect of $K$ on larger datasets and specifically the use-case of recommendations and specifically friend suggestions.
 
 \subsection{Computing Friend Suggestions}
 
