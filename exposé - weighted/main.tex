@@ -1,0 +1,43 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{mathtools}
+
+\title{ComE Optimization on Unweighted and Weighted Graphs}
+\author{Anton Begehr}
+\date{July 2020}
+
+\begin{document}
+
+\maketitle
+
+
+\begin{center}
+\begin{tabular}{ c l }
+$O_1$ & First Order Proximity \\
+$O_2$ & Second Order Proximity \\
+$O_3$ & Higher Order Proximity (Communities) \\
+\end{tabular}
+\end{center}
+
+The optimization functions are minimized by steepest gradient descent (SGD) to improve first, second, and higher order proximity.
+
+\section{Unweighted}
+Optimization functions for first, second, and higher order proximity used in ComE+ for community embeddings on unweighted, bidirectional graphs.
+\begin{align*}
+    O_1 &= -\sum_{(v_i, v_l) \in E} \log \sigma(\phi_l^T\phi_i) \\
+    \Delta_{ij} &= \log \sigma({\phi'}_j^T\phi_i) + \sum_{t=1}^m \mathbb{E}_{v_l \sim P_n(v_l)} [\log \sigma(-{\phi'}_l^T\phi_i)] \\
+    O_2 &= -\alpha \sum_{v_i \in V} \sum_{v_j \in C_i} \Delta_{ij} \\
+    O_3^{ComE+} &= -\frac{\beta}{K}(\mathbb{E}_q[\log p(W,\Phi|\rho,v)] - \mathbb{E}[\log q(W,K)])
+\end{align*}
+
+\section{Weighted}
+The optimization function for first order proximity $O_1$ can be adjusted to include the weight $w_{il}$ between nodes $v_i$ and $v_l$ as shown bellow:
+\begin{align*}
+    O_1 &= -\sum_{(v_i, v_l) \in E} \log \sigma(\mathbf{w_{il}} \phi_l^T\phi_i) \\
+    \Delta_{ij} &= \log \sigma({w_{il}\phi'}_j^T\phi_i) + \sum_{t=1}^m \mathbb{E}_{v_l \sim P_n(v_l)} [\log \sigma(-{\phi'}_l^T\phi_i)] \\
+    O_2 &= -\alpha \sum_{v_i \in V} \sum_{v_j \in C_i} \Delta_{ij} \\
+    O_3^{ComE+} &= -\frac{\beta}{K}(\mathbb{E}_q[\log p(W,\Phi|\rho,v)] - \mathbb{E}[\log q(W,K)])
+\end{align*}
+By including the edge weight in the optimization function, nodes that are connected through a highly weighted edge will be optimized to be closer in the embedding, than nodes with lower weighted edges. Adjusting $O_1$ is a first step for community embeddings on weighted, bidirectional graphs. Further research could look into including the weight in the optimization function for second order proximity $O_2$ or using a weighted version of Deep Walk for initializing with consideration for weighted edges.
+
+\end{document}
