@@ -237,7 +237,9 @@ Tuning the number of communities and evaluating friend suggestions of multiple $
 
 \subsection{Computing Friend Suggestions}
 
-//TODO
+With node embeddings and community assignments generated, top-$N$ friend suggestion recommendations are generated from the training node and community embeddings for evaluated against the testing dataset.
+
+Top-$N$ friend suggestions are generated with the algorithms \ref{alg:friend_sug} and \ref{alg:friend_sug_com} as presented in section \ref{sec:srec_alg}. Section \ref{sec:srec_visual_rec_fs} includes a visual example for the shortest-embedding-distance-approach used for generating top-$N$ friend suggestions on the Karate club dataset.
 
 \section{Results}
 \label{sec:fb_res}
