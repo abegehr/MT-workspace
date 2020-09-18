@@ -45,7 +45,7 @@ In this section the proposed algorithm for generating friend suggestions using c
 		\Require{graph $G = (V, E)$, maximum number of communities K, number of walks $\gamma$, walk length $\ell$, window size $\zeta$, representation size $D$, negative context size $m$, parameters ($\alpha$, $\beta$), number of recommendations $N$.}
 		\Ensure{Top-$N$ recommendations for all nodes $R$.}
 		% run ComE BGMM+VI
-		\State $\phi, \phi', \Pi, (\Psi,\Sigma) \leftarrow ComE_{BGMM+VI}(G, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ \Comment{Run ComE BGMM+VI.}
+		\State $\phi, \phi', \Pi, (\Psi,\Sigma) \leftarrow ComE_{BGMM+VI}(G, K, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ \Comment{Run ComE BGMM+VI.}
 		% find friends
 		\For{$(v, v') \in E$} \Comment{Determine sets of friends for each user.}
 			\State $F_v \leftarrow F_v \cup \{v'\}$
@@ -56,7 +56,7 @@ In this section the proposed algorithm for generating friend suggestions using c
 			% generate ascending recommendation list for each node
 			\State $R_v \leftarrow SortedDict(size=N)$ \Comment{Init recommendations for node $v$.}
 			\For{$v' \in V \land v' \notin F_v \land v' \neq v$} \Comment{For all non-friends of user $v$.}
-				\State $d \leftarrow \|\phi_v - \phi_{v'}\|)$ \Comment{Distance of $v$ and $v'$ embeddings.}
+				\State $d \leftarrow \|\phi_v - \phi_{v'}\|$ \Comment{Distance of $v$ and $v'$ embeddings.}
 				\State $R_v[d] \leftarrow v'$ \Comment{Add $v'$ to $v$'s recommendations at distance $d$.}
 			\EndFor
 			% get Top-N recommendations for each node
@@ -95,7 +95,7 @@ According to the analysis in the list above, the total time complexity of algori
 		\Require{graph $G = (V, E)$, maximum number of communities K, number of walks $\gamma$, walk length $\ell$, window size $\zeta$, representation size $D$, negative context size $m$, parameters ($\alpha$, $\beta$), number of recommendations $N$.}
 		\Ensure{Top-$N$ recommendations for all nodes $R$.}
 		% run ComE BGMM+VI
-		\State $\phi, \phi', \Pi, (\Psi,\Sigma) \leftarrow ComE_{BGMM+VI}(G, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ \Comment{Run ComE BGMM+VI.}
+		\State $\phi, \phi', \Pi, (\Psi,\Sigma) \leftarrow ComE_{BGMM+VI}(G, K, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ \Comment{Run ComE BGMM+VI.}
 		%  generate set of nodes for each community
 		\For{$v \in V$} \Comment{Generate nodes sets $C_k$ per community $k$.}
 			\State $k \leftarrow \pi_v$
@@ -111,7 +111,7 @@ According to the analysis in the list above, the total time complexity of algori
 			% generate ascending recommendation list for each node
 			\State $R_v \leftarrow SortedDict(size=N)$ \Comment{Init recommendations for node $v$.}
 			\For{$v' \in C_k \land v' \notin F_v \land v' \neq v$} \Comment{For all non-friends of user $v$.}
-				\State $d \leftarrow \|\phi_v - \phi_{v'}\|)$ \Comment{Distance of $v$ and $v'$ embeddings.}
+				\State $d \leftarrow \|\phi_v - \phi_{v'}\|$ \Comment{Distance of $v$ and $v'$ embeddings.}
 				\State $R_v[d] \leftarrow v'$ \Comment{Add $v'$ to $v$'s recommendations at distance $d$.}
 			\EndFor
 			% get Top-N recommendations for each node
