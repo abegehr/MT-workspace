@@ -156,11 +156,11 @@ With $K=4$, the quality of embeddings based on the GMM further declines. The GMM
 Providing $K=15$ at initialization further underlines the potential advantage of BGMM over GMM. The GMM utilizes all 15 communities. It is clear that in this dataset of 34 nodes, no 15 communities are necessary for proper representation. The BGMM achieves a visually comparable quality to results at $K=2$ and $K=3$ by only utilizing 2 of the maximum 15 communities for representation.
 
 
-\section{Conclusion}
-\label{sec:comparison_conclusion}
+\section{Summary}
 
-From the visual comparison of embedding the Karate Club graph into two-dimensional euclidean space with ComE with GMM and ComE with BGMM, the hypothesized advantage of BGMM over GMM for unknown numbers of communities $K$ when embedding with ComE becomes clear. The exemplary observed advantage will be explored further under varying conditions and quantified in the next steps.
+As hypothesized in the previous chapter, chapter \ref{ch:motivation}, the community embedding algorithm ComE underperforms when the hyper-parameter number of communities $K$ is unknown. A Bayesian approach with variational inference similar to ComE+ is proposed to use the tradeoff parameter weight concentration prior to drop unused communities if $K$ is chosen too high.
 
+The small Karate Club dataset, consisting only of 34 nodes, is used to test the hypothesis through a visual comparison experiment. The Karate Club graph is embedded into two-dimensional euclidean space with ComE and ComE BGMM+VI for multiple values for the hyper-parameter number of communities $K = [2, 3, 4, 15]$. The hypothesized advantage of BGMM over GMM for unknown numbers of communities $K$ when embedding with ComE becomes clear. Even with $K=15$, ComE BGMM+VI identifies the $2$ communities, while the non-Bayesian ComE utilizes all $15$ communities.
 
 
 
