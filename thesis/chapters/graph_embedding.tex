@@ -239,4 +239,11 @@ ComE with BGMM and VI has the same hyper-parameters as ComE with GMM and EM and 
 
 \section{Summary}
 
+Graph embeddings have gained traction in contemporary research, because of their advantaged over the common graph data-structure: compression, vector-representation, and machine learning applicability. Next to solely node embedding algorithms like DeepWalk and Node2Vec, two new concepts of graph embedding have been developed recently, community and role embeddings.
+
+The community embedding algorithm ComE by \citeauthor{ComE} models communities through a Gaussian mixture model and optimizes the node embeddings through first-, second-, and higher-order proximity.\cite{ComE} The ComE algorithm relies on the closed-loop relationship between node embedding, community detection, and community embedding.
+
+While Gaussian mixture models (GMM) with expectation maximization are able to capture communities when the hyper-parameter number of communities $K$ is set to a reasonable value at initialization, an unknown and badly chosen hyper-parameter $K$ can lead to unsatisfactory results, as GMMs fully rely on $K$ to determine the number of components. Taking a Bayesian approach to ComE and applying variational inference allows the algorithm to drop unused communities through the tradeoff parameter weight concentration prior. \citeauthor{ComE+} published a Bayesian ComE named ComE+.
+
+
 
