@@ -104,7 +104,7 @@ Utilizing user and item attributes in recommendation computation is denoted as a
 \subsection{Collaborative Filtering Methods}
 \label{sec:rec_cf}
 
-Collaborative filtering (CF) is a popular, widely explored method for recommender systems. CF is based on the assumption that users like items similar to other items they like, and items that are liked by other users with similar taste.\cite{Grover17} A user's taste is defined through the items liked by that user. Similar taste is defined through a largely intersecting set of liked items.
+Collaborative filtering (CF) is a popular, widely explored method for recommender systems. CF is based on the assumption that users like items similar to other items they like and items that are liked by other users with similar taste.\cite{Grover17} A user's taste is defined through the items liked by that user. Similar taste is defined through a largely intersecting set of liked items.
 
 CF uses the known preferences of a set of users to make predictions or recommendations of the unknown preferences for other users.\cite{Su2009ASO} A user's preferences are defined through the items a user has consumed, liked, or positively rated.
 
@@ -336,7 +336,7 @@ Demographic filtering specifically targets demographic user attributes such as a
 Knowledge based filtering methods utilize special domain knowledge about the user or the item that is used to generate recommendations. One example of knowledge based filtering methods is constraint based recommender systems\cite{ano2017HybridRS}
 
 In addition to the four recommendation strategies collaborative filtering (CF), content based filtering, demographic filtering, knowledge based filtering, there is the concept of hybrid recommender systems.
-Hybrid recommender systems combine two or more recommendation strategies with different configurations in an ensemble.\cite{ano2017HybridRS} Hybrid recommender systems are super powerful and mostly used in practice,\cite{Amatriain2013BigP} because the hybrid recommender system ensemble benefits from the advantages of each included recommender system and recommendation strategy.
+Hybrid recommender systems combine two or more recommendation strategies with different configurations in an ensemble.\cite{ano2017HybridRS} Hybrid recommender systems are super powerful and mostly used in practice, because the hybrid recommender system ensemble benefits from the advantages of each included recommender system and recommendation strategy.\cite{Amatriain2013BigP}
 
 
 \section{Use-Case}
@@ -396,7 +396,7 @@ Link prediction is an established method for testing recommender systems. To eva
 Once the model is fully trained, connections are predicted for node pairs mentioned in the test dataset. Mean average error (MAE) or root mean square error (RMSE) are used as metric for the model error. Model accuracy or area under the curve (AUC) are commonly used as model performance metric.
 
 
-\subsection{Top-$N$ and Hit Rate}
+\subsection{Top-$N$ and Hit-Rate}
 \label{sec:topn_hitrate}
 
 The top-$N$ recommendations with hit rate approach to evaluating recommendation systems offers a more realistic alternative to standard link prediction evaluation. A top-$N$ list is a list of $N$ items to be recommended for a specific user. To evaluate recommender systems with the top-$N$ and hit rate approach, first the dataset is split into train and test data. The test data is chosen more sparsely than for link prediction evaluation. For each user only one or a low number of already consumed or rated items or friends are chosen for the test dataset. Then the model is trained on the training data.
