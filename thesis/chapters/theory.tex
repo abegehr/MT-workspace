@@ -43,7 +43,7 @@ In this section the proposed algorithm for generating friend suggestions using c
 		\Require{graph $G = (V, E)$, maximum number of communities K, number of walks $\gamma$, walk length $\ell$, window size $\zeta$, representation size $D$, negative context size $m$, parameters ($\alpha$, $\beta$), number of recommendations $N$.}
 		\Ensure{Top-$N$ recommendations for all nodes $R$.}
 		% run ComE BGMM+VI
-		\State $\phi, \phi', \Pi, (\Psi,\Sigma) \leftarrow ComE_{BGMM+VI}(G, K, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ \Comment{Run ComE BGMM+VI.}
+		\State $\Phi, \Phi', \Pi, (\Psi,\Sigma) \leftarrow ComE_{BGMM+VI}(G, K, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ \Comment{Run ComE BGMM+VI.}
 		% find friends
 		\For{$(v, v') \in E$} \Comment{Determine sets of friends for each user.}
 			\State $F_v \leftarrow F_v \cup \{v'\}$
@@ -69,7 +69,7 @@ The referenced function in line 1 $ComE_{BGMM+VI}(G, \gamma, \ell, \zeta, D, m, 
 
 ComE uses a Gaussian Mixture Model and Expectation Maximization for community embedding, therefore heavily relying on the number of communities $K$ hyper-parameter for embedding quality. ComE BGMM+VI instead takes a Bayesian approach by utilizing a Bayesian Gaussian Mixture with Variational Inference for community embeddings. Variational Inference allows dropping unused communities and therefore is less dependent on the number of communities $K$ hyper-parameter. In their paper \citetitle{ComE+}, \citeauthor{ComE+} present a Bayesian approach to ComE as algorithm 45 of their publication's magazine. ComE+'s time complexity is $O(\abs{V}\gamma\ell + \abs{V} + T_1 \dot (T_2\abs{V}K + K + \abs{E} + \abs{V}\gamma\ell + \abs{V}K))$ as well, which is linear in time complexity to the graph size: $O(\abs{V} + \abs{E})$.\cite{ComE+}
 
-The function $ComE_{BGMM+VI}(G, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ is made to return the generated node embedding $\phi$, context embedding $\phi'$, community assignment $\Pi$, and community embedding $(\Psi,\Sigma)$.
+The function $ComE_{BGMM+VI}(G, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ is made to return the generated node embedding $\Phi$, context embedding $\Phi'$, community assignment $\Pi$, and community embedding $(\Psi,\Sigma)$.
 
 Let us consider the full algorithm's time complexity now:
 \begin{enumerate}
@@ -93,7 +93,7 @@ According to the analysis in the list above, the total time complexity of algori
 		\Require{graph $G = (V, E)$, maximum number of communities K, number of walks $\gamma$, walk length $\ell$, window size $\zeta$, representation size $D$, negative context size $m$, parameters ($\alpha$, $\beta$), number of recommendations $N$.}
 		\Ensure{Top-$N$ recommendations for all nodes $R$.}
 		% run ComE BGMM+VI
-		\State $\phi, \phi', \Pi, (\Psi,\Sigma) \leftarrow ComE_{BGMM+VI}(G, K, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ \Comment{Run ComE BGMM+VI.}
+		\State $\Phi, \Phi', \Pi, (\Psi,\Sigma) \leftarrow ComE_{BGMM+VI}(G, K, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ \Comment{Run ComE BGMM+VI.}
 		%  generate set of nodes for each community
 		\For{$v \in V$} \Comment{Generate nodes sets $C_k$ per community $k$.}
 			\State $k \leftarrow \pi_v$
