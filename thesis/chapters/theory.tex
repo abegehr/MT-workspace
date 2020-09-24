@@ -368,8 +368,30 @@ While the hit rate achieved in the simple example on the small \citetitle{Karate
 
 \section{Summary}
 
-//TODO summary
+The theory of generating friend suggestions with ComE is presented in this chapter. Two algorithms based on the shortest-distance approach are presented, one considering all users for friend suggestions, the other one considering only users in the same community. Both algorithms are structured as follows:
 
+\begin{enumerate}
+	\item Generate node embedding $\Phi$, community embedding $(\Psi,\Sigma)$, and community assignment $\Pi$ from graph $G = (V, E)$ with ComE BGMM+VI in time linear to the graph's size: $O(\abs{V} + \abs{E})$.
+	\item Determine user $v$'s friends $F_v$ for all users in $V$ by iterating over existing connections $E$ in $O(\abs{E})$.
+	\item Determine the top-$N$ recommendations for each user $v \in V$ by iterating over all of user $v$'s non-friends (algorithm \ref{alg:friend_sug}) or all of user $v$'s non-friends in the same community (algorithm \ref{alg:friend_sug_com}). The time complexity is $O(\abs{V}^2N)$ or $O(\frac{\abs{V}^2}{K}N)$ respectivelly, because for each user $v$, all other users or all other users in the same community are considered.
+\end{enumerate}
+
+Algorithm \ref{alg:friend_sug} considers all users as possible friend suggestions, while algorithm \ref{alg:friend_sug_com} considers only users in the same community as possible friend suggestions. Through this reduction in possible friend suggestions, algorithm \ref{alg:friend_sug_com} is a factor of $K$ faster than algorithm \ref{alg:friend_sug} in the quadratic step of generating friend suggestions.
+
+The runtimes are as follows for algorithm \ref{alg:friend_sug} and \ref{alg:friend_sug_com} and for considering $K$ as constant with respect to the graph $G = (V, E)$ or not. The number of friend suggestions $N$ is considered constant with respect to the graph $G = (V, E)$.
+
+\begin{center}
+\begin{tabular}{c|c c}
+	\empty & Algorithm \ref{alg:friend_sug} & Algorithm \ref{alg:friend_sug_com} \\
+	\hline
+	$K$ constant & $O(\abs{E} + \abs{V}^2)$ & $O(\abs{E} + \abs{V}^2)$ \\
+	$K$ variable & $O(K + \abs{V}K + \abs{E} + \abs{V}^2)$ & $O(K + \abs{V}K + \abs{E} + \frac{\abs{V}^2}{K})$ \\
+\end{tabular}
+\end{center}
+
+When $K$ is considered non-constant with respect to the graph $G$, algorithm \ref{alg:friend_sug_com} reduces the quadratic runtime in comparison to algorithm \ref{alg:friend_sug_com}.
+
+The algorithm for generating friend suggestions with ComE BGMM+VI is applied to the small Karate Club dataset, as introduced in section \ref{sec:karate_club}, which has only 34 nodes and therefore is used as a two-dimensional example. Three test users are chosen and for each a connection is left out in the training step. Two of the three testing connections are found in the top-$3$ recommendations, leading to a top-$3$ hit-rate of $67\%$. At top-$7$ friend suggestions, a hit-rate of $100\%$ is reached.
 
 
 
