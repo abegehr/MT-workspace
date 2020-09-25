@@ -59,9 +59,9 @@ For the task \textit{node classification}, the resulting node embeddings are eva
 
 \section{Comparability}
 
-The aim of this quantitative evaluation is to evaluate if results of ComE with BGMM and VI are comparable to the results achieved in the original ComE paper with GMM. The hypothesized advantage of using ComE with BGMM instead of standard ComE with GMM will be quantitatively evaluated.
+The aim of this quantitative evaluation is comparing ComE BGMM+VI to the original ComE on the tasks community detection and node classification. The hypothesized advantage of using ComE BGMM+VI instead of standard ComE, when the number of communities $K$ is unknown, will be quantitatively evaluated.
 
-For best comparability, this paper's quantitative evaluation utilizes the same hyper-parameters as the original ComE paper by \citeauthor{ComE} if not stated otherwise.\cite{ComE}
+To achieve best comparability, ComE BGMM+VI and the original ComE are evaluated on the same tasks, with the same hyper-parameters, where applicable, and by varying the number of communities hyper-parameter $K$. The same hyper-parameters are used as in the original ComE paper by \citeauthor{ComE}, if not stated otherwise.\cite{ComE}
 
 \subsection{Number of Communities $K$}
 
@@ -70,14 +70,15 @@ For comparability, results are computed with the true number of communities $K^\
 \begin{enumerate}
    \item $K_1 = K^\ast$. The true number of communities is chosen, for comparability to the original ComE paper.
    \item $K_2 = 2K^\ast$. The factor $2$ multitude of the true number of communities $K^\ast$ is chosen to evaluate the hypothesized advantage of utilizing BGMM for community embeddings with an unknown number of communities $K$.
-   \item $K_3 = 4K^\ast$. The factor $4$ multitude of the true number of communities $K^\ast$ is chosen to evaluate the hypothesized advantage of utilizing BGMM for community embeddings with an unknown number of communities $K$. Here with a factor of $4$.
+   \item $K_3 = 4K^\ast$. The factor $4$ multitude of the true number of communities $K^\ast$ is chosen to evaluate the hypothesized advantage of utilizing BGMM for community embeddings with an unknown number of communities $K$. Here with a factor of $4$ initial communities.
    \item $K_4 = \floor*{\dfrac{K^\ast}{2}}$. The factor $\dfrac{1}{2}$ multitude of the true number of communities $K^\ast$ is chosen to evaluate choosing the number of communities $K$ too small and therefore not allowing the model to fit the data effectively, as a controlling experiment.
 \end{enumerate}
 
 \subsection{Weight Concentration Prior}
 
-BGMM's weight concentration prior (concentration) is set to $10^{-5}$ for all datasets if not stated otherwise. Without much experimentation, it is experienced that a concentration of $10^{-5}$ leads to results comparable to those achieved with ComE with GMM and the true number of communities $K$. //TODO same weight\_concentration\_prior for all datasets?
-The concentration hyper-parameter is only applicable for ComE with BGMM, not for standard ComE with GMM.
+The weight concentration prior is set to $10^{-5}$ and not varied. Without much experimentation, it is experienced that a concentration of $10^{-5}$ leads to results comparable to those achieved with ComE with GMM and the true number of communities $K*$. The concentration hyper-parameter is only applicable for ComE BGMM+VI, not for standard ComE with GMM.
+
+It can be assumed, that using different values for the weight concentration prior will lead to different results. Examining ComE BGMM+VI on graph visualization, community detection, and node classification over different values for the weight concentration prior is not considered in this thesis and left for future work.
 
 
 \section{Dataset: Blog Catalog}
