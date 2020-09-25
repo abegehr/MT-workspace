@@ -132,15 +132,13 @@ To determine the best training-testing split for the data, first, the whole \cit
     \label{fig:fb_degree_hist}
 \end{figure}
 
-Figure \ref{fig:fb_degree_hist} shows the distribution of node's degrees, in other words user's friend count, of the \citetitle{social_circles_fb} graph. The friend counts are clearly pareto distributed for the \citetitle{social_circles_fb} graph. A pareto distribution describes is characterized by the observation, that the majority of nodes have a small number of connections, while a few nodes have a the mayority of connections.\cite{Newman2004PowerLP}
+Figure \ref{fig:fb_degree_hist} shows the distribution of node's degrees, in other words user's friend count, of the \citetitle{social_circles_fb} graph. The friend counts are clearly pareto distributed for the \citetitle{social_circles_fb} graph. A pareto distribution describes is characterized by the observation, that the majority of nodes have a small number of connections, while a few nodes have a the majority of connections.\cite{Newman2004PowerLP}
 
-Since many users, in the \citetitle{social_circles_fb} graph, have a low number of friends, recommendations are not computed for all users, but only for users with at least 50 friends. The threshold of 50 friends for considering users for the testing dataset has be set, because generating friend suggestions soeley based on the friendship graph's structure for users who are not established in the structure seems counter intuitive. 1169 of the 4039 users of the \citetitle{social_circles_fb} graph have at least 50 connections and will be used for testing friend suggestions.
+Since many users, in the \citetitle{social_circles_fb} graph, have a low number of friends, recommendations are not computed for all users, but only for users with at least $50$ friends. The threshold of $50$ friends for considering users for the testing dataset has be set, because generating friend suggestions soeley based on the friendship graph's structure for users who are not established in the structure seems counter intuitive. $1169$ of the 4039 users of the \citetitle{social_circles_fb} graph have at least $50$ connections and will be used for testing friend suggestions.
 
 Now that the testing users are identified, next, the leave-one-out method is employed for obtaining one testing friendship per testing user. The friendship chosen to leave out for testing for each testing user is chosen randomly using NumPy's random choice.\cite{oliphant2006guide, van2011numpy}
 
 Since they do not add information to the training set, users with one connection are removed from the dataset. Before the removal of singularly connected users, the \citetitle{social_circles_fb} graph had 88234 edges, while after the removal 88159 edges were still present. Therefore 75 edges and users were removed through filtering to users with more than one connection.
-
-//TODO training and testing dataset statistics.
 
 \section{Generating Recommendations}
 \label{sec:fb_rec}
@@ -275,6 +273,15 @@ In addition to the clear improvement over the random baseline, the achieved hit-
 In their \citeyear{Cremonesi2010PerformanceOR} paper \citetitle{Cremonesi2010PerformanceOR}, \citeauthor{Cremonesi2010PerformanceOR} evaluate multiple different recommender systems for item-based recommendations over a Movielense and Netflix dataset consisting of users and movies each. A hit-rate between around $5\%$ and $55\%$ is achieved over all used algorithms. While the Netflix and Movielense recommendations are item-based and the recommendations presented in this chapter are user-based, social, friend suggestion recommendations, the validity of the resulting hit-rate is still underlined.
 
 The achieved hit-rate of $40\%$ (or $15\%$) is comparable to similar recommendation research andis applicable in real business situation. Achieving a hit-rate of $40\%$ in friend suggestions means that in $40\%$ of cases, a user is inclined to send out a friend suggestion when he sees the recommendation.
+
+
+\section{Summary}
+
+The algorithm for friend suggestions, as proposed in section \ref{sec:srec_alg}, is evaluated on the real-world \citetitle{social_circles_fb} dataset. The dataset includes $4039$ users and $88234$ Facebook friendships. \citeauthor{social_circles_in_ego_networks} gathered the data from ten Facebook ego-networks.\cite{social_circles_in_ego_networks} A train-test split is achieved by excluding one random testing friendship from the $1169$ testing user with at least $50$ friends. Users with less friends are excluded from testing, as the low number of friends might make friend suggestions solely through graph structure infeasible.
+
+Top-$N$ friend suggestion recommendations are generated for all of the $1169$ testing users for a values of $N$ of $1$ to $100$. Generating suggestions with both considering all users and only considering users from the same community with $K=10$ is performed. A top-$10$ hit-rate of over $40\%$ is achieved when considering all users and over $15\%$ when considering only users of the same community.
+
+
 
 
 

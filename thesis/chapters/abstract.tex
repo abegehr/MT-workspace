@@ -1,15 +1,15 @@
 \begin{center}
 	\topskip0pt
-	\vspace*{\fill}
 	
-	\text{\LARGE Abstract}\\[0.6em]
+	\text{\LARGE Acknowledgements}\\[0.2em]
+	I would like to express my deepest appreciation to my academic supervisors Prof. Dr. Petr Panfilov and Dr. Olga A. Tsukanova from HSE University in Moscow. I would also like to extend my gratitude to Leonardo Balestrieri for academic consultation. Many thanks to Prof. Dr. Heinrich Begehr, Tom Gülenman, Jakob Krause, and Elena Motel for revision and support.\\[1em]
+	
+	\text{\LARGE Abstract}\\[0.2em]
 	Graphs, such as social networks, emerge naturally from various real-world situations. Recently, graph embedding methods have gained traction in data science research.\cite{Goyal_2018}
 	
 	Recommender systems are used in a wide range of business applications and are essential for online e-business models to survive and strive in the contemporary market. Using graph embeddings for recommendation tasks, have the possibility of improving upon recommender systems, because of data compression, their feature vector format, and sub-quadratic time complexity.
 	
-	The graph and community embedding algorithm ComE aims to preserve first-, second- and higher-order proximity by embedding a graph's nodes and communities.\cite{ComE} ComE requires prior knowledge of the number of communities $K$. In this paper, ComE is extended to utilizing a Bayesian Gaussian Mixture Model with Variational Inference for learning community embeddings (ComE BGMM+VI), similar to ComE+.\cite{ComE+} ComE BGMM+VI takes $K$ as the maximum number of communities and drops components through a trade-off hyper-parameter as needed.
+	The graph and community embedding algorithm ComE aims to preserve first-, second- and higher-order proximity.\cite{ComE} ComE requires prior knowledge of the number of communities $K$. In this paper, ComE is extended to utilize a Bayesian Gaussian Mixture Model with Variational Inference for learning community embeddings (ComE BGMM+VI). ComE BGMM+VI takes $K$ as the maximum number of communities and drops components through a trade-off hyper-parameter.
 	
-	Graph and community embeddings generated with ComE BGMM+VI are used to build a recommender system for friend suggestions. Recommendations are evaluated by the top-$N$ hit rate. A friend suggestions recommender system with respectable results in presented in this work. //TODO beat baseline?
-	
-	\vspace*{\fill}
+	Graph and community embeddings generated with ComE BGMM+VI are used to build a recommender system for friend suggestions. Recommendations are evaluated by the top-$N$ hit rate. A friend suggestions recommender system with top-$10$ leave-one-out hit-rate of over $40\%$ is presented.
 \end{center}

@@ -31,8 +31,6 @@ As described in chapter \ref{ch:motivation}, visually underlined in chapter \ref
 The simple social data model with only users as nodes and friendships as edges, allows defining distance in node embedding as a measure of friendship, or friendship possibility, between user nodes. Employing ComE with a Bayesian Gaussian Mixture Model and Variational Inference for community embedding allows optimizing of higher-order proximity even with incomplete knowledge of the number of communities $K$.
 
 
-
-
 \section{Algorithm}
 \label{sec:srec_alg}
 
@@ -45,7 +43,7 @@ In this section the proposed algorithm for generating friend suggestions using c
 		\Require{graph $G = (V, E)$, maximum number of communities K, number of walks $\gamma$, walk length $\ell$, window size $\zeta$, representation size $D$, negative context size $m$, parameters ($\alpha$, $\beta$), number of recommendations $N$.}
 		\Ensure{Top-$N$ recommendations for all nodes $R$.}
 		% run ComE BGMM+VI
-		\State $\phi, \phi', \Pi, (\Psi,\Sigma) \leftarrow ComE_{BGMM+VI}(G, K, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ \Comment{Run ComE BGMM+VI.}
+		\State $\Phi, \Phi', \Pi, (\Psi,\Sigma) \leftarrow ComE_{BGMM+VI}(G, K, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ \Comment{Run ComE BGMM+VI.}
 		% find friends
 		\For{$(v, v') \in E$} \Comment{Determine sets of friends for each user.}
 			\State $F_v \leftarrow F_v \cup \{v'\}$
@@ -71,7 +69,7 @@ The referenced function in line 1 $ComE_{BGMM+VI}(G, \gamma, \ell, \zeta, D, m, 
 
 ComE uses a Gaussian Mixture Model and Expectation Maximization for community embedding, therefore heavily relying on the number of communities $K$ hyper-parameter for embedding quality. ComE BGMM+VI instead takes a Bayesian approach by utilizing a Bayesian Gaussian Mixture with Variational Inference for community embeddings. Variational Inference allows dropping unused communities and therefore is less dependent on the number of communities $K$ hyper-parameter. In their paper \citetitle{ComE+}, \citeauthor{ComE+} present a Bayesian approach to ComE as algorithm 45 of their publication's magazine. ComE+'s time complexity is $O(\abs{V}\gamma\ell + \abs{V} + T_1 \dot (T_2\abs{V}K + K + \abs{E} + \abs{V}\gamma\ell + \abs{V}K))$ as well, which is linear in time complexity to the graph size: $O(\abs{V} + \abs{E})$.\cite{ComE+}
 
-The function $ComE_{BGMM+VI}(G, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ is made to return the generated node embedding $\phi$, context embedding $\phi'$, community assignment $\Pi$, and community embedding $(\Psi,\Sigma)$.
+The function $ComE_{BGMM+VI}(G, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ is made to return the generated node embedding $\Phi$, context embedding $\Phi'$, community assignment $\Pi$, and community embedding $(\Psi,\Sigma)$.
 
 Let us consider the full algorithm's time complexity now:
 \begin{enumerate}
@@ -95,7 +93,7 @@ According to the analysis in the list above, the total time complexity of algori
 		\Require{graph $G = (V, E)$, maximum number of communities K, number of walks $\gamma$, walk length $\ell$, window size $\zeta$, representation size $D$, negative context size $m$, parameters ($\alpha$, $\beta$), number of recommendations $N$.}
 		\Ensure{Top-$N$ recommendations for all nodes $R$.}
 		% run ComE BGMM+VI
-		\State $\phi, \phi', \Pi, (\Psi,\Sigma) \leftarrow ComE_{BGMM+VI}(G, K, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ \Comment{Run ComE BGMM+VI.}
+		\State $\Phi, \Phi', \Pi, (\Psi,\Sigma) \leftarrow ComE_{BGMM+VI}(G, K, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ \Comment{Run ComE BGMM+VI.}
 		%  generate set of nodes for each community
 		\For{$v \in V$} \Comment{Generate nodes sets $C_k$ per community $k$.}
 			\State $k \leftarrow \pi_v$
@@ -343,8 +341,6 @@ For each testing user, a ranked list of other users, who do not yet have a frien
 	\label{table:karateclub_emb_dists}
 \end{table}
 
-//TODO include friends and users from other communities in lists for better overview?
-
 We can see that the testing user's removed edges make it to the lists successfully; therefore, the removed friends are in the same community as the test users and positive recommendations can be made.
 
 From these ranked lists of users in the same community that are not yet friends, the top-$N$ users, by embedding distance, are chosen to be presented to the testing user as friend suggestion.
@@ -368,7 +364,32 @@ Figure \ref{fig:karateclub/hit_rates} shows promising results for this small, vi
 While the hit rate achieved in the simple example on the small \citetitle{KarateClubDS} here, does look promising, a larger dataset needs to be tested in order to quantitatively evaluate the recommendation systems performance. In chapter \ref{ch:facebook} the friend suggestion recommender system presented here is evaluated against the \citetitle{social_circles_fb} graph.
 
 
+\section{Summary}
 
+The theory of generating friend suggestions with ComE is presented in this chapter. Two algorithms based on the shortest-distance approach are presented, one considering all users for friend suggestions, the other one considering only users in the same community. Both algorithms are structured as follows:
+
+\begin{enumerate}
+	\item Generate node embedding $\Phi$, community embedding $(\Psi,\Sigma)$, and community assignment $\Pi$ from graph $G = (V, E)$ with ComE BGMM+VI in time linear to the graph's size: $O(\abs{V} + \abs{E})$.
+	\item Determine user $v$'s friends $F_v$ for all users in $V$ by iterating over existing connections $E$ in $O(\abs{E})$.
+	\item Determine the top-$N$ recommendations for each user $v \in V$ by iterating over all of user $v$'s non-friends (algorithm \ref{alg:friend_sug}) or all of user $v$'s non-friends in the same community (algorithm \ref{alg:friend_sug_com}). The time complexity is $O(\abs{V}^2N)$ or $O(\frac{\abs{V}^2}{K}N)$ respectivelly, because for each user $v$, all other users or all other users in the same community are considered.
+\end{enumerate}
+
+Algorithm \ref{alg:friend_sug} considers all users as possible friend suggestions, while algorithm \ref{alg:friend_sug_com} considers only users in the same community as possible friend suggestions. Through this reduction in possible friend suggestions, algorithm \ref{alg:friend_sug_com} is a factor of $K$ faster than algorithm \ref{alg:friend_sug} in the quadratic step of generating friend suggestions.
+
+The runtimes are as follows for algorithm \ref{alg:friend_sug} and \ref{alg:friend_sug_com} and for considering $K$ as constant with respect to the graph $G = (V, E)$ or not. The number of friend suggestions $N$ is considered constant with respect to the graph $G = (V, E)$.
+
+\begin{center}
+\begin{tabular}{c|c c}
+	\empty & Algorithm \ref{alg:friend_sug} & Algorithm \ref{alg:friend_sug_com} \\
+	\hline
+	$K$ constant & $O(\abs{E} + \abs{V}^2)$ & $O(\abs{E} + \abs{V}^2)$ \\
+	$K$ variable & $O(K + \abs{V}K + \abs{E} + \abs{V}^2)$ & $O(K + \abs{V}K + \abs{E} + \frac{\abs{V}^2}{K})$ \\
+\end{tabular}
+\end{center}
+
+When $K$ is considered non-constant with respect to the graph $G$, algorithm \ref{alg:friend_sug_com} reduces the quadratic runtime in comparison to algorithm \ref{alg:friend_sug_com}.
+
+The algorithm for generating friend suggestions with ComE BGMM+VI is applied to the small Karate Club dataset, as introduced in section \ref{sec:karate_club}, which has only 34 nodes and therefore is used as a two-dimensional example. Three test users are chosen and for each a connection is left out in the training step. Two of the three testing connections are found in the top-$3$ recommendations, leading to a top-$3$ hit-rate of $67\%$. At top-$7$ friend suggestions, a hit-rate of $100\%$ is reached.
 
 
 

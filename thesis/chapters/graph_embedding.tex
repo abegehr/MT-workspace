@@ -150,7 +150,7 @@ Taking a Bayesian-approach to Gaussian mixture models, it is viable alternative 
 
 Bayesian Gaussian mixture models and variational inference has been explored in detail in previous work and the classic \citeyear{Bishop06} \citetitle{Bishop06} by \citeauthor{Bishop06} devotes a exemplary section to BGMM with VI.\cite{Bishop06} Further sources for the Bayesian-approach, especially in concordance with Gaussian mixture models, include the \citeyear{6653} paper \citetitle{6653} by \citeauthor{6653}, the \citeyear{Attias99varbayfra} paper \citetitle{Attias99varbayfra} by \citeauthor{Attias99varbayfra}, and the \citeyear{Blei05variationalinference} paper \citetitle{Blei05variationalinference} by \citeauthor{Blei05variationalinference}.\cite{6653, Attias99varbayfra, Blei05variationalinference}
 
-\section{Bayesian and Non-Bayesian Gaussian Mixture Models}
+\subsection{Bayesian and Non-Bayesian Gaussian Mixture Models}
 
 \begin{figure}[H]
     \centering
@@ -235,3 +235,15 @@ ComE with BGMM and VI has the same hyper-parameters as ComE with GMM and EM and 
 	\caption{Hyper-Parameter added to ComE for supporting a BGMM.\cite{ComE_BGMM_GH}}
 	\label{table:params_ComE_BGMM}
 \end{table}
+
+
+\section{Summary}
+
+Graph embeddings have gained traction in contemporary research, because of their advantaged over the common graph data-structure: compression, vector-representation, and machine learning applicability. Next to solely node embedding algorithms like DeepWalk and Node2Vec, two new concepts of graph embedding have been developed recently, community and role embeddings.
+
+The community embedding algorithm ComE by \citeauthor{ComE} models communities through a Gaussian mixture model and optimizes the node embeddings through first-, second-, and higher-order proximity.\cite{ComE} The ComE algorithm relies on the closed-loop relationship between node embedding, community detection, and community embedding.
+
+While Gaussian mixture models (GMM) with expectation maximization are able to capture communities when the hyper-parameter number of communities $K$ is set to a reasonable value at initialization, an unknown and badly chosen hyper-parameter $K$ can lead to unsatisfactory results, as GMMs fully rely on $K$ to determine the number of components. Taking a Bayesian approach to ComE and applying variational inference allows the algorithm to drop unused communities through the tradeoff parameter weight concentration prior. \citeauthor{ComE+} published a Bayesian ComE named ComE+.
+
+
+

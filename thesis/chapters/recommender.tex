@@ -104,7 +104,7 @@ Utilizing user and item attributes in recommendation computation is denoted as a
 \subsection{Collaborative Filtering Methods}
 \label{sec:rec_cf}
 
-Collaborative filtering (CF) is a popular, widely explored method for recommender systems. CF is based on the assumption that users like items similar to other items they like, and items that are liked by other users with similar taste.\cite{Grover17} A user's taste is defined through the items liked by that user. Similar taste is defined through a largely intersecting set of liked items.
+Collaborative filtering (CF) is a popular, widely explored method for recommender systems. CF is based on the assumption that users like items similar to other items they like and items that are liked by other users with similar taste.\cite{Grover17} A user's taste is defined through the items liked by that user. Similar taste is defined through a largely intersecting set of liked items.
 
 CF uses the known preferences of a set of users to make predictions or recommendations of the unknown preferences for other users.\cite{Su2009ASO} A user's preferences are defined through the items a user has consumed, liked, or positively rated.
 
@@ -336,13 +336,13 @@ Demographic filtering specifically targets demographic user attributes such as a
 Knowledge based filtering methods utilize special domain knowledge about the user or the item that is used to generate recommendations. One example of knowledge based filtering methods is constraint based recommender systems\cite{ano2017HybridRS}
 
 In addition to the four recommendation strategies collaborative filtering (CF), content based filtering, demographic filtering, knowledge based filtering, there is the concept of hybrid recommender systems.
-Hybrid recommender systems combine two or more recommendation strategies with different configurations in an ensemble.\cite{ano2017HybridRS} Hybrid recommender systems are super powerful and mostly used in practice,\cite{Amatriain2013BigP} because the hybrid recommender system ensemble benefits from the advantages of each included recommender system and recommendation strategy.
+Hybrid recommender systems combine two or more recommendation strategies with different configurations in an ensemble.\cite{ano2017HybridRS} Hybrid recommender systems are super powerful and mostly used in practice, because the hybrid recommender system ensemble benefits from the advantages of each included recommender system and recommendation strategy.\cite{Amatriain2013BigP}
 
 
 \section{Use-Case}
 \label{sec:rec_use}
 
-Recommender systems have developed in parallel with the web.\cite{Bobadilla2013RecommenderSS} Successful online businesses, and those that want to be successful, are dependent on good recommender systems that fulfill their purpose and provide user's with effective recommendations.
+Recommender systems have developed in parallel with the web.\cite{Bobadilla2013RecommenderSS} Successful online businesses, and those that want to be successful, are dependent on effective recommender systems that fulfill their purpose and provide user's with effective recommendations.
 
 This section discusses some examples of prominent and popular use-cases for recommender systems at time of writing.
 
@@ -361,15 +361,23 @@ Netflix utilizes all data which is available, including user ratings and interac
 
 \subsection{Amazon: Product Recommendations}
 
-//TODO
+Amazon utilized item-item collaborative filtering methods during a wide span of their operations and have recently developed neural network approach outperforming even their collaborative filtering methods.\cite{amazon_rec} it is to be expected that Amazon's high investments in state-of-the-art recommender systems have had great positive impact in their ability to control huge parts of the contemporary retail business.
+
 
 \subsection{Youtube: Video Recommendations}
 
-//TODO
+The online video portal Youtube heavily relies on recommendations to keep their users engaged. Determined in the quality of their recommendations, YouTube just continues playing the next recommendation after one video completes. The strong effect YouTube's recommendations have had on YouTube video consumption can hardly be denied.
+
+Some paper's underline the effectiveness of YouTube's recommendation system by exploring Youtube's potential for addiction.\cite{Moghavvemi2017FacebookAY, Balakrishnan2017SocialMA}. \citeauthor{Moghavvemi2017FacebookAY} even claim that $22\%$ of YouTube users are addicted to YouTube, in their \citeyear{Moghavvemi2017FacebookAY} paper \citetitle{Moghavvemi2017FacebookAY}.\cite{Moghavvemi2017FacebookAY}
+
 
 \subsection{Facebook: Friend Suggestions}
 
-//TODO
+The social network Facebook utilizes recommender systems not only in deciding what to present in a user's feed of content, but also in other places like friend suggestions. Facebook's friend suggestion algorithm has come under scrutiny recently, because it recommended friends users did not expect.\cite{fb_fs_how_work} The general mystery around Facebook's friend suggestion feature, named 'People you might know', intrigues users.\cite{fb_fs_how_work}
+
+An unofficial source on Quora claims that Facebook uses search history, photo tagging, mutual friend, group and network affiliation, event attendance, and contacts's emails and phone numbers in the Facebook friend suggestion algorithm.\cite{fb_fs_quora} Other sources have even claimed that Facebook might have used user's location data, though later rebuked.\cite{fb_fs_how_work}
+
+Although facebook's official friend suggestion algorithm is kept secret by the company, it is to be expected, that the quality of Facebook's friend recommendations greatly contributed to the growth of the Facebook social network.
 
 
 \section{Evaluation}
@@ -388,7 +396,7 @@ Link prediction is an established method for testing recommender systems. To eva
 Once the model is fully trained, connections are predicted for node pairs mentioned in the test dataset. Mean average error (MAE) or root mean square error (RMSE) are used as metric for the model error. Model accuracy or area under the curve (AUC) are commonly used as model performance metric.
 
 
-\subsection{Top-$N$ and Hit Rate}
+\subsection{Top-$N$ and Hit-Rate}
 \label{sec:topn_hitrate}
 
 The top-$N$ recommendations with hit rate approach to evaluating recommendation systems offers a more realistic alternative to standard link prediction evaluation. A top-$N$ list is a list of $N$ items to be recommended for a specific user. To evaluate recommender systems with the top-$N$ and hit rate approach, first the dataset is split into train and test data. The test data is chosen more sparsely than for link prediction evaluation. For each user only one or a low number of already consumed or rated items or friends are chosen for the test dataset. Then the model is trained on the training data.
@@ -398,10 +406,22 @@ Once the model is trained, a list of top-$N$ recommendations is generated for ea
 Utilizing the top-$N$ approach with hit rate to evaluating recommender systems is advantageous to evaluating recommender systems by the standard link prediction approach, because the top-$N$ approach is more realistic for actual recommender system use-cases. When you open Netflix, Amazon, Youtube, or Facebook friend suggestions, one or multiple top-$N$ recommendation lists are generated and displayed. If you click on an item and buy, watch, or befriend, that is a hit, otherwise it is a miss.
 
 
+\section{Summary}
 
+Four main graph data models for recommender systems are differentiated:
 
+\begin{enumerate}
+	\item Consumption: User consumes item.
+	\item Rated Consumption: User consumes item. User rates item.
+	\item Social: User relates to user.
+	\item Rated Social: User relates to user. User rates user.
+\end{enumerate}
 
+The most prominent and widely researched concept of recommender systems collaborative filtering (CF) is based on the assumption that users like items similar to other items they like and items that are liked by other users with similar taste.\cite{Grover17} Content-based recommendation methods use attributes on the entities user and item for recommendation. Collaborative filtering and content-based methods can be used with demographic filtering and knowledge based filtering in different combinations to create hybrid systems combining the advantages of each method into one superior method.\cite{Amatriain2013BigP}
 
+The successful, contemporary online services like Netflix, Amazon, YouTube, and Facebook heavily rely on recommendation systems to drive user engagement on their platforms. In section \ref{sec:rec_use}, recommender system use-cases are explored in detail.
+
+Properly evaluating recommendations is essential when experimenting with recommender systems. While standard link prediction through priority prediction can be used to evaluate recommendations, another approach mimicking the real-world interaction of users with recommender systems should be deployed: Top-$N$ recommendations with hit-rate as evaluation metric. Top-$N$ recommendations represent a ranked list on the top-$N$ recommendations in descending order or a specific user. In combination with the leave-one-out strategy for generating testing datasets, the hit-rate evaluation metric measures the precision of recommendations: the hit-rate is the quotient of top-$N$ recommendations including the user's left-out edge over all testing users. Utilizing top-$N$ recommendations with leave-one-out and hit-rate as evaluation metric mimics the real-world use of recommendation systems, where the right recommendation needs to be presented to the user as one of a limited number of $N$ recommendations.
 
 
 
