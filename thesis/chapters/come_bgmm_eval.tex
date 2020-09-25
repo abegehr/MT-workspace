@@ -3,9 +3,9 @@
 
 In their original \citeyear{ComE} paper \citetitle{ComE}, \citeauthor{ComE} identify three evaluation tasks for experimentation: graph visualization, community detection and node classification.\cite{ComE} Community detection and node classification can be quantitatively evaluated.
 
-In this chapter community embeddings based on a standard Gaussian Mixture Model with Expectation Maximization (GMM+EM) and community embeddings based on a Bayesian Gaussian Mixture Model with Variational Inference (BGMM+VI) are evaluated quantitatively.
+In this chapter community embeddings based on a non-Bayesian Gaussian Mixture Model with Expectation Maximization (GMM+EM), as presented with the ComE algorithm, and community embeddings based on a Bayesian Gaussian Mixture Model with Variational Inference (BGMM+VI), similar to the ComE+ algorithm, are evaluated quantitatively.
 
-Higher-dimensional node and community embeddings are computed on larger graph-datasets using multiple values for the hyper-parameter number of communities $K$ to demonstrate the advantage of BGMM+VI over GMM+EM under specific conditions.
+Higher-dimensional node and community embeddings are computed on larger graph-datasets, compared to chapter \ref{ch:come_visual}, using multiple values for the hyper-parameter number of communities $K$ to demonstrate the advantage of ComE BGMM+VI over ComE GMM+EM, and therefore the advantage of the Bayesian approach to community embeddings with a Gaussian mixture model, under specific conditions regarding the number of communities hyper-parameter $K$.
 
 \section{Datasets}
 
