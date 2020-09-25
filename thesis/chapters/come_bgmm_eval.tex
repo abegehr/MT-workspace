@@ -63,6 +63,54 @@ The aim of this quantitative evaluation is comparing ComE BGMM+VI to the origina
 
 To achieve best comparability, ComE BGMM+VI and the original ComE are evaluated on the same tasks, with the same hyper-parameters, where applicable, and by varying the number of communities hyper-parameter $K$. The same hyper-parameters are used as in the original ComE paper by \citeauthor{ComE}, if not stated otherwise.\cite{ComE}
 
+
+\subsection{Hyper-Parameters}
+
+The following hyper-parameters were used for evaluating the DBLP dataset:
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{ l | c | r } 
+		 parameter & notation & value \\
+		 \hline
+		 \hline
+		 number\_walks & $\gamma$ & $10$ \\
+		 \hline
+		 walk\_length & $\ell$ & $80$ \\
+		 \hline
+		 representation\_size & $D$ & $128$ \\
+		 \hline
+		 num\_workers & \empty & $10$ \\
+		 \hline
+		 num\_iter & \empty & $2$ \\
+		 \hline
+		 reg\_covar & \empty & $0.00001$ \\
+		 \hline
+		 batch\_size & \empty & $50$ \\
+		 \hline
+		 window\_size & $\zeta$ & $10$ \\
+		 \hline
+		 negative & $m$ & $5$ \\
+		 \hline
+		 lr & \empty & $0.025$ \\
+		 \hline
+		 alpha & $\alpha$ & $0.1$ \\
+		 \hline
+		 beta & $\beta$ & $0.1$ \\
+		 \hline
+		 down\_sampling & \empty & $0.0$ \\
+		 \hline
+		 true communities & $K*$ & $5$ \\
+		 \hline
+		 weight\_concentration\_prior & $\Gamma$ & $10^{-5}$ \\
+		 
+	\end{tabular}
+	\caption{Hyper-Parameters used for the DBLP dataset.}
+	\label{table:params_DBLP}
+\end{table}
+
+See table \ref{table:params_ComE} for a descriptions of the hyper-parameters.
+
 \subsection{Number of Communities $K$}
 
 For comparability, results are computed with the true number of communities $K^\ast$ as used in the original ComE paper. To evaluate the hypothesized advantage of utilizing a BGMM for community embeddings when the number of communities $K$ is unknown, next to the true number of communities $K^\ast$, results are evaluated for more values of $K$. Ultimately, the datasets are evaluated against the following values for $K$:
@@ -81,58 +129,9 @@ The weight concentration prior is set to $10^{-5}$ and not varied. Without much 
 It can be assumed, that using different values for the weight concentration prior will lead to different results. Examining ComE BGMM+VI on graph visualization, community detection, and node classification over different values for the weight concentration prior is not considered in this thesis and left for future work.
 
 
-\section{Dataset: DBLP}
+\section{Results – Community Detection}
 
-\subsection{Hyper-Parameters}
-
-The following hyper-parameters were used for evaluating the DBLP dataset:
-
-\begin{table}[H]
-	\centering
-	\begin{tabular}{ l | c | r } 
-		 parameter & notation & value \\
-		 \hline
-		 \hline
-		 number\_walks & $\gamma$ & 10 \\
-		 \hline
-		 walk\_length & $\ell$ & 80 \\
-		 \hline
-		 representation\_size & $D$ & 128 \\
-		 \hline
-		 num\_workers & \empty & 10 \\
-		 \hline
-		 num\_iter & \empty & 2 \\
-		 \hline
-		 reg\_covar & \empty & 0.00001 \\
-		 \hline
-		 batch\_size & \empty & 50 \\
-		 \hline
-		 window\_size & $\zeta$ & 10 \\
-		 \hline
-		 negative & $m$ & 5 \\
-		 \hline
-		 lr & \empty & 0.025 \\
-		 \hline
-		 alpha & $\alpha$ & 0.1 \\
-		 \hline
-		 beta & $\beta$ & 0.1 \\
-		 \hline
-		 down\_sampling & \empty & 0.0 \\
-		 \hline
-		 k & $K$ & $5$ \\
-		 \hline
-		 concentration & $\Gamma$ & $10^{-5}$ \\
-		 
-	\end{tabular}
-	\caption{Hyper-Parameters used for the DBLP dataset.}
-	\label{table:params_DBLP}
-\end{table}
-
-See table \ref{table:params_ComE} for a descriptions of the hyper-parameters.
-
-\subsection{Results – Community Detection}
-
-\subsubsection{Conductance}
+\subsection{Conductance}
 // Example of how the Conductance will be presented:
 (Experiments have not been run yet. Values are placeholders.)
 
@@ -172,7 +171,7 @@ See table \ref{table:params_ComE} for a descriptions of the hyper-parameters.
 
 //TODO enter values
 
-\subsubsection{NMI}
+\subsection{NMI}
 
 \citeauthor{ComE} state a NMI of over $0.7$ using their ComE algorithm with GMM and EM as well as the knowledge that the DBLP dataset includes 5 classes ($K=5$).\cite{ComE} It is not clearly states how many iterations are ran specifically on DBLP, but it is stated that ComE converges within two or three iterations.\cite{ComE}
 Using the derivation of ComE with BGMM,\cite{ComE_BGMM_GH} a NMI of $\sim{0.737}$ is achieved using the hyper-parameters above and a weight concentration prior of $1e-5$.
@@ -219,7 +218,7 @@ It is to be expected that ComE with BGMM will outperform ComE with GMM when $K \
 	\caption{Achieved NMI on DBLP dataset. Bigger NMI is better.} \label{fig:dblp_nmi}
 \end{figure}
 
-\subsection{Results – Node Classification}
+\section{Results – Node Classification}
 
 //TODO how to present results from node classification (micro-/macro-F1)? See table on original ComE paper p385.
 
