@@ -36,23 +36,25 @@ To evaluate ComE GMM+EM and ComE BGMM+VI on the tasks graph visualization, commu
 
 \section{Evaluation Metrics}
 
-The resulting community embeddings are evaluated based on proven metrics.
+To properly evaluate the proposed algorithm ComE BGMM+VI, proven evaluation metrics are chosen for the tasks community detection and node classification.
 
-For the task of \textit{community detection}, the resulting community embeddings are evaluated with Conductance and Normalized Mutual Information (NMI).
+\subsection{Community Detection}
 
-\begin{itemize}
-  \item Conductance: fraction of total edge volume that points outside the community.\cite{DBLP:journals/corr/abs-1205-6233}
-  \item Normalized Mutual Information (NMI): normalization of the mutual information (MI) score between 0 (no mutual information) and 1 (perfect correlation). Mutual information is independent of the absolute values of the labels and considers only information content.\cite{scikit-learn}
-\end{itemize}
-
-For the task of \textit{node classification}, the resulting node embeddings are evaluated with Macro- and Micro-F1.
+For the task \textit{community detection}, the resulting community embeddings are evaluated with Conductance and Normalized Mutual Information (NMI):
 
 \begin{itemize}
-  \item Micro-F1: weighted average of the precision and recall, where an F1 score reaches its best value at 1 and worst score at 0. Micro denotes that metrics are calculated globally.\cite{scikit-learn}
-  \item Macro-F1: weighted average of the precision and recall, where an F1 score reaches its best value at 1 and worst score at 0. Macro denotes that metric are calculated for each label and the unweighted mean is used.\cite{scikit-learn}
+  \item Conductance: fraction of total edge volume that points outside the community.\cite{DBLP:journals/corr/abs-1205-6233} Smaller conductance represents denser communities and therefore is considered better than higher conductance.
+  \item Normalized Mutual Information (NMI): normalization of the mutual information (MI) score between 0 (no mutual information) and 1 (perfect correlation). Mutual information is independent of the absolute values of the labels and considers only information content.\cite{scikit-learn} Higher NMI is better.
 \end{itemize}
 
-Convergence and Efficiency are used as meta-metrics.
+\subsection{Node Classification}
+
+For the task \textit{node classification}, the resulting node embeddings are evaluated with Micro- and Macro-F1.
+
+\begin{itemize}
+  \item Micro-F1: weighted average of the precision and recall, where an F1 score reaches its best value at 1 and worst score at 0. Micro denotes that the metric is calculated by aggregating the contributions of classes.\cite{scikit-learn}
+  \item Macro-F1: weighted average of the precision and recall, where an F1 score reaches its best value at 1 and worst score at 0. Macro denotes that the metric is calculated for each class and then the unweighted mean is applied to all class-specific metrics.\cite{scikit-learn}
+\end{itemize}
 
 
 \section{Comparability}
