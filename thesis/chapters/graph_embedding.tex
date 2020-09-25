@@ -21,7 +21,7 @@ Popular graph embedding algorithms include DeepWalk, introduced by \citeauthor{P
 
 Recently, a graph embedding algorithm has been altered and extended to include the concept of communities. Communities refer to groups of nodes which have a high inner connectivity and low outer connectivity to other communities.\cite{ComE} Proximity of nodes hereby is extended to include the concept of higher-order proximity, in addition to the prior concepts of first-order and second-order-proximity.\cite{ComE}
 
-The community embedding algorithm ComE, first published by \citeauthor{ComE} in their \citeyear{ComE} paper \citetitle{ComE} makes use of communities through recognizing higher-order proximity as relevant for graph embeddings and modeling communities through a Gaussian Mixture Model over node embeddings initialized by DeepWalk.\cite{ComE}
+The community embedding algorithm ComE, first published by \citeauthor{ComE} in their \citeyear{ComE} paper \citetitle{ComE} makes use of communities through recognizing higher-order proximity as relevant for graph embeddings and modeling communities through a Gaussian mixture model over node embeddings initialized by DeepWalk.\cite{ComE}
 
 \subsection{Role Embeddings}
 
@@ -46,7 +46,7 @@ The ComE algorithm is sketched out as follows:
 	\item Sample the graph by executing random walks.
 	\item Initialize the node embedding $\Phi$ and context embedding $\Phi'$ by DeepWalk\cite{Perozzi2014DeepWalkOL} with random walks.
 	\item Fit a Gaussian mixture model (GMM) representing communities to $(\Phi, \Phi')$ using the expectation maximization (EM) algorithm, while keeping $(\Phi, \Phi')$ fixed. Yield the parameters of the GMM as the community embedding: mixed community membership $\Pi$, Gaussian means $\Psi$, and Gaussian covariances $\Sigma$.
-	\item Use stochastic decent with first-, second-, and higher-order proximity optimization functions to adjust $(\Phi, \Phi')$ to the Gaussian Mixture Model, keeping the GMM's parameters $(\Pi, \Psi, \Sigma)$ fixed. Yield the next node embedding and context embedding $(\Phi, \Phi')$ updated by first-, second-, and higher-order proximity.
+	\item Use stochastic decent with first-, second-, and higher-order proximity optimization functions to adjust $(\Phi, \Phi')$ to the Gaussian mixture model, keeping the GMM's parameters $(\Pi, \Psi, \Sigma)$ fixed. Yield the next node embedding and context embedding $(\Phi, \Phi')$ updated by first-, second-, and higher-order proximity.
 	\item Repeat steps 3 and 4 at will. Step 3 represents community detection and embedding. Step 4 represents updating the node embedding.
 \end{enumerate}
 
@@ -141,16 +141,16 @@ ComE requires multiple hyper-parameters to be set prior to computation. The foll
 \end{table}
 
 
-\section{ComE with Bayesian Gaussian Mixture Models}
+\section{ComE with Bayesian Gaussian mixture models}
 \label{sec:ComE_BGMM}
 
-While Gaussian mixture models (GMM) and Expectation Maximization (EM) is a viable method for clustering, GMMs have some drawbacks. Namely, when initializing and  training a GMM with EM, the hyper-parameter number of communities $K$ needs to be known at initialization. If $K$ is poorly chosen with respect to the data, the GMM may not correctly represent the underlying data, and singularities may occur.
+While Gaussian mixture models (GMM) and expectation maximization (EM) is a viable method for clustering, GMMs have some drawbacks. Namely, when initializing and  training a GMM with EM, the hyper-parameter number of communities $K$ needs to be known at initialization. If $K$ is poorly chosen with respect to the data, the GMM may not correctly represent the underlying data, and singularities may occur.
 
-Taking a Bayesian-approach to Gaussian mixture models, it is viable alternative to the standard, non-Bayesian Gaussian mixture model. Utilizing a Bayesian Gaussian Mixture Model with variational inference, it is possible for the model to drop unused Gaussian components, thereby reducing the number of communities $K$ through some tradeoff hyper-parameter, namely the weight concentration prior.
+Taking a Bayesian-approach to Gaussian mixture models, it is viable alternative to the standard, non-Bayesian Gaussian mixture model. Utilizing a Bayesian Gaussian mixture model with variational inference, it is possible for the model to drop unused Gaussian components, thereby reducing the number of communities $K$ through some tradeoff hyper-parameter, namely the weight concentration prior.
 
 Bayesian Gaussian mixture models and variational inference has been explored in detail in previous work and the classic \citeyear{Bishop06} \citetitle{Bishop06} by \citeauthor{Bishop06} devotes a exemplary section to BGMM with VI.\cite{Bishop06} Further sources for the Bayesian-approach, especially in concordance with Gaussian mixture models, include the \citeyear{6653} paper \citetitle{6653} by \citeauthor{6653}, the \citeyear{Attias99varbayfra} paper \citetitle{Attias99varbayfra} by \citeauthor{Attias99varbayfra}, and the \citeyear{Blei05variationalinference} paper \citetitle{Blei05variationalinference} by \citeauthor{Blei05variationalinference}.\cite{6653, Attias99varbayfra, Blei05variationalinference}
 
-\subsection{Bayesian and Non-Bayesian Gaussian Mixture Models}
+\subsection{Bayesian and Non-Bayesian Gaussian mixture models}
 
 \begin{figure}[H]
     \centering
@@ -173,10 +173,10 @@ Figure \ref{fig:GMM_vs_BGMM_plates} compares a non-Bayesian and a Bayesian Gauss
 
 The Bayesian Gaussian mixture model assumes all parameters of the Gaussian mixture model (number of communities $K$, means $\mu_k$, and covariances $\sigma_k$) are themselves generated by some distribution. This is represented in the plate diagrams in figure \ref{fig:GMM_vs_BGMM_plates}.
 
-\subsection{Advantage of Bayesian Gaussian Mixture Models}
+\subsection{Advantage of Bayesian Gaussian mixture models}
 \label{subsec:BGMM_advantages}
 
-Bayesian Gaussian Mixture Models (BGMMs) and Variational Inference (VI) offer a solution to the issue of introducing the number of communities $K$ as a fixed parameter, by taking advantage of Bayesian methods.
+Bayesian Gaussian mixture models (BGMMs) and variational inference (VI) offer a solution to the issue of introducing the number of communities $K$ as a fixed parameter, by taking advantage of Bayesian methods.
 
 A BGMM with VI tends to utilize some components heavily while eliminating other components, if the provided dataset suggests so, by applying a tradeoff parameter. Therefore, the parameter $K$ represents a maximum of communities and not the final number of communities like for GMMs.
 
