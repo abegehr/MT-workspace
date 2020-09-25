@@ -100,18 +100,19 @@ The following hyper-parameters were used for evaluating the DBLP dataset:
 		 \hline
 		 down\_sampling & \empty & $0.0$ \\
 		 \hline
-		 true communities & $K*$ & $5$ \\
+		 true communities & $K^*$ & $5$ \\
 		 \hline
 		 weight\_concentration\_prior & $\Gamma$ & $10^{-5}$ \\
 		 
 	\end{tabular}
-	\caption{Hyper-Parameters used for the DBLP dataset.}
+	\caption{Hyper-parameters used for the DBLP dataset.}
 	\label{table:params_DBLP}
 \end{table}
 
-See table \ref{table:params_ComE} for a descriptions of the hyper-parameters.
+See table \ref{table:params_ComE} for a descriptions of the hyper-parameters. Notice, that the true number of communities is denoted as $K^*$. The actually used hyper-parameter number of communities $K$ is varied as described in section \ref{sec:eval_DBLP_K}.
 
 \subsection{Number of Communities $K$}
+\label{sec:eval_DBLP_K}
 
 For comparability, results are computed with the true number of communities $K^\ast$ as used in the original ComE paper. To evaluate the hypothesized advantage of utilizing a BGMM for community embeddings when the number of communities $K$ is unknown, next to the true number of communities $K^\ast$, results are evaluated for more values of $K$. Ultimately, the datasets are evaluated against the following values for $K$:
 
@@ -124,7 +125,7 @@ For comparability, results are computed with the true number of communities $K^\
 
 \subsection{Weight Concentration Prior}
 
-The weight concentration prior is set to $10^{-5}$ and not varied. Without much experimentation, it is experienced that a concentration of $10^{-5}$ leads to results comparable to those achieved with ComE with GMM and the true number of communities $K*$. The concentration hyper-parameter is only applicable for ComE BGMM+VI, not for standard ComE with GMM.
+The weight concentration prior is set to $10^{-5}$ and not varied. Without much experimentation, it is experienced that a concentration of $10^{-5}$ leads to results comparable to those achieved with ComE with GMM and the true number of communities $K^*$. The concentration hyper-parameter is only applicable for ComE BGMM+VI, not for standard ComE with GMM.
 
 It can be assumed, that using different values for the weight concentration prior will lead to different results. Examining ComE BGMM+VI on graph visualization, community detection, and node classification over different values for the weight concentration prior is not considered in this thesis and left for future work.
 
