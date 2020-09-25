@@ -144,7 +144,7 @@ ComE requires multiple hyper-parameters to be set prior to computation. The foll
 \section{ComE with Bayesian Gaussian mixture models}
 \label{sec:ComE_BGMM}
 
-While Gaussian mixture models (GMM) and Expectation Maximization (EM) is a viable method for clustering, GMMs have some drawbacks. Namely, when initializing and  training a GMM with EM, the hyper-parameter number of communities $K$ needs to be known at initialization. If $K$ is poorly chosen with respect to the data, the GMM may not correctly represent the underlying data, and singularities may occur.
+While Gaussian mixture models (GMM) and expectation maximization (EM) is a viable method for clustering, GMMs have some drawbacks. Namely, when initializing and  training a GMM with EM, the hyper-parameter number of communities $K$ needs to be known at initialization. If $K$ is poorly chosen with respect to the data, the GMM may not correctly represent the underlying data, and singularities may occur.
 
 Taking a Bayesian-approach to Gaussian mixture models, it is viable alternative to the standard, non-Bayesian Gaussian mixture model. Utilizing a Bayesian Gaussian mixture model with variational inference, it is possible for the model to drop unused Gaussian components, thereby reducing the number of communities $K$ through some tradeoff hyper-parameter, namely the weight concentration prior.
 
