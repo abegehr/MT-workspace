@@ -9,25 +9,25 @@ Higher-dimensional node and community embeddings are computed on larger graph-da
 
 \section{Datasets}
 
-The following table is copied from the original \citeyear{ComE} paper \citetitle{ComE} by \citeauthor{ComE}:
+To evaluate ComE GMM+EM and ComE BGMM+VI on the tasks graph visualization, community detection, and node classification, \citeauthor{ComE} use the following datasets, as presented in their  original \citeyear{ComE} paper \citetitle{ComE}:
 
 \begin{table}[H]
 \centering
-\begin{tabular}{ c || c | c | c | c | p{9.8em} } 
- dataset & node count & edge count & class count & labels per node & tasks \\
- \hline
- \hline
- Blog Catalog & 10,312 & 333,983 & 39 & $\geq1$ & community detection, and node classification \\
- \hline
- Flickr & 80,513 & 5,899,882 & 195 & $\geq1$ & community detection, and node classification \\
- \hline
- Wikipedia & 4,777 & 184,812 & 40 & $\geq1$ & community detection, and node classification \\
- \hline
- DBLP & 13,184 & 48,018 & 5 & $1$ & graph visualization, community detection, and node classification \\
- \hline
- Karate Club & 34 & 78 & 2 & $\geq1$ & graph visualization (as seen in chapter \ref{ch:comparison}) \\
+\begin{tabular}{ c || c | c | c | c | c } 
+	\thead{graph\\$G=(V, E)$} & \thead{\#(node)\\$\abs{V}$} & \thead{\#(edge)\\$\abs{E}$} & \thead{\#(class)\\$K$} & \thead{\#(label)/node} & \thead{tasks} \\
+	\hline
+	\hline
+	\makecell{Blog Catalog} & \makecell{10,312} & \makecell{333,983} & \makecell{39} & \makecell{$\geq1$} & \makecell{d + c} \\
+	\hline
+	\makecell{Flickr} & \makecell{80,513} & \makecell{5,899,882} & \makecell{195} & \makecell{$\geq1$} & \makecell{d + c} \\
+	\hline
+	\makecell{Wikipedia} & \makecell{4,777} & \makecell{184,812} & \makecell{40} & \makecell{$\geq1$} & \makecell{d + c} \\
+	\hline
+	\makecell{DBLP} & \makecell{13,184} & \makecell{48,018} & \makecell{5} & \makecell{$1$} & \makecell{v + d + c} \\
+	\hline
+	\makecell{Karate Club} & \makecell{34} & \makecell{78} & \makecell{2} & \makecell{$\geq1$} & \makecell{v} \\
 \end{tabular}
-\caption{Datasets used by \citeauthor{ComE} to evaluate ComE.\cite{ComE}}
+\caption{Datasets used by \citeauthor{ComE} to evaluate ComE on graph visualization (v), community detection (d), and node classification (c).\cite{ComE}}
 \label{table:evaluation_datasets}
 \end{table}
 
