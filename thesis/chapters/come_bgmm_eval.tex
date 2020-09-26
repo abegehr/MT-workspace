@@ -1,11 +1,11 @@
 \chapter{Quantitative Evaluation of ComE with BGMM and VI}
 \label{ch:come_eval}
 
-In their original \citeyear{ComE} paper \citetitle{ComE}, \citeauthor{ComE} identify three evaluation tasks for experimentation: graph visualization, community detection and node classification.\cite{ComE} Community detection and node classification can be quantitatively evaluated.
+In their original \citeyear{ComE} paper \citetitle{ComE}, \citeauthor{ComE} identify three evaluation tasks for experimentation: graph visualization, community detection and node classification.\cite{ComE} Community detection and node classification can objectivelly be quantitatively evaluated, while graph visualization is subjectively evaluated.
 
-In this chapter community embeddings based on a non-Bayesian Gaussian Mixture Model with Expectation Maximization (GMM+EM), as presented with the ComE algorithm, and community embeddings based on a Bayesian Gaussian Mixture Model with Variational Inference (BGMM+VI), similar to the ComE+ algorithm, are evaluated quantitatively.
+In this chapter community embeddings based on a non-Bayesian Gaussian Mixture Model with Expectation Maximization (GMM+EM), as presented with the ComE algorithm, and community embeddings based on a Bayesian Gaussian Mixture Model with Variational Inference (BGMM+VI), similar to the ComE+ algorithm, are evaluated quantitatively over multiple values for the number of communities $K$ hyper-parameter.
 
-Higher-dimensional node and community embeddings are computed on larger graph-datasets, compared to chapter \ref{ch:come_visual}, using multiple values for the hyper-parameter number of communities $K$ to demonstrate the advantage of ComE BGMM+VI over ComE GMM+EM, and therefore the advantage of the Bayesian approach to community embeddings with a Gaussian mixture model, under specific conditions regarding the number of communities hyper-parameter $K$.
+Higher-dimensional node and community embeddings are computed on larger graph-datasets, compared to chapter \ref{ch:come_visual}, using multiple values for the hyper-parameter number of communities $K$ to explore the hypothesized advantage of ComE BGMM+VI over ComE GMM+EM, and therefore the advantage of the Bayesian approach to community embeddings with a Gaussian mixture model, under the conditions that the number of communities hyper-parameter $K$ is unknown.
 
 \section{Datasets}
 
