@@ -114,14 +114,16 @@ See table \ref{table:params_ComE} for a descriptions of the hyper-parameters. No
 \subsection{Number of Communities $K$}
 \label{sec:eval_DBLP_K}
 
-For comparability, results are computed with the true number of communities $K^\ast$ as used in the original ComE paper. To evaluate the hypothesized advantage of utilizing a BGMM for community embeddings when the number of communities $K$ is unknown, next to the true number of communities $K^\ast$, results are evaluated for more values of $K$. Ultimately, evaluation is performed with the following values for $K$:
+For comparability, results are computed with the true number of communities $K^\ast$ as used in the original ComE paper. To evaluate the hypothesized advantage of utilizing a BGMM for community embeddings when the number of communities $K$ is unknown, next to the true number of communities $K^\ast$, results are evaluated for more values of $K$:
 
 \begin{enumerate}
-   \item $K_1 = K^\ast$. The true number of communities is chosen, for comparability to the original ComE paper.
-   \item $K_2 = 2K^\ast$. The factor $2$ multitude of the true number of communities $K^\ast$ is chosen to evaluate the hypothesized advantage of utilizing BGMM for community embeddings with an unknown number of communities $K$.
-   \item $K_3 = 4K^\ast$. The factor $4$ multitude of the true number of communities $K^\ast$ is chosen to evaluate the hypothesized advantage of utilizing BGMM for community embeddings with an unknown number of communities $K$. Here with a factor of $4$ initial communities.
-   \item $K_4 = \floor*{\dfrac{K^\ast}{2}}$. The factor $\dfrac{1}{2}$ multitude of the true number of communities $K^\ast$ is chosen to evaluate choosing the number of communities $K$ too small and therefore not allowing the model to fit the data effectively, as a controlling experiment.
+   \item $K_1 = K^\ast$. 
+   \item $K_2 = 2K^\ast$
+   \item $K_3 = 4K^\ast$.
+   \item $K_4 = \floor*{\dfrac{K^\ast}{2}}$. 
 \end{enumerate}
+
+The number of communities $K$ hyper-parameter is varied to the true values $K^*$ in multitudes of $1$, $2$, $4$, and $\frac{1}{2}$. The factors $2$ and $4$ are chosen to evaluate the hypothesized advantage of utilizing BGMM for community embeddings with an unknown number of communities $K$. The factor $\frac{1}{2}$ is evaluated to determine the effect of choosing the number of communities $K$ too small and therefore not allowing the model to fit the data effectively.
 
 \subsection{Weight Concentration Prior}
 
