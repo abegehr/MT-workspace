@@ -66,7 +66,7 @@ To achieve best comparability, ComE BGMM+VI and the original ComE are evaluated 
 
 \subsection{Hyper-Parameters}
 
-The following hyper-parameters were used for evaluating the DBLP dataset:
+For comparability, the same hyper-parameters are used for the original ComE, using GMM+EM for community embedding, as for the proposed ComE BGMM+VI, with the addition of the weight concentration prior hyper-parameter for ComE BGMM+VI. The following hyper-parameters were used for evaluating the DBLP dataset:
 
 \begin{table}[H]
 	\centering
@@ -127,12 +127,14 @@ The number of communities $K$ hyper-parameter is varied to the true values $K^*$
 
 \subsection{Weight Concentration Prior}
 
-The weight concentration prior is set to $10^{-5}$ and not varied. Without much experimentation, it is experienced that a concentration of $10^{-5}$ leads to results comparable to those achieved with ComE with GMM and the true number of communities $K^*$. The concentration hyper-parameter is only applicable for ComE BGMM+VI, not for standard ComE with GMM.
+The weight concentration prior is set to $10^{-5}$ and not varied. Without much experimentation, it is experienced that a concentration of $10^{-5}$ leads to results comparable to those achieved with ComE with GMM for the true number of communities $K^*$. The concentration hyper-parameter is only applicable to ComE BGMM+VI and not to ComE with GMM.
 
 It can be assumed, that using different values for the weight concentration prior will lead to different results. Examining ComE BGMM+VI on graph visualization, community detection, and node classification over different values for the weight concentration prior is not considered in this thesis and left for future work.
 
 
 \section{Results of Community Detection}
+
+In this section the results of running ComE 
 
 \subsection{Conductance}
 // Example of how the Conductance will be presented:
