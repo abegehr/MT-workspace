@@ -191,16 +191,7 @@ For larger values of the hyper-parameter number of communities $K$, the conducta
 
 \subsection{NMI}
 
-\citeauthor{ComE} state a NMI of over $0.7$ using their ComE algorithm with GMM and EM as well as the knowledge that the DBLP dataset includes 5 classes ($K=5$).\cite{ComE} It is not clearly states how many iterations are ran specifically on DBLP, but it is stated that ComE converges within two or three iterations.\cite{ComE}
-Using the derivation of ComE with BGMM,\cite{ComE_BGMM_GH} a NMI of $\sim{0.737}$ is achieved using the hyper-parameters above and a weight concentration prior of $1e-5$.
-
-Achieving an almost identical NMI with standard ComE with GMM and EM as well as with ComE with BGMM and VI shows in this example, that GMMs and BGMMs act comparably, at least under optimal conditions, where K is know.
-It is to be expected that ComE with BGMM will outperform ComE with GMM when $K \neq 5$ because of the hypothesis stated after visual comparison on the Karate club dataset in section \ref{ch:motivation}.
-
-//TODO Evaluation of ComE GMM vs BGMM on $K \neq 5$.
-
-// Example of how the NMI will be presented:
-(Experiments for $K\neq5$ have not been run yet. Values are estimates.)
+Figure \ref{fig:dblp_nmi} shows the NMIs obtained from communities generated with ComE GMM+EM and ComE BGMM+VI on the DBLP graph. As described in section \ref{sec:come_eval_metrics_cd}, higher NMI is better.
 
 \begin{figure}[H]
 	\centering
@@ -235,6 +226,16 @@ It is to be expected that ComE with BGMM will outperform ComE with GMM when $K \
 	\end{tikzpicture}
 	\caption{Achieved NMI on DBLP dataset. Higher NMI is better.} \label{fig:dblp_nmi}
 \end{figure}
+
+//TODO enter missing values
+
+\citeauthor{ComE} state an NMI of over $0.7$ using their ComE algorithm with GMM and EM as well as the knowledge that the DBLP dataset includes 5 classes ($K=5$).\cite{ComE} It is not clearly states how many iterations are ran specifically on DBLP, but it is stated that ComE converges within two or three iterations.\cite{ComE}
+
+In our experiments
+Using the derivation of ComE with BGMM,\cite{ComE_BGMM_GH} an NMI of $\sim{0.650}$ is achieved using the hyper-parameters above and a weight concentration prior of $1e-5$ and $K=K^*=5$. 
+
+Achieving an almost identical NMI with standard ComE with GMM and EM as well as with ComE with BGMM and VI shows in this example, that GMMs and BGMMs act comparably, at least under optimal conditions, where K is know.
+It is to be expected that ComE with BGMM will outperform ComE with GMM when $K \neq 5$ because of the hypothesis stated after visual comparison on the Karate club dataset in section \ref{ch:motivation}.
 
 
 \section{Results of Node Classification}
