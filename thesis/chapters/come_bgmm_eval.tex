@@ -45,14 +45,14 @@ To properly evaluate the proposed algorithm ComE BGMM+VI, proven evaluation metr
 For the task \textit{community detection}, the resulting community embeddings are evaluated with Conductance and Normalized Mutual Information (NMI):
 
 \begin{itemize}
-  \item Conductance: fraction of total edge volume that points outside the community.\cite{DBLP:journals/corr/abs-1205-6233} Smaller conductance represents denser communities and therefore is considered better than higher conductance.
+  \item Conductance: fraction of total edge volume that points outside the community.\cite{DBLP:journals/corr/abs-1205-6233} The conductance over multiple communities of a graph considers the minimum of each community's conductance. Smaller conductance represents a denser community with respect to the graph and therefore is considered better than higher conductance.
   \item Normalized Mutual Information (NMI): normalization of the mutual information (MI) score between 0 (no mutual information) and 1 (perfect correlation). Mutual information is independent of the absolute values of the labels and considers only information content.\cite{scikit-learn} Higher NMI is better.
 \end{itemize}
 
 \subsection{Node Classification}
 \label{sec:come_eval_metrics_nc}
 
-For the task \textit{node classification}, the resulting node embeddings are evaluated with Micro- and Macro-F1.
+For the task \textit{node classification}, the resulting node embeddings are split into training and testing datasets, with $10\%$ of nodes reserved for testing and the remaining $90\%$ of nodes used for training. The training node embedding are used, together with their labels, to train a classifier by LibSVM.\cite{} Then node classifications for the testing node embeddings are predicted and evaluated with Micro- and Macro-F1 against the true values.
 
 \begin{itemize}
   \item Micro-F1: weighted average of the precision and recall, where an F1 score reaches its best value at 1 and worst score at 0. Micro denotes that the metric is calculated by aggregating the contributions of classes.\cite{scikit-learn}
@@ -147,11 +147,11 @@ In this section the results of ComE GMM+EM and ComE BGMM+VI on the task communit
 	\centering
 	\begin{tikzpicture}
 		\pgfplotstableread[row sep=\\,col sep=&]{
-		    K	& GMM	& BGMM	\\
-		    2	& 0.5	& 0.5	\\
-		    5	& 0.5	& 0.5	\\
-		    10	& 0.5	& 0.5	\\
-		    20	& 0.5	& 0.5	\\
+		    K	& GMM					& BGMM					\\
+		    2	& 0.03589380074751901	& 0.026228756671796718	\\
+		    5	& 0.5	& 0.010057981303987693	\\
+		    10	& 0.5	& 0.0462768746722601		\\
+		    20	& 0.5	& 0.07807005204670137	\\
 	    }\mydata
 	    
 		\begin{axis}[
@@ -196,11 +196,11 @@ It is to be expected that ComE with BGMM will outperform ComE with GMM when $K \
 	\centering
 	\begin{tikzpicture}
 		\pgfplotstableread[row sep=\\,col sep=&]{
-		    K	& GMM	& BGMM	\\
-		    2	& 0.2	& 0.2	\\
-		    5	& 0.7	& 0.737	\\
-		    10	& 0.4	& 0.7	\\
-		    20	& 0.3	& 0.7	\\
+		    K	& GMM					& BGMM					\\
+		    2	& 0.42676536769046264	& 0.44116900858585945	\\
+		    5	& 0.7	& 0.6498711817255415		\\
+		    10	& 0.4	& 0.5145889049755021		\\
+		    20	& 0.3	& 0.31958800184803393	\\
 	    }\mydata
 	    
 		\begin{axis}[
