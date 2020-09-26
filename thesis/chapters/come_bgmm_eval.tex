@@ -68,6 +68,7 @@ To achieve best comparability, ComE BGMM+VI and the original ComE are evaluated 
 
 
 \subsection{Hyper-Parameters}
+\label{sec:come_eval_hyper-params}
 
 For comparability, the same hyper-parameters are used for the original ComE, using GMM+EM for community embedding, as for the proposed ComE BGMM+VI, with the addition of the weight concentration prior hyper-parameter for ComE BGMM+VI. The following hyper-parameters were used for evaluating the DBLP dataset:
 
@@ -229,13 +230,10 @@ Figure \ref{fig:dblp_nmi} shows the NMIs obtained from communities generated wit
 
 //TODO enter missing values
 
-\citeauthor{ComE} state an NMI of over $0.7$ using their ComE algorithm with GMM and EM as well as the knowledge that the DBLP dataset includes 5 classes ($K=5$).\cite{ComE} It is not clearly states how many iterations are ran specifically on DBLP, but it is stated that ComE converges within two or three iterations.\cite{ComE}
+ComE GMM+EM and ComE BGMM+VI perform very similar for the true hyper-parameter number of communities $K=K^*=5$, as was to be expected. ComE GMM+EM achieves an NMI of $0.636$ and ComE BGMM+VI achieves an NMI of $0.650$.
+\citeauthor{ComE} state an NMI of over $0.7$ for the ComE algorithm.\cite{ComE} It is not clearly states how many iterations are ran specifically on DBLP, but it is stated that ComE converges within two or three iterations.\cite{ComE} In this case two iterations were applied, as stated in section \ref{sec:come_eval_hyper-params}.
 
-In our experiments
-Using the derivation of ComE with BGMM,\cite{ComE_BGMM_GH} an NMI of $\sim{0.650}$ is achieved using the hyper-parameters above and a weight concentration prior of $1e-5$ and $K=K^*=5$. 
 
-Achieving an almost identical NMI with standard ComE with GMM and EM as well as with ComE with BGMM and VI shows in this example, that GMMs and BGMMs act comparably, at least under optimal conditions, where K is know.
-It is to be expected that ComE with BGMM will outperform ComE with GMM when $K \neq 5$ because of the hypothesis stated after visual comparison on the Karate club dataset in section \ref{ch:motivation}.
 
 
 \section{Results of Node Classification}
