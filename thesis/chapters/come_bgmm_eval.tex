@@ -149,9 +149,9 @@ In this section the results of ComE GMM+EM and ComE BGMM+VI on the task communit
 		\pgfplotstableread[row sep=\\,col sep=&]{
 		    K	& GMM					& BGMM					\\
 		    2	& 0.03589380074751901	& 0.026228756671796718	\\
-		    5	& 0.05	& 0.010057981303987693	\\
-		    10	& 0.05	& 0.0462768746722601		\\
-		    20	& 0.05	& 0.07807005204670137	\\
+		    5	& 0.00000000000000000	& 0.010057981303987693	\\
+		    10	& 0.00000000000000000	& 0.0462768746722601		\\
+		    20	& 0.00000000000000000	& 0.07807005204670137	\\
 	    }\mydata
 	    
 		\begin{axis}[
@@ -163,11 +163,12 @@ In this section the results of ComE GMM+EM and ComE BGMM+VI on the task communit
 	                anchor=north,legend columns=-1},
 	            symbolic x coords={2,5,10,20},
 	            xtick=data,
-	            nodes near coords,
-	            nodes near coords align={vertical},
-	            ymin=0,ymax=1,
+    			point meta={y*100},
+	            ymin=0,ymax=0.1,
 	            xlabel={$K$},
 	            ylabel={Conductance},
+	            nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+	            nodes near coords align={vertical},
 	        ]
 	        \addplot table[x=K,y=GMM]{\mydata};
 	        \addplot table[x=K,y=BGMM]{\mydata};
