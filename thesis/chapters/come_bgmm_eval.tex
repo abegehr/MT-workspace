@@ -141,8 +141,8 @@ In this section the results of ComE GMM+EM and ComE BGMM+VI on the task communit
 
 
 \subsection{Conductance}
-// Example of how the Conductance will be presented:
-(Experiments have not been run yet. Values are placeholders.)
+
+Figure \ref{fig:dblp_conductance} shows the conductance obtained from communities generated with ComE GMM+EM and ComE BGMM+VI on the DBLP graph. As described in section \ref{sec:come_eval_metrics_cd}, lower conductance is better.
 
 \begin{figure}[H]
 	\centering
@@ -176,10 +176,17 @@ In this section the results of ComE GMM+EM and ComE BGMM+VI on the task communit
 	        \legend{GMM, BGMM}
 	    \end{axis}
 	\end{tikzpicture}
-	\caption{Achieved conductance on DBLP dataset. Lower conductance is better.} \label{fig:dblp_nmi}
+	\caption{Achieved conductance on DBLP dataset. Lower conductance is better.} \label{fig:dblp_conductance}
 \end{figure}
 
 //TODO enter values
+
+As was expected, the conductance achieved with the true hyper-parameter number of communities $K=K^*=5$, is the best across all probed values for $K$ and is very similar for GMM and BGMM. The conductance achieved for $K=2$ was also hypothesized to be similar for GMM and BGMM, since two communities are not sufficient to represent the community structure in the underlying data.
+
+\citeauthor{ComE} state a conductance around $6\%$ for $K=5$ on the DBLP dataset, which seems to be improved by $5\%$ in this example. This difference might be because of a possible difference in the definition of conductance. Here, the conductance is defined as the minimum conductance over all communities conductances.
+
+For larger values of the hyper-parameter number of communities $K$, the conductance shows better results with BGMM instead of GMM. It seems like the BGMM is better able to model the communities, although further research over more datasets is necessary for a definite resolution. //TODO correct?
+
 
 \subsection{NMI}
 
@@ -187,7 +194,7 @@ In this section the results of ComE GMM+EM and ComE BGMM+VI on the task communit
 Using the derivation of ComE with BGMM,\cite{ComE_BGMM_GH} a NMI of $\sim{0.737}$ is achieved using the hyper-parameters above and a weight concentration prior of $1e-5$.
 
 Achieving an almost identical NMI with standard ComE with GMM and EM as well as with ComE with BGMM and VI shows in this example, that GMMs and BGMMs act comparably, at least under optimal conditions, where K is know.
-It is to be expected that ComE with BGMM will outperform ComE with GMM when $K \neq 5$ because of the hypothesis stated after visual comparison on the Karateclub dataset in section \ref{ch:motivation}.
+It is to be expected that ComE with BGMM will outperform ComE with GMM when $K \neq 5$ because of the hypothesis stated after visual comparison on the Karate club dataset in section \ref{ch:motivation}.
 
 //TODO Evaluation of ComE GMM vs BGMM on $K \neq 5$.
 
