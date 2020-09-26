@@ -239,19 +239,17 @@ In this section the results of ComE GMM+EM and ComE BGMM+VI on the task node cla
 	\centering
 	\begin{tabular}{ l | l | c | c | c | c }
 		\hline
-		\empty & $\#$(communities) $K$ & 2 & 5 & 10 & 20 \\
+		\empty & \#(communities) $K$ & 2 & 5 & 10 & 20 \\
 		\hline
 		\hline
-		Micro-F1 & ComE BGMM+VI & $0$ & $0$ & $0$ & $0$ \\
+		\multirow{2}{*}{Micro-F1 (\%)}	& ComE BGMM+VI	& $93.03$	& $91.96$	& $92.72$	& $92.42$	\\
+										& ComE			& $90.00$	& $90.00$	& $90.00$	& $90.00$	\\
 		\hline
-		Micro-F1 ($\%$) & ComE			& $0$	& $0$	& $0$	& $0$ \\
-		\hline
-		Macro-F1 ($\%$) & ComE BGMM+VI	& $0$	& $0$	& $0$	& $0$ \\
-		\hline
-		Macro-F1 ($\%$) & ComE			& $0$	& $0$	& $0$	& $0$ \\
+		\multirow{2}{*}{Macro-F1 (\%)}	& ComE BGMM+VI	& $93.03$	& $91.81$	& $92.43$	& $92.09$	\\
+										& ComE			& $90.00$	& $90.00$	& $90.00$	& $90.00$	\\
 		\hline
 	\end{tabular}
-	\caption{Achieved Micro- and Macro-F1 on DBLP dataset. Bigger values for F1 are better.}
+	\caption{Achieved Micro- and Macro-F1 on the DBLP dataset. Bigger F1 values are better.}
 	\label{fig:dblp_f1}
 \end{table}
 
