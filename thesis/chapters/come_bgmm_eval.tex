@@ -153,7 +153,7 @@ Figure \ref{fig:dblp_conductance} shows the conductance obtained from communitie
 		    2	& 0.03589380074751901	& 0.026228756671796718	\\
 		    5	& 0.010940658817933166	& 0.010057981303987693	\\
 		    10	& 0.07347931873479319	& 0.0462768746722601		\\
-		    20	& 0.00000000000000000	& 0.07807005204670137	\\
+		    20	& 0.10360797788899678	& 0.07807005204670137	\\
 	    }\mydata
 	    
 		\begin{axis}[
@@ -167,7 +167,7 @@ Figure \ref{fig:dblp_conductance} shows the conductance obtained from communitie
 	            xtick=data,
     			point meta={y*100},
 	            yticklabel= {\pgfmathparse{\tick*100}\pgfmathprintnumber{\pgfmathresult}\%},
-	            ymin=0, ymax=0.1,
+	            ymin=0, ymax=0.15,
 	            xlabel={$K$},
 	            ylabel={Conductance},
 	            nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
@@ -180,8 +180,6 @@ Figure \ref{fig:dblp_conductance} shows the conductance obtained from communitie
 	\end{tikzpicture}
 	\caption{Achieved conductance on DBLP dataset. Lower conductance is better.} \label{fig:dblp_conductance}
 \end{figure}
-
-//TODO enter missing values
 
 As was expected, the conductance achieved with the true hyper-parameter number of communities $K=K^*=5$, is the best across all probed values for $K$ and is very similar for GMM and BGMM. The conductance achieved for $K=2$ is similar for GMM and BGMM as well, since two communities are not sufficient to represent the community structure in the underlying data.
 
