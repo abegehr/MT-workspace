@@ -149,8 +149,8 @@ In this section the results of ComE GMM+EM and ComE BGMM+VI on the task communit
 		\pgfplotstableread[row sep=\\,col sep=&]{
 		    K	& GMM					& BGMM					\\
 		    2	& 0.03589380074751901	& 0.026228756671796718	\\
-		    5	& 0.00000000000000000	& 0.010057981303987693	\\
-		    10	& 0.00000000000000000	& 0.0462768746722601		\\
+		    5	& 0.010940658817933166	& 0.010057981303987693	\\
+		    10	& 0.07347931873479319	& 0.0462768746722601		\\
 		    20	& 0.00000000000000000	& 0.07807005204670137	\\
 	    }\mydata
 	    
@@ -175,7 +175,7 @@ In this section the results of ComE GMM+EM and ComE BGMM+VI on the task communit
 	        \legend{GMM, BGMM}
 	    \end{axis}
 	\end{tikzpicture}
-	\caption{Achieved conductance on DBLP dataset. Smaller conductance is better.} \label{fig:dblp_nmi}
+	\caption{Achieved conductance on DBLP dataset. Lower conductance is better.} \label{fig:dblp_nmi}
 \end{figure}
 
 //TODO enter values
@@ -199,9 +199,9 @@ It is to be expected that ComE with BGMM will outperform ComE with GMM when $K \
 		\pgfplotstableread[row sep=\\,col sep=&]{
 		    K	& GMM					& BGMM					\\
 		    2	& 0.42676536769046264	& 0.44116900858585945	\\
-		    5	& 0.7	& 0.6498711817255415		\\
-		    10	& 0.4	& 0.5145889049755021		\\
-		    20	& 0.3	& 0.31958800184803393	\\
+		    5	& 0.6362632943859701		& 0.6498711817255415		\\
+		    10	& 0.4983895793604809		& 0.5145889049755021		\\
+		    20	& 0.00000000000000000	& 0.31958800184803393	\\
 	    }\mydata
 	    
 		\begin{axis}[
@@ -224,7 +224,7 @@ It is to be expected that ComE with BGMM will outperform ComE with GMM when $K \
 	        \legend{GMM, BGMM}
 	    \end{axis}
 	\end{tikzpicture}
-	\caption{Achieved NMI on DBLP dataset. Bigger NMI is better.} \label{fig:dblp_nmi}
+	\caption{Achieved NMI on DBLP dataset. Higher NMI is better.} \label{fig:dblp_nmi}
 \end{figure}
 
 
@@ -249,7 +249,7 @@ In this section the results of ComE GMM+EM and ComE BGMM+VI on the task node cla
 										& ComE			& $90.00$	& $90.00$	& $90.00$	& $90.00$	\\
 		\hline
 	\end{tabular}
-	\caption{Achieved Micro- and Macro-F1 on the DBLP dataset. Bigger F1 values are better.}
+	\caption{Achieved Micro- and Macro-F1 on the DBLP dataset. Higher F1 values are better.}
 	\label{fig:dblp_f1}
 \end{table}
 
