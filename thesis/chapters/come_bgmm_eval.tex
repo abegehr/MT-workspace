@@ -234,7 +234,9 @@ Although ComE BGMM+VI seems to have a slight edge over ComE GMM+EM, the evaluati
 
 \section{Results of Node Classification}
 
-In this section the results of ComE GMM+EM and ComE BGMM+VI on the task node classification are compared over multiple vales for the number of communities $K$ hyper-parameter. The evaluation metrics micro- and macro-F1 used for node classification are described in section \ref{sec:come_eval_metrics_nc}.
+Table \ref{table:dblp_f1} shows the results of ComE GMM+EM and ComE BGMM+VI on the task node classification compared over multiple values for the hyper-parameter number of communities $K$. The evaluation metrics micro- and macro-F1 used for node classification are described in section \ref{sec:come_eval_metrics_nc}.
+
+Node classification is done by a support vector machine (SVM), which is trained on $90\%$ of the node embeddings and tested on the remaining $10\%$ of node embeddings. The 128-dimensional node embeddings are used as features for the support vector machine.
 
 \begin{table}[H]
 	\centering
@@ -243,16 +245,19 @@ In this section the results of ComE GMM+EM and ComE BGMM+VI on the task node cla
 		\empty & \#(communities) $K$ & 2 & 5 & 10 & 20 \\
 		\hline
 		\hline
-		\multirow{2}{*}{Micro-F1 (\%)}	& ComE BGMM+VI	& $93.03$	& $91.96$	& $92.72$	& $92.42$	\\
-										& ComE			& $92.80$	& $92.27$	& $93.25$	& $92.42$	\\
+		\multirow{2}{*}{Micro-F1 (\%)}	& ComE BGMM+VI	& \textbf{93.03}	& 91.96	& 92.72	& 92.42	\\
+										& ComE			& 92.80	& \textbf{92.27}	& \textbf{93.25}	& 92.42	\\
 		\hline
-		\multirow{2}{*}{Macro-F1 (\%)}	& ComE BGMM+VI	& $93.03$	& $91.81$	& $92.43$	& $92.09$	\\
-										& ComE			& $92.80$	& $92.09$	& $92.99$	& $92.13$	\\
+		\multirow{2}{*}{Macro-F1 (\%)}	& ComE BGMM+VI	& \textbf{93.03}	& 91.81	& 92.43	& 92.09	\\
+										& ComE			& 92.80	& \textbf{92.09}	& \textbf{92.99}	& \textbf{92.13}	\\
 		\hline
 	\end{tabular}
 	\caption{Achieved Micro- and Macro-F1 on the DBLP dataset. Higher F1 values are better.}
-	\label{fig:dblp_f1}
+	\label{table:dblp_f1}
 \end{table}
+
+The micro- and macro-F1 scores attained by ComE GMM+EM and ComE BGMM+VI node embeddings through a SVM are very similar. Although ComE GMM+EM's embeddings seem to perform only very slightly better, no advantage of one over the other can be determined from the results. The similarity between results for node classification could be due to specialties of the used DBLP dataset. To gain more clarity, further datasets should be evaluated in future work.
+
 
 \section{Summary}
 
