@@ -125,7 +125,7 @@ Let's evaluate a simple example to clarify collaborative filtering. Examine the 
 		\node (3b) [item, below right of=B] {Coke};
 		\node (4c) [item, left of=C] {Bicycle};
 		\node (5c) [item, below of=C] {Air Pump};
-		
+
 		\path [arrow] (A) edge node[right]{buy} (1a);
 		\path [arrow] (A) edge node[above]{buy} (2a);
 		\path [arrow] (B) edge node[left]{buy} (1b);
@@ -157,7 +157,7 @@ The evaluation results in a new similarity edge between Users A and B, which can
 		\node (3b) [item, below of=B] {Coke};
 		\node (4c) [item, left of=C] {Bicycle};
 		\node (5c) [item, below left of=C] {Air Pump};
-		
+
 		\path [bi-arrow] (A) edge node[above]{similar} (B);
 		\path [arrow] (A) edge node[right]{buy} (1a);
 		\path [arrow] (A) edge node[above]{buy} (2a);
@@ -188,7 +188,7 @@ User A has similar tastes to user B. from the items consumed by user B, one is n
 		\node (3b) [item, below of=B] {Coke};
 		\node (4c) [item, left of=C] {Bicycle};
 		\node (5c) [item, below left of=C] {Air Pump};
-		
+
 		\path [bi-arrow] (A) edge node[above]{similar} (B);
 		\path [arrow] (A) edge node[right]{buy} (1a);
 		\path [arrow] (A) edge node[above]{buy} (2a);
@@ -218,7 +218,7 @@ Just as for consumption datasets, collaborative filtering (CF) can be used to co
 		\node (C) [user, below right of=A] {User C};
 		\node (D) [user, below right of=B] {User D};
 		\node (E) [user, above right of=C] {User E};
-		
+
 		\path [line] (A) edge (B);
 		\path [line] (A) edge (C);
 		\path [line] (B) edge (D);
@@ -235,11 +235,11 @@ Examining the above example, it can be seen that there are four users, A, B, C, 
 	\begin{tabular}{ c | c }
 		user & friends \\
 		\hline
-		A & B, C \\
-		B & A, D \\
-		C & A, D, E \\
-		D & B, C \\
-		E & C
+		A    & B, C    \\
+		B    & A, D    \\
+		C    & A, D, E \\
+		D    & B, C    \\
+		E    & C
 	\end{tabular}
 \end{center}
 
@@ -249,11 +249,11 @@ All non-existing friendship between users are determined:
 	\begin{tabular}{ c | c }
 		user & non-friends \\
 		\hline
-		A & D, E \\
-		B & C, E \\
-		C & B \\
-		D & A, E \\
-		E & A, B, D
+		A    & D, E        \\
+		B    & C, E        \\
+		C    & B           \\
+		D    & A, E        \\
+		E    & A, B, D
 	\end{tabular}
 \end{center}
 
@@ -263,11 +263,11 @@ For all non-existing friendship, the support is determined. The support of a non
 	\begin{tabular}{ c | c | c }
 		non-friendship & common friends & support \\
 		\hline
-		AD & B, C & 2 \\
-		BC & A, D & 2 \\
-		AE & C & 1 \\
-		DE & C & 1 \\
-		BE & \empty & 0
+		AD             & B, C           & 2       \\
+		BC             & A, D           & 2       \\
+		AE             & C              & 1       \\
+		DE             & C              & 1       \\
+		BE             & \empty         & 0
 	\end{tabular}
 \end{center}
 
@@ -283,7 +283,7 @@ The evaluation of this simple example for social datasets of the collaborative f
 		\node (C) [user, below right of=A] {User C};
 		\node (D) [user, below right of=B] {User D};
 		\node (E) [user, above right of=C] {User E};
-		
+
 		\path [line] (A) edge (B);
 		\path [line] (A) edge (C);
 		\path [line] (B) edge (D);

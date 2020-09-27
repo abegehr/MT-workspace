@@ -12,7 +12,7 @@ There are multiple advantages of graph embeddings over the original graph data-s
 \begin{enumerate}
 	\item \textbf{Machine learning algorithms on graphs are limited.}\cite{Godec2018} ONly specific mathematics, statistics, and machine learning algorithms can be applied to the specific graph data-structure $G$ consisting of nodes $V$ and edges $E$.
 	\item \textbf{Vector operations are simpler and faster than comparable graph operations.}\cite{Godec2018} A graph embedding is a representation of a graph in lower-dimensional space of dimension $d$, therefore nodes are assigned a feature vector of size $d$, which can then be operated on using vector operations.
-	\item \textbf{Embeddings are compressed representations.}\cite{Godec2018} A trivial feature vector for a node $v \in V$ of the graph $G = (V, E)$ is of length $\abs{V}$ with an entry for each node $v_i \in V$ valued by the existing or non-existing, binary or weighted edge. When determining this trivial representation for all nodes $v \in V$, the adjacency matrix of size $\abs{V} \times \abs{V}$ is obtained. An embedding of the same graph $G = (V, E)$ is obtained through embedding $G$ into a $d$-dimensional space. The resulting embedding is of size $\abs{V} \times d$. An embedding is performed into a lower-dimensional space, therefore $d \ll \abs{V}$. 
+	\item \textbf{Embeddings are compressed representations.}\cite{Godec2018} A trivial feature vector for a node $v \in V$ of the graph $G = (V, E)$ is of length $\abs{V}$ with an entry for each node $v_i \in V$ valued by the existing or non-existing, binary or weighted edge. When determining this trivial representation for all nodes $v \in V$, the adjacency matrix of size $\abs{V} \times \abs{V}$ is obtained. An embedding of the same graph $G = (V, E)$ is obtained through embedding $G$ into a $d$-dimensional space. The resulting embedding is of size $\abs{V} \times d$. An embedding is performed into a lower-dimensional space, therefore $d \ll \abs{V}$.
 \end{enumerate}
 
 Popular graph embedding algorithms include DeepWalk, introduced by \citeauthor{Perozzi2014DeepWalkOL} in their \citeyear{Perozzi2014DeepWalkOL} paper \citetitle{Perozzi2014DeepWalkOL}, and Node2Vec, introduced by \citeauthor{Grover2016node2vecSF} in their \citeyear{Grover2016node2vecSF} paper \citetitle{Grover2016node2vecSF}.\cite{Perozzi2014DeepWalkOL, Grover2016node2vecSF} Both DeepWalk and Node2Vec demonstrate competitive results for the use-case of multi-label classification and are promising options for graph embeddings.
@@ -52,15 +52,15 @@ The ComE algorithm is sketched out as follows:
 
 The context embedding $\Phi'$ is used for second-order proximity and is associated with a nodes neighborhood. The update functions for training a GMM and the optimization functions for node embedding are presented in sections \ref{sec:ComE_step3} and \ref{sec:ComE_step4} respectively.
 
- In their \citeyear{ComE} paper \citetitle{ComE}, \citeauthor{ComE} present ComE. The formulas and concepts used in this chapter are borrowed from the original ComE paper.\cite{ComE} For a pseudocode implementation including more detail, see algorithm 1 of the original ComE paper.\cite{ComE}
+In their \citeyear{ComE} paper \citetitle{ComE}, \citeauthor{ComE} present ComE. The formulas and concepts used in this chapter are borrowed from the original ComE paper.\cite{ComE} For a pseudocode implementation including more detail, see algorithm 1 of the original ComE paper.\cite{ComE}
 
 \subsection{Closed Loop}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.6\textwidth]{images/ComE/closed_loop.png}
-    \caption{Karate Club circular relationship graph \cite{KarateClubDS}}
-    \label{fig:come/closed_loop}
+	\centering
+	\includegraphics[width=0.6\textwidth]{images/ComE/closed_loop.png}
+	\caption{Karate Club circular relationship graph \cite{KarateClubDS}}
+	\label{fig:come/closed_loop}
 \end{figure}
 
 As illustrated in section \ref{sec:ComE_alg} above, ComE implements a closed loop between node embedding, community detection, and community embedding. The closed loop is ComE's main advantage over previous methods for community embedding. Previous methods did node embedding and community detection separately and then produced a community embedding from the community detection and node embedding results.\cite{ComE, ASDSComE} \citeauthor{ComE} make use of the integral relationship between node embeddings and community embeddings through higher-order proximity and create this closed loop over multiple optimization functions.
@@ -74,9 +74,9 @@ ComE does community detection and embedding by fitting a Gaussian mixture model 
 In the step of community detection and embedding, the node and context embeddings $(\Phi, \Phi')$ are fixed and the Gaussian mixture model's parameters $(\Pi, \Psi, \Sigma)$ are updated through expectation maximization. The next, updated values are calculated as follows:\cite{ComE}
 
 \begin{align*}
-    \pi_{ik} &= \frac{N_k}{\abs{V}},\\
-    \psi_k &= \frac{1}{N_k} \sum_{i=1}^{\abs{V}}{\gamma_{ik}\phi_i},\\
-    \Sigma_k &= \frac{1}{N_k} \sum_{i=1}^{\abs{V}}{\gamma_{ik}(\phi_i - \psi_k)(\phi_i - \psi_k)^T},\\
+	\pi_{ik} & = \frac{N_k}{\abs{V}},                                                                 \\
+	\psi_k   & = \frac{1}{N_k} \sum_{i=1}^{\abs{V}}{\gamma_{ik}\phi_i},                               \\
+	\Sigma_k & = \frac{1}{N_k} \sum_{i=1}^{\abs{V}}{\gamma_{ik}(\phi_i - \psi_k)(\phi_i - \psi_k)^T}, \\
 \end{align*}
 
 where $\gamma_{ik} = \frac{\pi_{ik}\mathcal{N}(\phi_i | \psi_k, \Sigma_k)}{\sum_{k'=1}^{K}{\pi_{ik'}\mathcal{N}(\phi_i | \psi_{k'}, \Sigma_{k'})}}$ and $N_k = \sum_{i=1}^{\abs{V}}{\gamma_{ik}}$.\cite{ComE} \citeauthor{ComE} note that, in practice if $(\Phi, \Phi')$ are initialized reasonably, for example by DeepWalk as with ComE, the constraint of $diag(\Sigma_k) > 0$ is easily satisfied and thus the inference of $(\Pi, \Psi, \Sigma)$ through expectation maximization quickly converges.\cite{ComE}
@@ -87,10 +87,10 @@ where $\gamma_{ik} = \frac{\pi_{ik}\mathcal{N}(\phi_i | \psi_k, \Sigma_k)}{\sum_
 After the node embedding initialization with DeepWalk and one round of community detection and embedding, as described in section \ref{sec:ComE_step3}, an iteration of updating the node embedding follows. The node embeddings are updated through stochastic gradient descent (SGD) over three optimization functions for first-, second-, and higher-order proximity:\cite{ComE}
 
 \begin{align*}
-    O_1 &= -\sum_{(v_i, v_l) \in E} \log \sigma(\phi_l^T\phi_i),\\
-    \Delta_{ij} &= \log \sigma({\phi'}_j^T\phi_i) + \sum_{t=1}^m \mathbb{E}_{v_l \sim P_n(v_l)} [\log \sigma(-{\phi'}_l^T\phi_i)],\\
-    O_2 &= -\alpha \sum_{v_i \in V} \sum_{v_j \in C_i} \Delta_{ij},\\
-    O_3 &= -\frac{\beta}{K}\sum_{i=1}^{\abs{V}}\log{\sum_{k=1}^{K}{\pi_{ik}\mathcal{N}(\phi_i | \psi_k, \Sigma_k)}},\\
+	O_1         & = -\sum_{(v_i, v_l) \in E} \log \sigma(\phi_l^T\phi_i),                                                           \\
+	\Delta_{ij} & = \log \sigma({\phi'}_j^T\phi_i) + \sum_{t=1}^m \mathbb{E}_{v_l \sim P_n(v_l)} [\log \sigma(-{\phi'}_l^T\phi_i)], \\
+	O_2         & = -\alpha \sum_{v_i \in V} \sum_{v_j \in C_i} \Delta_{ij},                                                        \\
+	O_3         & = -\frac{\beta}{K}\sum_{i=1}^{\abs{V}}\log{\sum_{k=1}^{K}{\pi_{ik}\mathcal{N}(\phi_i | \psi_k, \Sigma_k)}},       \\
 \end{align*}
 
 
@@ -103,40 +103,39 @@ ComE requires multiple hyper-parameters to be set prior to computation. The foll
 
 \begin{table}[H]
 	\centering
-	\begin{tabular}{ l | p{12em} | c } 
-		 parameter & description & notation \\
-		 \hline
-		 \hline
-		 number\_walks & number of walks for each node & $\gamma$ \\
-		 \hline
-		 walk\_length & length of each walk & $\ell$ \\
-		 \hline
-		 representation\_size & dimensionality of the embedding & $D$ \\
-		 \hline
-		 num\_workers & number of threads & \empty \\
-		 \hline
-		 num\_iter & number of overall iterations & \empty \\
-		 \hline
-		 com\_n\_init & number of initializations of BGMM or GMM models & \empty \\
-		 \hline
-		 reg\_covar & regularization coefficient to ensure positive covariance & \empty \\
-		 \hline
-		 batch\_size & size of the batch & \empty \\
-		 \hline
-		 window\_size & windows size used to compute the context embedding & $\zeta$ \\
-		 \hline
-		 negative & number of negative samples & $m$ \\
-		 \hline
-		 lr & learning rate & \empty \\
-		 \hline
-		 alpha & Trade-off parameter for context embedding & $\alpha$ \\
-		 \hline
-		 beta & Trade-off parameter for community embedding & $\beta$  \\
-		 \hline
-		 down\_sampling & \empty & \empty \\
-		 \hline
-		 communities & number of communities & $K$ \\
-		 
+	\begin{tabular}{ l | p{12em} | c }
+		parameter            & description                                              & notation \\
+		\hline
+		\hline
+		number\_walks        & number of walks for each node                            & $\gamma$ \\
+		\hline
+		walk\_length         & length of each walk                                      & $\ell$   \\
+		\hline
+		representation\_size & dimensionality of the embedding                          & $D$      \\
+		\hline
+		num\_workers         & number of threads                                        & \empty   \\
+		\hline
+		num\_iter            & number of overall iterations                             & \empty   \\
+		\hline
+		com\_n\_init         & number of initializations of BGMM or GMM models          & \empty   \\
+		\hline
+		reg\_covar           & regularization coefficient to ensure positive covariance & \empty   \\
+		\hline
+		batch\_size          & size of the batch                                        & \empty   \\
+		\hline
+		window\_size         & windows size used to compute the context embedding       & $\zeta$  \\
+		\hline
+		negative             & number of negative samples                               & $m$      \\
+		\hline
+		lr                   & learning rate                                            & \empty   \\
+		\hline
+		alpha                & Trade-off parameter for context embedding                & $\alpha$ \\
+		\hline
+		beta                 & Trade-off parameter for community embedding              & $\beta$  \\
+		\hline
+		down\_sampling       & \empty                                                   & \empty   \\
+		\hline
+		communities          & number of communities                                    & $K$      \\
 	\end{tabular}
 	\caption{Hyper-Parameters used by \citeauthor{ComE_GH}'s implementation of ComE.\cite{ComE_GH}}
 	\label{table:params_ComE}
@@ -155,20 +154,20 @@ Bayesian Gaussian mixture models and variational inference has been explored in 
 \subsection{Bayesian and Non-Bayesian Gaussian mixture models}
 
 \begin{figure}[H]
-    \centering
-    \begin{subfigure}{.4\textwidth}
-        \centering
-        \includegraphics[width=1\linewidth]{images/ComE/GMM.png}
-        \caption{Non-Bayesian}
-    \end{subfigure}%
-    \begin{subfigure}{.5\textwidth}
-        \centering
-        \includegraphics[width=1\linewidth]{images/ComE/BGMM.png}
-        \caption{Bayesian}
-    \end{subfigure}%
-    \caption{Gaussian mixture models in plate notation.}
-  \small\textsuperscript{By Benwing - Created using LaTeX, TikZ, CC BY 3.0, \url{https://commons.wikimedia.org/w/index.php?curid=18934624}}
-    \label{fig:GMM_vs_BGMM_plates}
+	\centering
+	\begin{subfigure}{.4\textwidth}
+		\centering
+		\includegraphics[width=1\linewidth]{images/ComE/GMM.png}
+		\caption{Non-Bayesian}
+	\end{subfigure}%
+	\begin{subfigure}{.5\textwidth}
+		\centering
+		\includegraphics[width=1\linewidth]{images/ComE/BGMM.png}
+		\caption{Bayesian}
+	\end{subfigure}%
+	\caption{Gaussian mixture models in plate notation.}
+	\small\textsuperscript{By Benwing - Created using LaTeX, TikZ, CC BY 3.0, \url{https://commons.wikimedia.org/w/index.php?curid=18934624}}
+	\label{fig:GMM_vs_BGMM_plates}
 \end{figure}
 
 Figure \ref{fig:GMM_vs_BGMM_plates} compares a non-Bayesian and a Bayesian Gaussian mixture model side-by-side in plate notation: Squares indicate fixed parameters and circles indicate random variables.
@@ -198,7 +197,7 @@ In their \citeyear{ComE+} paper \citetitle{ComE+}, \citeauthor{ComE+} present th
 
 While the expectation (E) and maximization (M) steps from the expectation maximization algorithm do not for variational inference, there can be considered analogous steps in variational inference for Bayesian Gaussian mixture models. The update step handles more variables than EM for non-Bayesian GMM, since for the Bayesian GMM the parameters themselves are probabilistic values distributes by a Dirichlet distribution.
 
-In his classical \citeyear{Bishop06} book \citetitle{Bishop06} in section \textit{10.2. Illustration: Variational Mixture of Gaussians}, \citeauthor{Bishop06} describes variational inference for a Bayesian GMM in great detail and underlines analogies to EM. The equations are not repeated here, instead we notice, that updated values for $(\Pi, \Psi, \Sigma)$ are computed by optimizing the variational distribution, which factorizes between the latent variables and the parameters.\cite{Bishop06}  
+In his classical \citeyear{Bishop06} book \citetitle{Bishop06} in section \textit{10.2. Illustration: Variational Mixture of Gaussians}, \citeauthor{Bishop06} describes variational inference for a Bayesian GMM in great detail and underlines analogies to EM. The equations are not repeated here, instead we notice, that updated values for $(\Pi, \Psi, \Sigma)$ are computed by optimizing the variational distribution, which factorizes between the latent variables and the parameters.\cite{Bishop06}
 
 The implementation of ComE with BGMM and VI\footnote{ComE BGMM+VI is published at \citeurl{ComE_BGMM_GH}.\cite{ComE_BGMM_GH}} presented and used in this paper, utilizes sklearn's implementation of the Bayesian Gaussian mixture model and variational inference references at \textit{sklearn.mixture.BayesianGaussianMixture}.\cite{scikit-learn, sklearn_api}
 
@@ -211,7 +210,7 @@ Since a Bayesian Gaussian mixture model, just as a non-Bayesian GMM, represents 
 In their \citeyear{ComE+} paper \citetitle{ComE+}, \citeauthor{ComE+} present an altered higher-order proximity optimization function:
 
 \begin{align*}
-    O_3^{ComE+} &= -\frac{\beta}{K}(\mathbb{E}_q[\log p(W,\Phi|\rho,v)] - \mathbb{E}[\log q(W,K)]),\\
+	O_3^{ComE+} & = -\frac{\beta}{K}(\mathbb{E}_q[\log p(W,\Phi|\rho,v)] - \mathbb{E}[\log q(W,K)]), \\
 \end{align*}
 
 The implementation of ComE BGMM+VI in this paper, retains the optimization function of the original ComE.\cite{ComE_BGMM_GH}
@@ -227,12 +226,11 @@ ComE with BGMM and VI has the same hyper-parameters as ComE with GMM and EM and 
 
 \begin{table}[H]
 	\centering
-	\begin{tabular}{ l | p{12em} | c } 
-		 parameter & description & notation \\
-		 \hline
-		 \hline
-		 weight\_concentration\_prior & Bayesian GMM's weight concentration prior & $\Gamma$\\
-	
+	\begin{tabular}{ l | p{12em} | c }
+		parameter                    & description                               & notation \\
+		\hline
+		\hline
+		weight\_concentration\_prior & Bayesian GMM's weight concentration prior & $\Gamma$ \\
 	\end{tabular}
 	\caption{Hyper-Parameter added to ComE for supporting a BGMM.\cite{ComE_BGMM_GH}}
 	\label{table:params_ComE_BGMM}
