@@ -5,7 +5,7 @@ In their original \citeyear{ComE} paper \citetitle{ComE}, \citeauthor{ComE} iden
 
 In this chapter community embeddings based on a standard Gaussian mixture model with expectation maximization (GMM+EM) and community embeddings based on a Bayesian Gaussian mixture model with variational inference (BGMM+VI) are compared visually.
 
-Two-dimensional visualizations are computed on a small graph-dataset using multiple values for the hyper-parameter number of communities $K$ to show the advantage of BGMM+VI over GMM+EM under specific conditions.
+Two-dimensional visualizations are computed on a small graph-dataset using multiple values for the hyperparameter number of communities $K$ to show the advantage of BGMM+VI over GMM+EM under specific conditions.
 
 \section{Karate Club Dataset}
 \label{sec:karate_club}
@@ -39,9 +39,9 @@ As described in section \ref{sec:ComE_BGMM}, using standard GMM introduces the m
 The original ComE source-code by \citetitle{ComE_GH} was forked and altered to utilize a BGMM for the community embedding and community detection steps. The BGMM implementation of ComE is available in the GitHub repository \citetitle{ComE_BGMM_GH} at \citeurl{ComE_BGMM_GH}.\cite{ComE_BGMM_GH}
 
 
-\section{Hyper-Parameters}
+\section{Hyperparameters}
 
-The following hyper-parameters were used for computing both ComE with GMM and BGMM results:
+The following hyperparameters were used for computing both ComE with GMM and BGMM results:
 
 \begin{table}[H]
 	\centering
@@ -79,15 +79,15 @@ The following hyper-parameters were used for computing both ComE with GMM and BG
 		\hline
 		weight\_concentration\_prior & $\Gamma$ & $10^{-5}$    \\
 	\end{tabular}
-	\caption{Hyper-Parameters used for the Karateclub dataset. See table \ref{table:params_ComE} for descriptions of hyper-parameters.}
+	\caption{Hyperparameters used for the Karateclub dataset. See table \ref{table:params_ComE} for descriptions of hyperparameters.}
 	\label{table:params_KCvisual}
 \end{table}
 
-As stated in section \ref{subsec:BGMM_advantages}, ComE with BGMM requires one additional hyper-parameter, the $weight\_concentration\_prior$, which determines the Dirichlet concentration of each BGMM component to drop unused components. The following hyper-parameter is applied only for ComE with BGMM:
+As stated in section \ref{subsec:BGMM_advantages}, ComE with BGMM requires one additional hyperparameter, the $weight\_concentration\_prior$, which determines the Dirichlet concentration of each BGMM component to drop unused components. The following hyperparameter is applied only for ComE with BGMM:
 
 $$weight\_concentration\_prior = 10^{-5}$$
 
-In addition to the hyper-parameters listed above, the number of communities $K$ needs to be defined as a hyper-parameter. To compare results, multiple values for $K \in [2,3,4,15]$ will be tested and compared in section \ref{sec:results_results}.
+In addition to the hyperparameters listed above, the number of communities $K$ needs to be defined as a hyperparameter. To compare results, multiple values for $K \in [2,3,4,15]$ will be tested and compared in section \ref{sec:results_results}.
 
 \section{Results}
 
@@ -156,9 +156,9 @@ Providing $K=15$ at initialization further underlines the potential advantage of
 
 \section{Summary}
 
-As hypothesized in the previous chapter, chapter \ref{ch:motivation}, the community embedding algorithm ComE underperforms when the hyper-parameter number of communities $K$ is unknown. A Bayesian approach with variational inference similar to ComE+ is proposed to use the tradeoff parameter weight concentration prior to drop unused communities if $K$ is chosen too high.
+As hypothesized in the previous chapter, chapter \ref{ch:motivation}, the community embedding algorithm ComE underperforms when the hyperparameter number of communities $K$ is unknown. A Bayesian approach with variational inference similar to ComE+ is proposed to use the tradeoff parameter weight concentration prior to drop unused communities if $K$ is chosen too high.
 
-The small Karate Club dataset, consisting only of 34 nodes, is used to test the hypothesis through a visual comparison experiment. The Karate Club graph is embedded into two-dimensional euclidean space with ComE and ComE BGMM+VI for multiple values for the hyper-parameter number of communities $K = [2, 3, 4, 15]$. The hypothesized advantage of BGMM over GMM for unknown numbers of communities $K$ when embedding with ComE becomes clear. Even with $K=15$, ComE BGMM+VI identifies the $2$ communities, while the non-Bayesian ComE utilizes all $15$ communities.
+The small Karate Club dataset, consisting only of 34 nodes, is used to test the hypothesis through a visual comparison experiment. The Karate Club graph is embedded into two-dimensional euclidean space with ComE and ComE BGMM+VI for multiple values for the hyperparameter number of communities $K = [2, 3, 4, 15]$. The hypothesized advantage of BGMM over GMM for unknown numbers of communities $K$ when embedding with ComE becomes clear. Even with $K=15$, ComE BGMM+VI identifies the $2$ communities, while the non-Bayesian ComE utilizes all $15$ communities.
 
 
 

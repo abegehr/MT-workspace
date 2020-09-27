@@ -26,7 +26,7 @@ Node embeddings are computed with ComE based on first-, second-, and higher-orde
 
 The three correspondencies of user nodes's first-, second-, and higher-order proximity to a user's network of friends, clearly align the embedding goal of ComE with a correspondence measure between users.
 
-As described in chapter \ref{ch:motivation}, visually underlined in chapter \ref{ch:come_visual}, and quantitatively evaluated in chapter \ref{ch:come_eval}, utilizing a Bayesian Gaussian mixture model with variational inference (BGMM+VI) can be advantageous over the standard Gaussian mixture model with expectation maximization (GMM+EM) for ComE's community embeddings, especially when the number of communities $K$ is unknown. ComE utilizes the hyper-parameter of number of communities $K$ for optimizing higher-proximity through community embedding. Since the number of communities in friendship graphs can be assumed unknown, the variant of ComE which takes a Bayesian approach to community embeddings as described in \ref{ch:motivation} will be utilized.
+As described in chapter \ref{ch:motivation}, visually underlined in chapter \ref{ch:come_visual}, and quantitatively evaluated in chapter \ref{ch:come_eval}, utilizing a Bayesian Gaussian mixture model with variational inference (BGMM+VI) can be advantageous over the standard Gaussian mixture model with expectation maximization (GMM+EM) for ComE's community embeddings, especially when the number of communities $K$ is unknown. ComE utilizes the hyperparameter of number of communities $K$ for optimizing higher-proximity through community embedding. Since the number of communities in friendship graphs can be assumed unknown, the variant of ComE which takes a Bayesian approach to community embeddings as described in \ref{ch:motivation} will be utilized.
 
 The simple social data model with only users as nodes and friendships as edges, allows defining distance in node embedding as a measure of friendship, or friendship possibility, between user nodes. Employing ComE with a Bayesian Gaussian mixture model and variational inference for community embedding allows optimizing of higher-order proximity even with incomplete knowledge of the number of communities $K$.
 
@@ -67,7 +67,7 @@ Algorithm \ref{alg:friend_sug} describes in pseudocode how recommendations are c
 
 The referenced function in line 1 $ComE_{BGMM+VI}(G, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ is the ComE BGMM+VI algorithm as described in section \ref{sec:ComE_BGMM}. ComE BGMM+VI is based on the ComE algorithm presented by \citeauthor{ComE} in their paper \citetitle{ComE} as algorithm 1 on page 381 of the publication's in-proceeding. The runtime of ComE BGMM+VI is equivalent to the runtime of ComE in it's big-$O$ notation. ComE's time complexity is $O(\abs{V}\gamma\ell + \abs{V} + T_1 \dot (T_2\abs{V}K + K + \abs{E} + \abs{V}\gamma\ell + \abs{V}K))$, which is linear in time complexity to the graph size: $O(\abs{V} + \abs{E})$.\cite{ComE} $T_1$ is the number of iterations of ComE's closed loop consisting of node embedding, community detection, and community embedding to run. $T_2$ is the number of iterations to run expectation maximization or variational inference for community detection and embedding.
 
-ComE uses a Gaussian mixture model and expectation maximization for community embedding, therefore heavily relying on the number of communities $K$ hyper-parameter for embedding quality. ComE BGMM+VI instead takes a Bayesian approach by utilizing a Bayesian Gaussian Mixture with variational inference for community embeddings. variational inference allows dropping unused communities and therefore is less dependent on the number of communities $K$ hyper-parameter. In their paper \citetitle{ComE+}, \citeauthor{ComE+} present a Bayesian approach to ComE as algorithm 45 of their publication's magazine. ComE+'s time complexity is $O(\abs{V}\gamma\ell + \abs{V} + T_1 \dot (T_2\abs{V}K + K + \abs{E} + \abs{V}\gamma\ell + \abs{V}K))$ as well, which is linear in time complexity to the graph size: $O(\abs{V} + \abs{E})$.\cite{ComE+}
+ComE uses a Gaussian mixture model and expectation maximization for community embedding, therefore heavily relying on the number of communities $K$ hyperparameter for embedding quality. ComE BGMM+VI instead takes a Bayesian approach by utilizing a Bayesian Gaussian Mixture with variational inference for community embeddings. variational inference allows dropping unused communities and therefore is less dependent on the number of communities $K$ hyperparameter. In their paper \citetitle{ComE+}, \citeauthor{ComE+} present a Bayesian approach to ComE as algorithm 45 of their publication's magazine. ComE+'s time complexity is $O(\abs{V}\gamma\ell + \abs{V} + T_1 \dot (T_2\abs{V}K + K + \abs{E} + \abs{V}\gamma\ell + \abs{V}K))$ as well, which is linear in time complexity to the graph size: $O(\abs{V} + \abs{E})$.\cite{ComE+}
 
 The function $ComE_{BGMM+VI}(G, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ is made to return the generated node embedding $\Phi$, context embedding $\Phi'$, community assignment $\Pi$, and community embedding $(\Psi,\Sigma)$.
 
@@ -154,7 +154,7 @@ In this section the small \citetitle{KarateClubDS} dataset will be used to visua
 
 Figure \ref{fig:karateclub/spring} shows the 34 nodes and 78 edges of the \citetitle{KarateClubDS} dataset plotted as a graph with the Python network package networkx and integrated spring layout.\cite{networkx} The spring layout simulates a fore-directed-representation of the network, by treating edges as springs pulling nodes together and treating nodes as repelling objects, sometimes called an anti-gravity force.\cite{networkx} Spring layout aims to preserve first-order proximity, while spreading out the graph.
 
-The node classification, plotted as node color, shown in figure \ref{fig:karateclub/spring} was obtained by running ComE with BGMM and VI with the hyper-parameters presented in table \ref{table:params_Karateclub}.
+The node classification, plotted as node color, shown in figure \ref{fig:karateclub/spring} was obtained by running ComE with BGMM and VI with the hyperparameters presented in table \ref{table:params_Karateclub}.
 
 As can be seen in figure \ref{fig:karateclub/spring}, the two communities in the \citetitle{KarateClubDS} dataset are correctly identified, in spite of the number of communities being initialized with $K=5$. Thanks to the Bayesian approach to community modeling and optimization through variational inference, three unused communities are dropped, which leaves the correct two communities present in \citetitle{KarateClubDS} dataset. The node classification obtained is similar to the node classification published in the \citeyear{ComE} original ComE paper by \citeauthor{ComE}.\cite{ComE}
 
@@ -209,7 +209,7 @@ The embedding algorithm used is ComE with BGMM+VI, based on ComE from the origin
 
 While \citeauthor{ComE} did publish a code reference on Github for ComE at \citeurl{ComE_GH}, \citeauthor{ComE+} did not release code with their introduction of ComE+.\cite{ComE+, ComE_GH} This thesis provides code for ComE BGMM+VI at \citeurl{ComE_BGMM_GH}, which is based on the original ComE codebase by \citeauthor{ComE}.\cite{ComE_BGMM_GH}
 
-ComE with BGMM and VI is run with the hyper-parameters listed in the following table \ref{table:params_Karateclub} on the training dataset:
+ComE with BGMM and VI is run with the hyperparameters listed in the following table \ref{table:params_Karateclub} on the training dataset:
 
 \begin{table}[H]
 	\centering
@@ -247,7 +247,7 @@ ComE with BGMM and VI is run with the hyper-parameters listed in the following t
 		\hline
 		weight\_concentration\_prior & $\Gamma$ & $10^{-5}$ \\
 	\end{tabular}
-	\caption{Hyper-Parameters used for the Karateclub dataset for generating friend suggestions. See table \ref{table:params_ComE} for descriptions of hyper-parameters.}
+	\caption{Hyperparameters used for the Karateclub dataset for generating friend suggestions. See table \ref{table:params_ComE} for descriptions of hyperparameters.}
 	\label{table:params_Karateclub}
 \end{table}
 

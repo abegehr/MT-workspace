@@ -97,9 +97,9 @@ After the node embedding initialization with DeepWalk and one round of community
 \subsection{Source Code}
 \citeauthor{ComE} released an implementation of ComE with the original ComE paper \citetitle{ComE}, on GitHub in the repository \citetitle{ComE_GH}\footnote{\citeurl{ComE_GH}}.\cite{ComE_GH} The ComE implementation \citetitle{ComE_GH} used Gaussian mixture models with expectation maximization for modeling and learning community embeddings.
 
-\subsection{Hyper-Parameters GMM}
+\subsection{Hyperparameters GMM}
 
-ComE requires multiple hyper-parameters to be set prior to computation. The following table lists important hyper-parameters, a description for each and the notation used in literature:
+ComE requires multiple hyperparameters to be set prior to computation. The following table lists important hyperparameters, a description for each and the notation used in literature:
 
 \begin{table}[H]
 	\centering
@@ -137,7 +137,7 @@ ComE requires multiple hyper-parameters to be set prior to computation. The foll
 		\hline
 		communities          & number of communities                                    & $K$      \\
 	\end{tabular}
-	\caption{Hyper-Parameters used by \citeauthor{ComE_GH}'s implementation of ComE.\cite{ComE_GH}}
+	\caption{Hyperparameters used by \citeauthor{ComE_GH}'s implementation of ComE.\cite{ComE_GH}}
 	\label{table:params_ComE}
 \end{table}
 
@@ -145,9 +145,9 @@ ComE requires multiple hyper-parameters to be set prior to computation. The foll
 \section{ComE with Bayesian Gaussian mixture models}
 \label{sec:ComE_BGMM}
 
-While Gaussian mixture models (GMM) and expectation maximization (EM) is a viable method for clustering, GMMs have some drawbacks. Namely, when initializing and  training a GMM with EM, the hyper-parameter number of communities $K$ needs to be known at initialization. If $K$ is poorly chosen with respect to the data, the GMM may not correctly represent the underlying data, and singularities may occur.
+While Gaussian mixture models (GMM) and expectation maximization (EM) is a viable method for clustering, GMMs have some drawbacks. Namely, when initializing and  training a GMM with EM, the hyperparameter number of communities $K$ needs to be known at initialization. If $K$ is poorly chosen with respect to the data, the GMM may not correctly represent the underlying data, and singularities may occur.
 
-Taking a Bayesian-approach to Gaussian mixture models, it is viable alternative to the standard, non-Bayesian Gaussian mixture model. Utilizing a Bayesian Gaussian mixture model with variational inference, it is possible for the model to drop unused Gaussian components, thereby reducing the number of communities $K$ through some tradeoff hyper-parameter, namely the weight concentration prior.
+Taking a Bayesian-approach to Gaussian mixture models, it is viable alternative to the standard, non-Bayesian Gaussian mixture model. Utilizing a Bayesian Gaussian mixture model with variational inference, it is possible for the model to drop unused Gaussian components, thereby reducing the number of communities $K$ through some tradeoff hyperparameter, namely the weight concentration prior.
 
 Bayesian Gaussian mixture models and variational inference has been explored in detail in previous work and the classic \citeyear{Bishop06} \citetitle{Bishop06} by \citeauthor{Bishop06} devotes a exemplary section to BGMM with VI.\cite{Bishop06} Further sources for the Bayesian-approach, especially in concordance with Gaussian mixture models, include the \citeyear{6653} paper \citetitle{6653} by \citeauthor{6653}, the \citeyear{Attias99varbayfra} paper \citetitle{Attias99varbayfra} by \citeauthor{Attias99varbayfra}, and the \citeyear{Blei05variationalinference} paper \citetitle{Blei05variationalinference} by \citeauthor{Blei05variationalinference}.\cite{6653, Attias99varbayfra, Blei05variationalinference}
 
@@ -216,13 +216,13 @@ In their \citeyear{ComE+} paper \citetitle{ComE+}, \citeauthor{ComE+} present an
 The implementation of ComE BGMM+VI in this paper, retains the optimization function of the original ComE.\cite{ComE_BGMM_GH}
 
 
-\subsection{Hyper-Parameters BGMM}
+\subsection{Hyperparameters BGMM}
 
 Switching from the original ComE's GMM to a Bayesian GMM, will require one additional parameter: the BGMM's weight concentration prior, or simply concentration.
 
 The BGMM's concentration is a trade-off parameter which directly influences the amount of components utilized for community embedding. A higher concentration parameter leads to more components active. A lower concentration parameter leads to less components active.
 
-ComE with BGMM and VI has the same hyper-parameters as ComE with GMM and EM and in addition also the following:
+ComE with BGMM and VI has the same hyperparameters as ComE with GMM and EM and in addition also the following:
 
 \begin{table}[H]
 	\centering
@@ -232,7 +232,7 @@ ComE with BGMM and VI has the same hyper-parameters as ComE with GMM and EM and 
 		\hline
 		weight\_concentration\_prior & Bayesian GMM's weight concentration prior & $\Gamma$ \\
 	\end{tabular}
-	\caption{Hyper-Parameter added to ComE for supporting a BGMM.\cite{ComE_BGMM_GH}}
+	\caption{Hyperparameter added to ComE for supporting a BGMM.\cite{ComE_BGMM_GH}}
 	\label{table:params_ComE_BGMM}
 \end{table}
 
@@ -243,7 +243,7 @@ Graph embeddings have gained traction in contemporary research, because of their
 
 The community embedding algorithm ComE by \citeauthor{ComE} models communities through a Gaussian mixture model and optimizes the node embeddings through first-, second-, and higher-order proximity.\cite{ComE} The ComE algorithm relies on the closed-loop relationship between node embedding, community detection, and community embedding.
 
-While Gaussian mixture models (GMM) with expectation maximization are able to capture communities when the hyper-parameter number of communities $K$ is set to a reasonable value at initialization, an unknown and badly chosen hyper-parameter $K$ can lead to unsatisfactory results, as GMMs fully rely on $K$ to determine the number of components. Taking a Bayesian approach to ComE and applying variational inference allows the algorithm to drop unused communities through the tradeoff parameter weight concentration prior. \citeauthor{ComE+} published a Bayesian ComE named ComE+.
+While Gaussian mixture models (GMM) with expectation maximization are able to capture communities when the hyperparameter number of communities $K$ is set to a reasonable value at initialization, an unknown and badly chosen hyperparameter $K$ can lead to unsatisfactory results, as GMMs fully rely on $K$ to determine the number of components. Taking a Bayesian approach to ComE and applying variational inference allows the algorithm to drop unused communities through the tradeoff parameter weight concentration prior. \citeauthor{ComE+} published a Bayesian ComE named ComE+.
 
 
 
