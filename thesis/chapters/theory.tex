@@ -1,7 +1,7 @@
 \chapter{Generating Social Recommendations}
 \label{ch:social_rec}
 
-In this chapter, the process for generating recommendations for social graphs is reviewed in detail. The chosen use-case is friend suggestions, corresponding to the social graph data model in section \ref{sec:rec_dm}. For evaluation top-$N$ with the performance metric hit-rate is used, due to the real-life application of top-$N$ and hit-rate in comparison to standard link prediction evaluation, as described in section \ref{sec:rec_eval}.
+In this chapter, the process of generating recommendations for social graphs is reviewed in detail. The chosen use-case is friend suggestions, corresponding to the social graph data model in section \ref{sec:rec_dm}. For evaluation, top-$N$ recommendation with the evaluation metric hit-rate is used, due to the real-life application of top-$N$ and hit-rate in comparison to link prediction evaluation, as described in section \ref{sec:rec_eval}.
 
 To outline the process of computing a graph embedding and generating recommendations based on the computed node and community embeddings and to visualize the advantages and disadvantages of the proposed recommender system, the small karate club dataset, as introduced in section \ref{sec:karate_club}, is used.
 
@@ -26,7 +26,7 @@ Node embeddings are computed with ComE based on the first-, second-, and higher-
 
 The three correspondencies of user nodes' first-, second-, and higher-order proximity to a user's network of friends, clearly align the embedding goal of ComE with a correspondence measure between users.
 
-As described in chapter \ref{ch:motivation}, visually underlined in chapter \ref{ch:come_visual}, and quantitatively evaluated in chapter \ref{ch:come_eval}, utilizing a Bayesian Gaussian mixture model with variational inference (BGMM+VI) can be advantageous over the standard Gaussian mixture model with expectation-maximization (GMM+EM) for ComE's community embeddings, especially when the number of communities $K$ is unknown. ComE utilizes the hyperparameter of number of communities $K$ for optimizing higher-proximity through community embedding. Since the number of communities in friendship graphs can be assumed unknown, the variant of ComE which takes a Bayesian approach to community embeddings as described in \ref{ch:motivation} will be utilized.
+As described in chapter \ref{ch:motivation}, visually underlined in chapter \ref{ch:come_visual}, and quantitatively evaluated in chapter \ref{ch:come_eval}, a Bayesian Gaussian mixture model with variational inference (BGMM+VI) can be advantageous over the standard Gaussian mixture model with expectation-maximization (GMM+EM) for ComE's community embeddings, especially when the number of communities $K$ is unknown. ComE utilizes the hyperparameter of the number of communities $K$ for optimizing higher-proximity through community embedding. Since the number of communities in friendship graphs can be assumed unknown, the variant of ComE which takes a Bayesian approach to community embeddings as described in \ref{ch:motivation} will be utilized.
 
 The simple social data model with only users as nodes and friendships as edges, allows defining distance in node embedding as a measure of friendship, or friendship possibility, between user nodes. Employing ComE with a Bayesian Gaussian mixture model and variational inference for community embedding allows optimizing of higher-order proximity even with incomplete knowledge of the number of communities $K$.
 
@@ -94,7 +94,7 @@ According to the analysis in the list above, the total time complexity of algori
 		\Ensure{Top-$N$ recommendations for all nodes $R$.}
 		% run ComE BGMM+VI
 		\State $\Phi, \Phi', \Pi, (\Psi,\Sigma) \leftarrow ComE_{BGMM+VI}(G, K, \gamma, \ell, \zeta, D, m, \alpha, \beta)$ \Comment{Run ComE BGMM+VI.}
-		%  generate set of nodes for each community
+		%  generate a set of nodes for each community
 		\For{$v \in V$} \Comment{Generate nodes sets $C_k$ per community $k$.}
 		\State $k \leftarrow \pi_v$
 		\State $C_k \leftarrow C_k \cup \{v\}$
@@ -203,7 +203,7 @@ In this section, the first node and community embeddings and node classification
 \subsubsection{Embedding}
 \label{sec:srec_visual_rec_come}
 
-Node and community embeddings are computed by ComE with Bayesian Gaussian mixture model and variational inference (ComE BGMM+VI). The theory of ComE BGMM+VI is described in greater detail in section \ref{sec:ComE_BGMM}.
+Node and community embeddings and community assignments are computed by ComE with a Bayesian Gaussian mixture model and variational inference (ComE BGMM+VI). The theory of ComE BGMM+VI is described in greater detail in section \ref{sec:ComE_BGMM}.
 
 The embedding algorithm used is ComE with BGMM+VI, based on ComE from the original \citeyear{ComE} paper \citetitle{ComE} by \citeauthor{ComE} and similar to the infinite communities, Bayesian approach introduced with ComE+ in the \citeyear{ComE+} paper \citetitle{ComE+} by \citeauthor{ComE+}.\cite{ComE, ComE+}
 
@@ -269,19 +269,19 @@ The resulting node and community embeddings are visualized as a graph with class
 	\end{subfigure}%
 	%
 	\caption{\citetitle{KarateClubDS} training dataset (a) spring layout graph and (b) node and community embedding and node classification.}
-	\label{fig:karateclub/train_embedding}
+	\label{fig:karateclub_train-embedding}
 \end{figure}
 
-Figure \ref{fig:karateclub/train_embedding} shows the embedding generated from \citetitle{KarateClubDS} testing dataset. Although the three testing edges have been removed, the overall graph structure remains and the two communities are still correctly identified by ComE with Bayesian Gaussian mixture model and variational inference, even though the number of communities is initialized with $K=5$.
+Figure \ref{fig:karateclub_train-embedding} shows the embedding generated from \citetitle{KarateClubDS} testing dataset. Although the three testing edges have been removed, the overall graph structure remains and the two communities are still correctly identified by ComE with Bayesian Gaussian mixture model and variational inference, even though the number of communities is initialized with $K=5$.
 
-Comparing figure \ref{fig:karateclub_spring} with figure \ref{fig:karateclub/train_embedding}, it is visible, that the three testing edges as referenced in section \ref{sec:srec_visual_split} are removed from the training dataset.
+Comparing figure \ref{fig:karateclub_spring} with figure \ref{fig:karateclub_train-embedding}, it is visible, that the three testing edges as referenced in section \ref{sec:srec_visual_split} are removed from the training dataset.
 
 \subsubsection{Computing Friend Suggestions}
 \label{sec:srec_visual_rec_fs}
 
 Now that embeddings are generated, top-$N$ friend suggestion recommendations are generated from the training node and community embeddings for testing.
 
-For each testing user, a ranked list of other users, who do not yet have a friendship edge to the original user and are in the same community, is generated. A test user's friend suggestion list is ordered in ascending order by euclidean distance between the user's node's embeddings.
+For each testing user, a ranked list of other users, who do not yet have a friendship edge to the original user and are in the same community, is generated. A test user's friend suggestion list is ordered in ascending order by the  euclidean distance between the user's node's embeddings.
 
 \begin{table}[H]
 	\centering
@@ -338,7 +338,7 @@ For each testing user, a ranked list of other users, who do not yet have a frien
 
 We can see that the testing user's removed edges make it to the lists successfully; therefore, the removed friends are in the same community as the test users and positive recommendations can be made.
 
-From these ranked lists of users in the same community that are not yet friends, the top-$N$ users, by embedding distance, are chosen to be presented to the testing user as friend suggestion.
+From these ranked lists of users in the same community that are not yet friends, the top-$N$ users, by embedding distance, are chosen to be presented to the testing user as a friend suggestion.
 
 \subsection{Evaluating Recommendations}
 \label{sec:srec_visual_eval}
@@ -369,7 +369,7 @@ The theory of generating friend suggestions with ComE is presented in this chapt
 	\item Determine the top-$N$ recommendations for each user $v \in V$ by iterating over all of user $v$'s non-friends (algorithm \ref{alg:friend_sug}) or all of user $v$'s non-friends in the same community (algorithm \ref{alg:friend_sug_com}). The time complexity is $O(\abs{V}^2N)$ or $O(\frac{\abs{V}^2}{K}N)$ respectivelly, because for each user $v$, all other users or all other users in the same community are considered.
 \end{enumerate}
 
-Algorithm \ref{alg:friend_sug} considers all users as possible friend suggestions, while algorithm \ref{alg:friend_sug_com} considers only users in the same community as possible friend suggestions. Through this reduction in possible friend suggestions, algorithm \ref{alg:friend_sug_com} is a factor of $K$ faster than algorithm \ref{alg:friend_sug} in the quadratic step of generating friend suggestions.
+Algorithm \ref{alg:friend_sug} considers all users as possible friend suggestions, while algorithm \ref{alg:friend_sug_com} considers only users in the same community as possible suggestions. Through this reduction in possible suggestions, algorithm \ref{alg:friend_sug_com} is a factor of $K$ faster than algorithm \ref{alg:friend_sug} in the quadratic step of generating friend suggestions.
 
 The runtimes are as follows for algorithm \ref{alg:friend_sug} and \ref{alg:friend_sug_com} and for considering $K$ as constant with respect to the graph $G = (V, E)$ or not. The number of friend suggestions $N$ is considered constant with respect to the graph $G = (V, E)$.
 
