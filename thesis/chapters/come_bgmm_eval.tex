@@ -152,10 +152,10 @@ Figure \ref{fig:dblp_conductance} shows the conductance obtained from communitie
 	\begin{tikzpicture}
 		\pgfplotstableread[row sep=\\,col sep=&]{
 		    K	& GMM					& BGMM					\\
-		    2	& 0.03589380074751901	& 0.01865322875604503	\\
-		    5	& 0.010940658817933166	& 0.01089402013025459	\\
-		    10	& 0.07347931873479319	& 0.1					\\
-		    20	& 0.10360797788899678	& 0.058978995687856445	\\
+		    2	& 0.03589380074751901	& 0.026228756671796718	\\
+		    5	& 0.010940658817933166	& 0.010057981303987693	\\
+		    10	& 0.07347931873479319	& 0.0462768746722601		\\
+		    20	& 0.10360797788899678	& 0.07807005204670137	\\
 	    }\mydata
 	    
 		\begin{axis}[
@@ -199,10 +199,10 @@ Figure \ref{fig:dblp_nmi} shows the NMIs obtained from communities generated wit
 	\begin{tikzpicture}
 		\pgfplotstableread[row sep=\\,col sep=&]{
 		    K	& GMM					& BGMM					\\
-		    2	& 0.42676536769046264	& 0.47751877975565993	\\
-		    5	& 0.6362632943859701		& 0.6999324720301349		\\
-		    10	& 0.4983895793604809		& 0.5150929813021422		\\
-		    20	& 0.30552653684377823	& 0.30229148460475425	\\
+		    2	& 0.42676536769046264	& 0.44116900858585945	\\
+		    5	& 0.6362632943859701		& 0.6498711817255415		\\
+		    10	& 0.4983895793604809		& 0.5145889049755021		\\
+		    20	& 0.30552653684377823	& 0.31958800184803393	\\
 	    }\mydata
 	    
 		\begin{axis}[
@@ -247,11 +247,11 @@ First, embeddings are generated from the whole graph. Then, node classification 
 		\empty & \#(communities) $K$ & 2 & 5 & 10 & 20 \\
 		\hline
 		\hline
-		\multirow{2}{*}{Micro-F1 (\%)}	& ComE BGMM+VI	& 92.65	& \textbf{92.42}	& 93.18	& 92.12	\\
-										& ComE			& \textbf{92.80}	& 92.27	& \textbf{93.25}	& \textbf{92.42}	\\
+		\multirow{2}{*}{Micro-F1 (\%)}	& ComE BGMM+VI	& \textbf{93.03}	& 91.96	& 92.72	& 92.42	\\
+										& ComE			& 92.80	& \textbf{92.27}	& \textbf{93.25}	& 92.42	\\
 		\hline
-		\multirow{2}{*}{Macro-F1 (\%)}	& ComE BGMM+VI	& 92.60	& \textbf{92.25}	& 92.91	& 91.75	\\
-										& ComE			& \textbf{92.80}	& 92.09	& \textbf{92.99}	& \textbf{92.13}	\\
+		\multirow{2}{*}{Macro-F1 (\%)}	& ComE BGMM+VI	& \textbf{93.03}	& 91.81	& 92.43	& 92.09	\\
+										& ComE			& 92.80	& \textbf{92.09}	& \textbf{92.99}	& \textbf{92.13}	\\
 		\hline
 	\end{tabular}
 	\caption{Achieved Micro- and Macro-F1 on the DBLP dataset. Higher F1 values are better.}
