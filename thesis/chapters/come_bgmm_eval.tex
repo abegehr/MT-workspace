@@ -64,7 +64,7 @@ For the task \textit{node classification}, the resulting node embeddings are spl
 
 The aim of this quantitative evaluation is comparing ComE BGMM+VI to the original ComE on the tasks community detection and node classification. The hypothesized advantage of using ComE BGMM+VI instead of standard ComE, when the number of communities $K$ is unknown, will be quantitatively evaluated.
 
-To achieve comparable results, ComE BGMM+VI and the original ComE are evaluated on the same tasks, with the same hyperparameters, where applicable, and by varying the number of communities hyperparameter $K$. The same hyperparameters are used as in the original ComE paper by \citeauthor{ComE}, if not stated otherwise.\cite{ComE}
+To achieve comparable results, ComE BGMM+VI and the original ComE are evaluated on the same tasks, with the same hyperparameters, and by varying the number of communities hyperparameter $K$. The same hyperparameters are used as in the original ComE paper by \citeauthor{ComE}, if not stated otherwise.\cite{ComE}
 
 
 \subsection{Hyperparameters}
@@ -75,46 +75,50 @@ For comparability, the same hyperparameters are used for ComE GMM+EM and for the
 \begin{table}[H]
 	\centering
 	\begin{tabular}{ l | c | r }
-		parameter                    & notation & value     \\
+		parameter                    & notation & value      \\
 		\hline
 		\hline
-		number\_walks                & $\gamma$ & $10$      \\
+		number\_walks                & $\gamma$ & $10$       \\
 		\hline
-		walk\_length                 & $\ell$   & $80$      \\
+		walk\_length                 & $\ell$   & $80$       \\
 		\hline
-		representation\_size         & $D$      & $128$     \\
+		representation\_size         & $D$      & $[128, 2]$ \\
 		\hline
-		num\_workers                 & \empty   & $10$      \\
+		num\_workers                 & \empty   & $10$       \\
 		\hline
-		num\_iter                    & \empty   & $3$       \\
+		num\_iter                    & \empty   & $3$        \\
 		\hline
-		com\_n\_init                 & \empty   & $10$      \\
+		com\_n\_init                 & \empty   & $10$       \\
 		\hline
-		reg\_covar                   & \empty   & $0.00001$ \\
+		reg\_covar                   & \empty   & $0.00001$  \\
 		\hline
-		batch\_size                  & \empty   & $50$      \\
+		batch\_size                  & \empty   & $50$       \\
 		\hline
-		window\_size                 & $\zeta$  & $10$      \\
+		window\_size                 & $\zeta$  & $10$       \\
 		\hline
-		negative                     & $m$      & $5$       \\
+		negative                     & $m$      & $5$        \\
 		\hline
-		lr                           & \empty   & $0.025$   \\
+		lr                           & \empty   & $0.025$    \\
 		\hline
-		alpha                        & $\alpha$ & $0.1$     \\
+		alpha                        & $\alpha$ & $0.1$      \\
 		\hline
-		beta                         & $\beta$  & $0.1$     \\
+		beta                         & $\beta$  & $0.1$      \\
 		\hline
-		down\_sampling               & \empty   & $0.0$     \\
+		down\_sampling               & \empty   & $0.0$      \\
 		\hline
-		true communities             & $K^*$    & $5$       \\
+		true communities             & $K^*$    & $5$        \\
 		\hline
-		weight\_concentration\_prior & $\Gamma$ & $10^{-5}$ \\
+		weight\_concentration\_prior & $\Gamma$ & $10^{-5}$  \\
 	\end{tabular}
 	\caption{Hyperparameters used for the DBLP dataset.}
 	\label{table:params_DBLP}
 \end{table}
 
-See table \ref{table:params_ComE} for a descriptions of the hyperparameters. Notice, that the true number of communities is denoted as $K^*$. The actually used hyperparameter number of communities $K$ is varied as described in section \ref{sec:eval_DBLP_K}.
+See table \ref{table:params_ComE} for a descriptions of the hyperparameters.
+
+Notice, that the true number of communities is denoted as $K^*$. The actually used hyperparameter number of communities $K$ is varied as described in section \ref{sec:eval_DBLP_K}.
+
+In addition to varying the hyper-parameter number of communities $K$, the dimensionality of the representation (representation\_size) is varied. The tasks are evaluated for 2-dimensional and 128-dimensional embeddings to determine the effect of embedding size on the quality of results.
 
 \subsection{Number of Communities}
 \label{sec:eval_DBLP_K}
