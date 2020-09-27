@@ -3,9 +3,9 @@
 
 In their original \citeyear{ComE} paper \citetitle{ComE}, \citeauthor{ComE} identify three evaluation tasks for experimentation: graph visualization, community detection and node classification.\cite{ComE}
 
-In this chapter community embeddings based on a standard Gaussian mixture model with expectation maximization (GMM+EM) and community embeddings based on a Bayesian Gaussian mixture model with variational inference (BGMM+VI) are compared visually.
+In this chapter community embeddings based on a standard Gaussian mixture model with expectation-maximization (GMM+EM) and community embeddings based on a Bayesian Gaussian mixture model with variational inference (BGMM+VI) are compared visually.
 
-Two-dimensional visualizations are computed on a small graph-dataset using multiple values for the hyper-parameter number of communities $K$ to show the advantage of BGMM+VI over GMM+EM under specific conditions.
+Two-dimensional visualizations are computed on a small graph-dataset using multiple values for the hyperparameter number of communities $K$ to show the advantage of BGMM+VI over GMM+EM under specific conditions.
 
 \section{Karate Club Dataset}
 \label{sec:karate_club}
@@ -16,16 +16,16 @@ The data was collected from a university karate club by \citeauthor{Zachary1977A
 
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.6\textwidth]{images/karateclub/circular_relationship_graph.png}
-    \caption{Karate Club circular relationship graph \cite{KarateClubDS}}
-    \label{fig:karateclub/circular_relationship_graph}
+	\centering
+	\includegraphics[width=0.6\textwidth]{images/karateclub/circular_relationship_graph.png}
+	\caption{Karate Club circular relationship graph \cite{KarateClubDS}}
+	\label{fig:karateclub/circular_relationship_graph}
 \end{figure}
 
 
 \section{Application}
 
-ComE with community embeddings based on a Gaussian mixture model (GMM) is the original version of ComE as introduced by \citeauthor{ComE} in their \citeyear{ComE} paper \citetitle{ComE}.\cite{ComE} 
+ComE with community embeddings based on a Gaussian mixture model (GMM) is the original version of ComE as introduced by \citeauthor{ComE} in their \citeyear{ComE} paper \citetitle{ComE}.\cite{ComE}
 
 
 \subsection{ComE with GMM}
@@ -39,115 +39,115 @@ As described in section \ref{sec:ComE_BGMM}, using standard GMM introduces the m
 The original ComE source-code by \citetitle{ComE_GH} was forked and altered to utilize a BGMM for the community embedding and community detection steps. The BGMM implementation of ComE is available in the GitHub repository \citetitle{ComE_BGMM_GH} at \citeurl{ComE_BGMM_GH}.\cite{ComE_BGMM_GH}
 
 
-\section{Hyper-Parameters}
+\section{Hyperparameters}
 
-The following hyper-parameters were used for computing both ComE with GMM and BGMM results:
+The following hyperparameters were used for computing both ComE with GMM and BGMM results:
 
 \begin{table}[H]
 	\centering
-	\begin{tabular}{ l | c | r } 
-		 parameter & notation & value \\
-		 \hline
-		 \hline
-		 number\_walks & $\gamma$ & $10$ \\
-		 \hline
-		 walk\_length & $\ell$ & $80$ \\
-		 \hline
-		 representation\_size & $D$ & $2$ \\
-		 \hline
-		 num\_workers & \empty & $10$ \\
-		 \hline
-		 num\_iter & \empty & $1$ \\
-		 \hline
-		 reg\_covar & \empty & $0.00001$ \\
-		 \hline
-		 batch\_size & \empty & $50$ \\
-		 \hline
-		 window\_size & $\zeta$ & $10$ \\
-		 \hline
-		 negative & $m$ & $5$ \\
-		 \hline
-		 lr & \empty & $0.025$ \\
-		 \hline
-		 alpha & $\alpha$ & $0.1$ \\
-		 \hline
-		 beta & $\beta$ & $0.1$ \\
-		 \hline
-		 down\_sampling & \empty & $0.0$ \\
-		 \hline
-		 communities & $K$ & $[2,3,4,15]$ \\
-		 \hline
-		 weight\_concentration\_prior & $\Gamma$ & $10^{-5}$ \\
-		 
+	\begin{tabular}{ l | c | r }
+		parameter                    & notation & value        \\
+		\hline
+		\hline
+		number\_walks                & $\gamma$ & $10$         \\
+		\hline
+		walk\_length                 & $\ell$   & $80$         \\
+		\hline
+		representation\_size         & $D$      & $2$          \\
+		\hline
+		num\_workers                 & \empty   & $10$         \\
+		\hline
+		num\_iter                    & \empty   & $1$          \\
+		\hline
+		reg\_covar                   & \empty   & $0.00001$    \\
+		\hline
+		batch\_size                  & \empty   & $50$         \\
+		\hline
+		window\_size                 & $\zeta$  & $10$         \\
+		\hline
+		negative                     & $m$      & $5$          \\
+		\hline
+		lr                           & \empty   & $0.025$      \\
+		\hline
+		alpha                        & $\alpha$ & $0.1$        \\
+		\hline
+		beta                         & $\beta$  & $0.1$        \\
+		\hline
+		down\_sampling               & \empty   & $0.0$        \\
+		\hline
+		communities                  & $K$      & $[2,3,4,15]$ \\
+		\hline
+		weight\_concentration\_prior & $\Gamma$ & $10^{-5}$    \\
 	\end{tabular}
-	\caption{Hyper-Parameters used for the Karateclub dataset. See table \ref{table:params_ComE} for descriptions of hyper-parameters.}
+	\caption{Hyperparameters used for the Karateclub dataset. See table \ref{table:params_ComE} for descriptions of hyperparameters.}
 	\label{table:params_KCvisual}
 \end{table}
 
-As stated in section \ref{subsec:BGMM_advantages}, ComE with BGMM requires one additional hyper-parameter, the $weight\_concentration\_prior$, which determines the Dirichlet concentration of each BGMM component to drop unused components. The following hyper-parameter is applied only for ComE with BGMM:
+As stated in section \ref{subsec:BGMM_advantages}, ComE with BGMM requires one additional hyperparameter, the weight concentration prior, which determines the Dirichlet concentration of each BGMM component to drop unused components. The following hyperparameter is applied only for ComE with BGMM:
 
 $$weight\_concentration\_prior = 10^{-5}$$
 
-In addition to the hyper-parameters listed above, the number of communities $K$ needs to be defined as a hyper-parameter. To compare results, multiple values for $K \in [2,3,4,15]$ will be tested and compared in section \ref{sec:results_results}.
+In addition to the hyperparameters listed above, the number of communities $K$ needs to be defined as a hyperparameter. To compare results, multiple values for $K \in [2,3,4,15]$ will be tested and compared in section \ref{sec:come_visual_results}.
 
 \section{Results}
+\label{sec:come_visual_results}
 
 For each $K \in [2,3,4,15]$ embeddings based on ComE with GMM and ComE with BGMM are computed. Each combination of a $K$ and choice of a mixture model for community detection and embedding, three charts are obtained:
 
 \begin{enumerate}
-  \item Graph: nodes positioned using the Fruchterman-Reingold force-directed (spring) algorithm and colored by community assignment.
-  \item Embeddings: obtained node and community embeddings. Ellipses represent communities and the underlying Gaussian component. Points colored by the community assignment represent node embeddings.
-  \item Weights: bar chart of weight for each community.
+	\item Graph: nodes positioned using the Fruchterman-Reingold force-directed (spring) algorithm and colored by community assignment.
+	\item Embeddings: obtained node and community embeddings. Ellipses represent communities and the underlying Gaussian component. Points colored by the community assignment represent node embeddings.
+	\item Weights: bar chart of weight for each community.
 \end{enumerate}
 
 \newcommand{\visresults}[2]{
-\begin{figure}[H]
-    \centering
-    \begin{subfigure}{.3\textwidth}
-        \centering
-        \includegraphics[width=1\linewidth]{images/results/#1/graph_#2.png}
-        \caption{Graph}
-    \end{subfigure}%
-    %
-    \begin{subfigure}{.3\textwidth}
-        \centering
-        \includegraphics[width=1\linewidth]{images/results/#1/embeddings_#2.png}
-        \caption{Embeddings}
-    \end{subfigure}%
-    %
-    \begin{subfigure}{.3\textwidth}
-        \centering
-        \includegraphics[width=1\linewidth]{images/results/#1/weights_#2.png}
-        \caption{Weights}
-    \end{subfigure}%
-    %
-    \caption{ComE with #1, $K=#2$}
-    \label{fig:results/#1/#2}
-\end{figure}
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}{.3\textwidth}
+			\centering
+			\includegraphics[width=1\linewidth]{images/results/#1/graph_#2.png}
+			\caption{Graph}
+		\end{subfigure}%
+		%
+		\begin{subfigure}{.3\textwidth}
+			\centering
+			\includegraphics[width=1\linewidth]{images/results/#1/embeddings_#2.png}
+			\caption{Embeddings}
+		\end{subfigure}%
+		%
+		\begin{subfigure}{.3\textwidth}
+			\centering
+			\includegraphics[width=1\linewidth]{images/results/#1/weights_#2.png}
+			\caption{Weights}
+		\end{subfigure}%
+		%
+		\caption{ComE with #1, $K=#2$}
+		\label{fig:results/#1/#2}
+	\end{figure}
 }
 
-\subsection{$K=2$}
+\subsection{K=2}
 
 \visresults{GMM}{2}
 \visresults{BGMM}{2}
 
 The intended number of communities is two. Setting $K=2$ leads to similar results for both using a GMM and a BGMM for community detection and embedding. Although the labels are inverted, and the separation between both community assignments is slightly different, the overall community assignment and structure are similar.
 
-\subsection{$K=3$}
+\subsection{K=3}
 
 \visresults{GMM}{3}
 \visresults{BGMM}{3}
 
 Choosing $K=3$ leads to worse results when using a GMM in comparison to the BGMM. The GMM utilizes the three components, while the BGMM drops the unnecessary third component and utilizes only the two necessary components.
 
-\subsection{$K=4$}
+\subsection{K=4}
 
 \visresults{GMM}{4}
 \visresults{BGMM}{4}
 
 With $K=4$, the quality of embeddings based on the GMM further declines. The GMM utilizes all four communities. The result obtained by the BGMM also declines. The BGMM utilizes three communities.
 
-\subsection{$K=15$}
+\subsection{K=15}
 
 \visresults{GMM}{15}
 \visresults{BGMM}{15}
@@ -157,9 +157,9 @@ Providing $K=15$ at initialization further underlines the potential advantage of
 
 \section{Summary}
 
-As hypothesized in the previous chapter, chapter \ref{ch:motivation}, the community embedding algorithm ComE underperforms when the hyper-parameter number of communities $K$ is unknown. A Bayesian approach with variational inference similar to ComE+ is proposed to use the tradeoff parameter weight concentration prior to drop unused communities if $K$ is chosen too high.
+As hypothesized in the previous chapter, chapter \ref{ch:motivation}, the community embedding algorithm ComE underperforms when the hyperparameter number of communities $K$ is unknown. A Bayesian approach with variational inference similar to ComE+ is proposed to use the tradeoff parameter weight concentration prior to drop unused communities if $K$ is chosen too high.
 
-The small Karate Club dataset, consisting only of 34 nodes, is used to test the hypothesis through a visual comparison experiment. The Karate Club graph is embedded into two-dimensional euclidean space with ComE and ComE BGMM+VI for multiple values for the hyper-parameter number of communities $K = [2, 3, 4, 15]$. The hypothesized advantage of BGMM over GMM for unknown numbers of communities $K$ when embedding with ComE becomes clear. Even with $K=15$, ComE BGMM+VI identifies the $2$ communities, while the non-Bayesian ComE utilizes all $15$ communities.
+The small Karate Club dataset, consisting only of 34 nodes, is used to test the hypothesis through a visual comparison experiment. The Karate Club graph is embedded into two-dimensional Euclidean space with ComE and ComE BGMM+VI for multiple values for the hyperparameter number of communities $K = [2, 3, 4, 15]$. The hypothesized advantage of BGMM over GMM for unknown numbers of communities $K$ when embedding with ComE becomes clear. Even with $K=15$, ComE BGMM+VI identifies the $2$ communities, while the non-Bayesian ComE utilizes all $15$ communities.
 
 
 
