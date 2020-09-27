@@ -55,7 +55,7 @@ The simple consumption-based data model can be extended by weighting the relatio
 	\label{fig:rec_dm2}
 \end{figure}
 
-The data model extended by ratings, depicted in figure \ref{fig:rec_dm2} can used for example for movie streaming services and e-commerce shops. Ratings are often times necessary to make useful recommendations. For example, it is not solely important, if a user watched a movie, but also if the user liked or disliked the movie.
+The data model extended by ratings, depicted in figure \ref{fig:rec_dm2} can be used for example for movie streaming services and e-commerce shops. Ratings are oftentimes necessary to make useful recommendations. For example, it is not solely important, if a user watched a movie, but also if the user liked or disliked the movie.
 
 \subsubsection{Social}
 \label{sec:social_dm}
@@ -69,7 +69,7 @@ Next to consumption and rating data models supporting recommendations, there is 
 		\path [arrow] (user) edge[loop right] node[right]{related} (user);
 	\end{tikzpicture}
 	\caption{Social data model supporting recommendations}
-	\label{fig:rec_dm2}
+	\label{fig:rec_dm3}
 \end{figure}
 
 The social data model is often sufficient for describing the special recommendations use-case of friend suggestions.
@@ -85,10 +85,10 @@ The social data model for recommendations can, just as the consumption data mode
 		\path [arrow] (user) edge[loop right] node[right]{rating} node[left]{$\star\star\star$} (user);
 	\end{tikzpicture}
 	\caption{Social data model supporting recommendations}
-	\label{fig:rec_dm2}
+	\label{fig:rec_dm4}
 \end{figure}
 
-In social networks the social data model is mostly sufficient for friend suggestion recommendations since the edge between users signifies a positive connection and is not rated in the popular social networks. Nevertheless, the rated social data model can be applicable in use-cases like online dating, where users often like and dislike or quantitatively rate other users or, for example, social scoring applications, where customers rate employees on their performance.
+In social networks, the social data model is mostly sufficient for friend suggestion recommendations since the edge between users signifies a positive connection and is not rated in the popular social networks. Nevertheless, the rated social data model can be applicable in use-cases like online dating, where users often like and dislike or quantitatively rate other users or, for example, social scoring applications, where customers rate employees on their performance.
 
 \subsubsection{Attributes}
 
