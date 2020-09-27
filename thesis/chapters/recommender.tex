@@ -1,7 +1,7 @@
 \chapter{Recommender Systems}
 \label{ch:recommender}
 
-Recommender Systems are eagerly researched in academia and widely deployed in real-world business applications. Most contemporary technology companies heavily rely on recommender systems to drive usage of their services and consumption of their content. Users, in turn, rely on recommender systems to find what they want and need and save searching time. It is clear that state-of-the-art recommender systems provide the competitive advantage desperately needed by online services. Companies using recommender systems range from Youtube, over Amazon, to Netflix, and countless more.\cite{Rocca19}
+Recommender Systems are eagerly researched in academia and widely deployed in real-world business applications. Most contemporary technology companies heavily rely on recommender systems to drive usage of their services and consumption of their content. Users, in turn, rely on recommender systems to find what they want and need and save searching time. It is clear that state-of-the-art recommender systems provide a competitive advantage desperately needed by online services. Companies using recommender systems range from Youtube, over Amazon, to Netflix, and countless more.\cite{Rocca19}
 
 The purpose of this chapter is to outline the need and use-cases of recommender systems, provide an overview of recommendation strategies, and examine recommender systems evaluation approaches.
 
@@ -12,7 +12,7 @@ Evaluation of recommender systems is done through standard link prediction evalu
 
 \section{Theory}
 
-The purpose of a recommender system is to suggest relevant items to users.\cite{Rocca19} Relevancy or non-relevancy of items is determined by the consumption or non-consumption behavior of users respective to the recommended item.
+The main purpose of a recommender system is to suggest relevant content to users.\cite{Rocca19} Relevancy or non-relevancy of items is determined by the consumption or non-consumption behavior of users respective to the recommended item.
 
 This section introduces the theory of recommender systems by defining the required data models and applicable recommendation techniques.
 
@@ -96,7 +96,7 @@ In addition to the four data models described above, users and nodes more often 
 
 User attributes, which can be valuable for recommender systems include among others: age, sex, job status, and relationship status.
 
-Item attributes valuable for recommender systems are domain-specific. Fort example, regarding movie recommendations, attributes of interest include the movie title, actors, genre, release date, average rating.
+Item attributes valuable for recommender systems are domain-specific. For example, regarding movie recommendations, attributes of interest include the title, actors, genre, release date, average rating.
 
 Utilizing user and item attributes in recommendation computation is denoted as a content-based recommendation method. Content-based methods are further described in section \ref{sec:rec_content}.
 
@@ -171,7 +171,7 @@ The evaluation results in a new similarity edge between Users A and B, which can
 	\label{fig:rec_cf2}
 \end{figure}
 
-Now that the similarity between users is determined and can be utilized by the recommender system for computing recommendations for users to consume items, the tastes of similar users can be used to recommend consumption of items to other users.
+Now that the similarity between users is determined and can be utilized by the recommender system for computing recommendations for users to consume items, the tastes of similar users can be used to recommend the consumption of items to other users.
 
 User A has similar tastes to user B. from the items consumed by user B, one is not consumed by user A: coke. The recommender system will recommend user A to consume coke.
 
@@ -400,7 +400,7 @@ Once the model is fully trained, connections are predicted for node pairs mentio
 \subsection{Top-N and Hit-Rate}
 \label{sec:topn_hitrate}
 
-The top-$N$ recommendations with hit-rate approach to evaluating recommendation systems offers a more realistic alternative to standard link prediction evaluation. A top-$N$ list is a list of $N$ items to be recommended for a specific user. To evaluate recommender systems with the top-$N$ and hit-rate approach, first, the dataset is split into train and test data. The test data is chosen more sparsely than for link prediction evaluation. For each user, only one or a low number of already consumed or rated items or friends are chosen for the test dataset. Then the model is trained on the training data.
+The top-$N$ recommendations with a hit-rate approach to evaluating recommendation systems offers a more realistic alternative to standard link prediction evaluation. A top-$N$ list is a list of $N$ items to be recommended for a specific user. To evaluate recommender systems with the top-$N$ and hit-rate approach, first, the dataset is split into train and test data. The test data is chosen more sparsely than for link prediction evaluation. For each user, only one or a low number of already consumed or rated items or friends are chosen for the test dataset. Then the model is trained on the training data.
 
 Once the model is trained, a list of top-$N$ recommendations is generated for each testing user. If the item corresponding to the user is in the user's top-$N$ list, a hit is counted, otherwise, a miss is counted. The hit-rate is defined as the quotient of hits overall test-users.
 
@@ -412,17 +412,17 @@ Utilizing the top-$N$ approach with hit-rate to evaluating recommender systems i
 Four main graph data models for recommender systems are differentiated:
 
 \begin{enumerate}
-	\item Consumption: User consumes an item.
-	\item Rated Consumption: User consumes an item. User rates item.
-	\item Social: User relates to another user.
-	\item Rated Social: User relates to another user. User rates user.
+	\item Consumption: A user consumes an item.
+	\item Rated Consumption: A user consumes an item. The user rates the item.
+	\item Social: A user relates to another user.
+	\item Rated Social: A user relates to another user. The user rates the other user.
 \end{enumerate}
 
 The most prominent and widely researched concept of recommender systems collaborative filtering (CF) is based on the assumption that users like items similar to other items they like and items that are liked by other users with similar tastes.\cite{Grover17} Content-based recommendation methods use attributes on the entities user and item for determining a recommendation. Collaborative filtering and content-based methods can be used with demographic filtering and knowledge-based filtering in different combinations to create hybrid systems combining the advantages of each method into one superior method.\cite{Amatriain2013BigP}
 
 Many contemporary online services like Netflix, Amazon, YouTube, and Facebook heavily rely on recommendation systems to drive user engagement on their platforms. In section \ref{sec:rec_use}, recommender system use-cases are explored in detail.
 
-Properly evaluating recommendations is essential when experimenting with recommender systems. While standard link prediction can be used to evaluate recommendations, an approach mimicking the real-world interaction of users with recommender systems should be deployed. The preferred approach is to evaluate top-$N$ recommendations with the hit-rate as evaluation metric. Top-$N$ recommendations are a ranked list on the $N$ best recommendations in descending order for a specific user. In combination with the leave-one-out strategy for generating testing datasets, the hit-rate evaluation metric measures the precision of recommendations: the hit-rate is the quotient of top-$N$ recommendations including the user's left-out edge over all testing users. Utilizing top-$N$ recommendations with leave-one-out and hit-rate as evaluation metric mimics the real-world use of recommendation systems, where the right recommendation needs to be presented to the user as one of a limited number of $N$ recommendations.
+Properly evaluating recommendations is essential when experimenting with recommender systems. While standard link prediction can be used to evaluate recommendations, an approach mimicking the real-world interaction of users with recommender systems should be deployed. The preferred approach is to evaluate top-$N$ recommendations with the evaluation metric hit-rate. Top-$N$ recommendations are a ranked list on the $N$ best recommendations in descending order for a specific user. In combination with the leave-one-out strategy for generating testing datasets, the hit-rate evaluation metric measures the precision of recommendations: the hit-rate is the quotient of top-$N$ recommendations including the user's left-out edge over all testing users. Utilizing top-$N$ recommendations with leave-one-out and hit-rate as evaluation metric mimics the real-world use of recommendation systems, where the right recommendation needs to be presented to the user as one of a limited number of $N$ recommendations.
 
 
 
