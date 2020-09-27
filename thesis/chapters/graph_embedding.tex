@@ -199,7 +199,7 @@ While the expectation (E) and maximization (M) steps from the expectation-maximi
 
 In his classical \citeyear{Bishop06} book \citetitle{Bishop06} in section \textit{10.2. Illustration: Variational Mixture of Gaussians}, \citeauthor{Bishop06} describes variational inference for a Bayesian GMM in great detail and underlines analogies to EM. The equations are not repeated here, instead we notice, that updated values for $(\Pi, \Psi, \Sigma)$ are computed by optimizing the variational distribution, which factorizes between the latent variables and the parameters.\cite{Bishop06}
 
-The implementation of ComE with BGMM and VI\footnote{ComE BGMM+VI is published at \citeurl{ComE_BGMM_GH}.\cite{ComE_BGMM_GH}} presented and used in this paper, utilizes sklearn's implementation of the Bayesian Gaussian mixture model and variational inference references at \textit{sklearn.mixture.BayesianGaussianMixture}.\cite{scikit-learn, sklearn_api}
+The implementation of ComE BGMM+VI\footnote{ComE BGMM+VI is published at \citeurl{ComE_BGMM_GH}.\cite{ComE_BGMM_GH}} presented and used in this paper, utilizes sklearn's implementation of the Bayesian Gaussian mixture model and variational inference references at \textit{sklearn.mixture.BayesianGaussianMixture}.\cite{scikit-learn, sklearn_api}
 
 
 \subsection{Node Embedding}
