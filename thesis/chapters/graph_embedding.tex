@@ -45,7 +45,7 @@ The ComE algorithm is sketched out as follows:
 \begin{enumerate}
 	\item Sample the graph by executing random walks.
 	\item Initialize the node embedding $\Phi$ and context embedding $\Phi'$ by DeepWalk\cite{Perozzi2014DeepWalkOL} with random walks.
-	\item Fit a Gaussian mixture model (GMM) representing communities to $(\Phi, \Phi')$ using the expectation maximization (EM) algorithm, while keeping $(\Phi, \Phi')$ fixed. Yield the parameters of the GMM as the community embedding: mixed community membership $\Pi$, Gaussian means $\Psi$, and Gaussian covariances $\Sigma$.
+	\item Fit a Gaussian mixture model (GMM) representing communities to $(\Phi, \Phi')$ using the expectation-maximization (EM) algorithm, while keeping $(\Phi, \Phi')$ fixed. Yield the parameters of the GMM as the community embedding: mixed community membership $\Pi$, Gaussian means $\Psi$, and Gaussian covariances $\Sigma$.
 	\item Use stochastic decent with first-, second-, and higher-order proximity optimization functions to adjust $(\Phi, \Phi')$ to the Gaussian mixture model, keeping the GMM's parameters $(\Pi, \Psi, \Sigma)$ fixed. Yield the next node embedding and context embedding $(\Phi, \Phi')$ updated by first-, second-, and higher-order proximity.
 	\item Repeat steps 3 and 4 at will. Step 3 represents community detection and embedding. Step 4 represents updating the node embedding.
 \end{enumerate}
@@ -69,9 +69,9 @@ As illustrated in section \ref{sec:ComE_alg} above, ComE implements a closed loo
 \subsection{Community Detection and Embedding}
 \label{sec:ComE_step3}
 
-ComE does community detection and embedding by fitting a Gaussian mixture model (GMM) to the node embeddings through the expectation maximization (EM) algorithm. The \citeyear{Bishop06} book \citetitle{Bishop06} by \citeauthor{Bishop06} is an excellent source for GMMs and the EM algorithm.\cite{Bishop06}
+ComE does community detection and embedding by fitting a Gaussian mixture model (GMM) to the node embeddings through the expectation-maximization (EM) algorithm. The \citeyear{Bishop06} book \citetitle{Bishop06} by \citeauthor{Bishop06} is an excellent source for GMMs and the EM algorithm.\cite{Bishop06}
 
-In the step of community detection and embedding, the node and context embeddings $(\Phi, \Phi')$ are fixed and the Gaussian mixture model's parameters $(\Pi, \Psi, \Sigma)$ are updated through expectation maximization. The next, updated values are calculated as follows:\cite{ComE}
+In the step of community detection and embedding, the node and context embeddings $(\Phi, \Phi')$ are fixed and the Gaussian mixture model's parameters $(\Pi, \Psi, \Sigma)$ are updated through expectation-maximization. The next, updated values are calculated as follows:\cite{ComE}
 
 \begin{align*}
 	\pi_{ik} & = \frac{N_k}{\abs{V}},                                                                 \\
@@ -79,7 +79,7 @@ In the step of community detection and embedding, the node and context embedding
 	\Sigma_k & = \frac{1}{N_k} \sum_{i=1}^{\abs{V}}{\gamma_{ik}(\phi_i - \psi_k)(\phi_i - \psi_k)^T}, \\
 \end{align*}
 
-where $\gamma_{ik} = \frac{\pi_{ik}\mathcal{N}(\phi_i | \psi_k, \Sigma_k)}{\sum_{k'=1}^{K}{\pi_{ik'}\mathcal{N}(\phi_i | \psi_{k'}, \Sigma_{k'})}}$ and $N_k = \sum_{i=1}^{\abs{V}}{\gamma_{ik}}$.\cite{ComE} \citeauthor{ComE} note that, in practice if $(\Phi, \Phi')$ are initialized reasonably, for example by DeepWalk as with ComE, the constraint of $diag(\Sigma_k) > 0$ is easily satisfied and thus the inference of $(\Pi, \Psi, \Sigma)$ through expectation maximization quickly converges.\cite{ComE}
+where $\gamma_{ik} = \frac{\pi_{ik}\mathcal{N}(\phi_i | \psi_k, \Sigma_k)}{\sum_{k'=1}^{K}{\pi_{ik'}\mathcal{N}(\phi_i | \psi_{k'}, \Sigma_{k'})}}$ and $N_k = \sum_{i=1}^{\abs{V}}{\gamma_{ik}}$.\cite{ComE} \citeauthor{ComE} note that, in practice if $(\Phi, \Phi')$ are initialized reasonably, for example by DeepWalk as with ComE, the constraint of $diag(\Sigma_k) > 0$ is easily satisfied and thus the inference of $(\Pi, \Psi, \Sigma)$ through expectation-maximization quickly converges.\cite{ComE}
 
 \subsection{Node Embedding}
 \label{sec:ComE_step4}
@@ -95,7 +95,7 @@ After the node embedding initialization with DeepWalk and one round of community
 
 
 \subsection{Source Code}
-\citeauthor{ComE} released an implementation of ComE with the original ComE paper \citetitle{ComE}, on GitHub in the repository \citetitle{ComE_GH}\footnote{\citeurl{ComE_GH}}.\cite{ComE_GH} The ComE implementation \citetitle{ComE_GH} used Gaussian mixture models with expectation maximization for modeling and learning community embeddings.
+\citeauthor{ComE} released an implementation of ComE with the original ComE paper \citetitle{ComE}, on GitHub in the repository \citetitle{ComE_GH}\footnote{\citeurl{ComE_GH}}.\cite{ComE_GH} The ComE implementation \citetitle{ComE_GH} used Gaussian mixture models with expectation-maximization for modeling and learning community embeddings.
 
 \subsection{Hyperparameters GMM}
 
@@ -145,7 +145,7 @@ ComE requires multiple hyperparameters to be set prior to computation. The follo
 \section{ComE with Bayesian Gaussian mixture models}
 \label{sec:ComE_BGMM}
 
-While Gaussian mixture models (GMM) and expectation maximization (EM) is a viable method for clustering, GMMs have some drawbacks. Namely, when initializing and  training a GMM with EM, the hyperparameter number of communities $K$ needs to be known at initialization. If $K$ is poorly chosen with respect to the data, the GMM may not correctly represent the underlying data, and singularities may occur.
+While Gaussian mixture models (GMM) and expectation-maximization (EM) is a viable method for clustering, GMMs have some drawbacks. Namely, when initializing and  training a GMM with EM, the hyperparameter number of communities $K$ needs to be known at initialization. If $K$ is poorly chosen with respect to the data, the GMM may not correctly represent the underlying data, and singularities may occur.
 
 Taking a Bayesian-approach to Gaussian mixture models, it is viable alternative to the standard, non-Bayesian Gaussian mixture model. Utilizing a Bayesian Gaussian mixture model with variational inference, it is possible for the model to drop unused Gaussian components, thereby reducing the number of communities $K$ through some tradeoff hyperparameter, namely the weight concentration prior.
 
@@ -183,7 +183,7 @@ A BGMM with VI tends to utilize some components heavily while eliminating other 
 
 \subsection{Algorithm}
 
-The algorithm can stay mostly unchanged to the algorithm sketched out in section \ref{sec:ComE_alg}. Only steps 3 and 4 need to be adjusted to handle community detection and embedding and node embeddings using a Bayesian Gaussian mixture model (BGMM) with variational inference (VI) instead of a non-Bayesian Gaussian mixture model (GMM) with expectation maximization (EM).
+The algorithm can stay mostly unchanged to the algorithm sketched out in section \ref{sec:ComE_alg}. Only steps 3 and 4 need to be adjusted to handle community detection and embedding and node embeddings using a Bayesian Gaussian mixture model (BGMM) with variational inference (VI) instead of a non-Bayesian Gaussian mixture model (GMM) with expectation-maximization (EM).
 
 A Bayesian Gaussian mixture model, just like a non-Bayesian Gaussian mixture model, produces mixed community membership $\Pi$, means $\Psi$, and covariances $\Sigma$ for communities based on node embeddings $\Phi$. Therefore, the inputs and outputs of step 3 stay the same.
 
@@ -195,7 +195,7 @@ In their \citeyear{ComE+} paper \citetitle{ComE+}, \citeauthor{ComE+} present th
 \subsection{Community Detection and Embedding}
 \label{sec:ComE+_step3}
 
-While the expectation (E) and maximization (M) steps from the expectation maximization algorithm do not for variational inference, there can be considered analogous steps in variational inference for Bayesian Gaussian mixture models. The update step handles more variables than EM for non-Bayesian GMM, since for the Bayesian GMM the parameters themselves are probabilistic values distributes by a Dirichlet distribution.
+While the expectation (E) and maximization (M) steps from the expectation-maximization algorithm do not for variational inference, there can be considered analogous steps in variational inference for Bayesian Gaussian mixture models. The update step handles more variables than EM for non-Bayesian GMM, since for the Bayesian GMM the parameters themselves are probabilistic values distributes by a Dirichlet distribution.
 
 In his classical \citeyear{Bishop06} book \citetitle{Bishop06} in section \textit{10.2. Illustration: Variational Mixture of Gaussians}, \citeauthor{Bishop06} describes variational inference for a Bayesian GMM in great detail and underlines analogies to EM. The equations are not repeated here, instead we notice, that updated values for $(\Pi, \Psi, \Sigma)$ are computed by optimizing the variational distribution, which factorizes between the latent variables and the parameters.\cite{Bishop06}
 
@@ -243,7 +243,7 @@ Graph embeddings have gained traction in contemporary research, because of their
 
 The community embedding algorithm ComE by \citeauthor{ComE} models communities through a Gaussian mixture model and optimizes the node embeddings through first-, second-, and higher-order proximity.\cite{ComE} The ComE algorithm relies on the closed-loop relationship between node embedding, community detection, and community embedding.
 
-While Gaussian mixture models (GMM) with expectation maximization are able to capture communities when the hyperparameter number of communities $K$ is set to a reasonable value at initialization, an unknown and badly chosen hyperparameter $K$ can lead to unsatisfactory results, as GMMs fully rely on $K$ to determine the number of components. Taking a Bayesian approach to ComE and applying variational inference allows the algorithm to drop unused communities through the tradeoff parameter weight concentration prior. \citeauthor{ComE+} published a Bayesian ComE named ComE+.
+While Gaussian mixture models (GMM) with expectation-maximization are able to capture communities when the hyperparameter number of communities $K$ is set to a reasonable value at initialization, an unknown and badly chosen hyperparameter $K$ can lead to unsatisfactory results, as GMMs fully rely on $K$ to determine the number of components. Taking a Bayesian approach to ComE and applying variational inference allows the algorithm to drop unused communities through the tradeoff parameter weight concentration prior. \citeauthor{ComE+} published a Bayesian ComE named ComE+.
 
 
 
