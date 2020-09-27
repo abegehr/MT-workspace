@@ -4,5 +4,9 @@
 			"path": "."
 		}
 	],
-	"settings": {}
+	"settings": {
+		"files.autoSave": "afterDelay",
+		"editor.tabCompletion": "on",
+		"editor.tabSize": 2
+	}
 }
