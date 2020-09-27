@@ -23,3 +23,6 @@ thesis/thesis.pdfsync
 thesis/thesis.run.xml
 thesis/thesis.synctex.gz
 thesis/thesis.toc
+
+# logs
+.log
