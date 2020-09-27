@@ -83,13 +83,14 @@ The following hyperparameters were used for computing both ComE with GMM and BGM
 	\label{table:params_KCvisual}
 \end{table}
 
-As stated in section \ref{subsec:BGMM_advantages}, ComE with BGMM requires one additional hyperparameter, the $weight\_concentration\_prior$, which determines the Dirichlet concentration of each BGMM component to drop unused components. The following hyperparameter is applied only for ComE with BGMM:
+As stated in section \ref{subsec:BGMM_advantages}, ComE with BGMM requires one additional hyperparameter, the weight concentration prior, which determines the Dirichlet concentration of each BGMM component to drop unused components. The following hyperparameter is applied only for ComE with BGMM:
 
 $$weight\_concentration\_prior = 10^{-5}$$
 
-In addition to the hyperparameters listed above, the number of communities $K$ needs to be defined as a hyperparameter. To compare results, multiple values for $K \in [2,3,4,15]$ will be tested and compared in section \ref{sec:results_results}.
+In addition to the hyperparameters listed above, the number of communities $K$ needs to be defined as a hyperparameter. To compare results, multiple values for $K \in [2,3,4,15]$ will be tested and compared in section \ref{sec:come_visual_results}.
 
 \section{Results}
+\label{sec:come_visual_results}
 
 For each $K \in [2,3,4,15]$ embeddings based on ComE with GMM and ComE with BGMM are computed. Each combination of a $K$ and choice of a mixture model for community detection and embedding, three charts are obtained:
 
@@ -125,28 +126,28 @@ For each $K \in [2,3,4,15]$ embeddings based on ComE with GMM and ComE with BGMM
 	\end{figure}
 }
 
-\subsection{$K=2$}
+\subsection{K=2}
 
 \visresults{GMM}{2}
 \visresults{BGMM}{2}
 
 The intended number of communities is two. Setting $K=2$ leads to similar results for both using a GMM and a BGMM for community detection and embedding. Although the labels are inverted, and the separation between both community assignments is slightly different, the overall community assignment and structure are similar.
 
-\subsection{$K=3$}
+\subsection{K=3}
 
 \visresults{GMM}{3}
 \visresults{BGMM}{3}
 
 Choosing $K=3$ leads to worse results when using a GMM in comparison to the BGMM. The GMM utilizes the three components, while the BGMM drops the unnecessary third component and utilizes only the two necessary components.
 
-\subsection{$K=4$}
+\subsection{K=4}
 
 \visresults{GMM}{4}
 \visresults{BGMM}{4}
 
 With $K=4$, the quality of embeddings based on the GMM further declines. The GMM utilizes all four communities. The result obtained by the BGMM also declines. The BGMM utilizes three communities.
 
-\subsection{$K=15$}
+\subsection{K=15}
 
 \visresults{GMM}{15}
 \visresults{BGMM}{15}
