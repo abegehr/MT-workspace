@@ -1,7 +1,7 @@
 \chapter{Generating Social Recommendations}
 \label{ch:social_rec}
 
-In this chapter, the process for generating recommendations for social graphs is reviewed in detail. The chosen use-case is friend suggestions, corresponding to the social graph data model in section \ref{sec:rec_dm}. For evaluation top-$N$ with hit rate as performance metric is used, due to the real-life application of top-$N$ and hit rate in comparison to standard link prediction evaluation, as described in section \ref{sec:rec_eval}.
+In this chapter, the process for generating recommendations for social graphs is reviewed in detail. The chosen use-case is friend suggestions, corresponding to the social graph data model in section \ref{sec:rec_dm}. For evaluation top-$N$ with hit-rate as performance metric is used, due to the real-life application of top-$N$ and hit-rate in comparison to standard link prediction evaluation, as described in section \ref{sec:rec_eval}.
 
 To outline the process of computing a graph embedding and generating recommendations based on the computed node and community embeddings and to visualize the advantages and disadvantages of the proposed recommender system, the small karate club dataset, as introduced in section \ref{sec:karate_club}, is used.
 
@@ -345,18 +345,18 @@ From these ranked lists of users in the same community that are not yet friends,
 
 In this section, the top-$n$ friend suggestions, generated for the testing users, are evaluated against the three removed test edges.
 
-The ranked lists of friend-suggestions shown in figure \ref{fig:karateclub_emb_dists} can now be used to determine top-$N$ friend suggestions for each testing user and evaluate the recommendations my the hit rate metric, as introduced in section \ref{sec:topn_hitrate}. For comparability, the hit rate is plotted against all values for $N$ in the top-$N$ recommendations for each testing user until the hit rate reaches total hits:
+The ranked lists of friend-suggestions shown in figure \ref{fig:karateclub_emb_dists} can now be used to determine top-$N$ friend suggestions for each testing user and evaluate the recommendations my the hit-rate metric, as introduced in section \ref{sec:topn_hitrate}. For comparability, the hit-rate is plotted against all values for $N$ in the top-$N$ recommendations for each testing user until the hit-rate reaches total hits:
 
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=.6\textwidth]{images/karateclub/hit_rates.png}
-	\caption{Hit rates from top-$N$ recommendations on \citetitle{KarateClubDS}.}
+	\caption{Hit-rates from top-$N$ recommendations on \citetitle{KarateClubDS}.}
 	\label{fig:karateclub/hit_rates}
 \end{figure}
 
-Figure \ref{fig:karateclub/hit_rates} shows promising results for this small, visual-test dataset \citetitle{KarateClubDS}. The achieved hit rate starts at $33\%$ for $N=1$, reaches $67\%$ at $N=3$, and maxes out at $100\%$ for $N=7$. This means, that when presenting one of our test users, in this simple example, with three friend suggestions, at least in $66\%$ of cases a friend suggestion would be of interest.
+Figure \ref{fig:karateclub/hit_rates} shows promising results for this small, visual-test dataset \citetitle{KarateClubDS}. The achieved hit-rate starts at $33\%$ for $N=1$, reaches $67\%$ at $N=3$, and maxes out at $100\%$ for $N=7$. This means, that when presenting one of our test users, in this simple example, with three friend suggestions, at least in $66\%$ of cases a friend suggestion would be of interest.
 
-While the hit rate achieved in the simple example on the small \citetitle{KarateClubDS} here, does look promising, a larger dataset needs to be tested in order to quantitatively evaluate the recommendation systems performance. In chapter \ref{ch:facebook} the friend suggestion recommender system presented here is evaluated against the \citetitle{social_circles_fb} graph.
+While the hit-rate achieved in the simple example on the small \citetitle{KarateClubDS} here, does look promising, a larger dataset needs to be tested in order to quantitatively evaluate the recommendation systems performance. In chapter \ref{ch:facebook} the friend suggestion recommender system presented here is evaluated against the \citetitle{social_circles_fb} graph.
 
 
 \section{Summary}
