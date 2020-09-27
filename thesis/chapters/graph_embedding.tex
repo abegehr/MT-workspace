@@ -1,11 +1,11 @@
 \chapter{Community Embedding}
 \label{ch:motivation}
 
-In this chapter graph and community embeddings are introduced. The community embeddings algorithm ComE is presented and extended towards a Bayesian approach, similar to ComE+.\cite{ComE, ComE+}
+In this chapter graph and community embeddings are introduced. The community embeddings algorithm ComE is presented and extended to utilozing a Bayesian GMM for community embedding and detection, similar to ComE+.\cite{ComE, ComE+}
 
 \section{From Graph to Community and Role Embedding}
 
-Graph embeddings are representations of graphs in lower-dimensional spaces. Utilizing graph embeddings has recently gained traction in the research community for representing and analyzing graph data.\cite{Goyal_2018} Possible applications of graph embeddings include node and graph classification, anomaly detection, link prediction, recommender systems, graph compression, and visualizations.\cite{rossi20tkdd-roles}
+A graph embedding is a representation of a graph datastructure in lower-dimensional space. Utilizing graph embeddings has recently gained traction in the research community for representing and analyzing graph data.\cite{Goyal_2018} Possible applications of graph embeddings include node and graph classification, anomaly detection, link prediction, recommender systems, graph compression, and visualizations.\cite{rossi20tkdd-roles}
 
 There are multiple advantages of graph embeddings over the original graph data-structure $G = (V, E)$:
 
@@ -44,7 +44,7 @@ The ComE algorithm is sketched out as follows:
 
 \begin{enumerate}
 	\item Sample the graph by executing random walks.
-	\item Initialize the node embedding $\Phi$ and context embedding $\Phi'$ by DeepWalk\cite{Perozzi2014DeepWalkOL} with random walks.
+	\item Initialize the node embedding $\Phi$ and context embedding $\Phi'$ with the node embedding algorithm DeepWalk\cite{Perozzi2014DeepWalkOL} with random walks.
 	\item Fit a Gaussian mixture model (GMM) representing communities to $(\Phi, \Phi')$ using the expectation-maximization (EM) algorithm, while keeping $(\Phi, \Phi')$ fixed. Yield the parameters of the GMM as the community embedding: mixed community membership $\Pi$, Gaussian means $\Psi$, and Gaussian covariances $\Sigma$.
 	\item Use stochastic decent with first-, second-, and higher-order proximity optimization functions to adjust $(\Phi, \Phi')$ to the Gaussian mixture model, keeping the GMM's parameters $(\Pi, \Psi, \Sigma)$ fixed. Yield the next node embedding and context embedding $(\Phi, \Phi')$ updated by first-, second-, and higher-order proximity.
 	\item Repeat steps 3 and 4 at will. Step 3 represents community detection and embedding. Step 4 represents updating the node embedding.
@@ -71,7 +71,7 @@ As illustrated in section \ref{sec:ComE_alg} above, ComE implements a closed loo
 
 ComE does community detection and embedding by fitting a Gaussian mixture model (GMM) to the node embeddings through the expectation-maximization (EM) algorithm. The \citeyear{Bishop06} book \citetitle{Bishop06} by \citeauthor{Bishop06} is an excellent source for GMMs and the EM algorithm.\cite{Bishop06}
 
-In the step of community detection and embedding, the node and context embeddings $(\Phi, \Phi')$ are fixed and the Gaussian mixture model's parameters $(\Pi, \Psi, \Sigma)$ are updated through expectation-maximization. The next, updated values are calculated as follows:\cite{ComE}
+In the step of community detection and embedding, the node and context embeddings $(\Phi, \Phi')$ are fixed and the GMM's parameters $(\Pi, \Psi, \Sigma)$ are updated through expectation-maximization. The next, updated values are calculated as follows:\cite{ComE}
 
 \begin{align*}
 	\pi_{ik} & = \frac{N_k}{\abs{V}},                                                                 \\
@@ -104,38 +104,38 @@ ComE requires multiple hyperparameters to be set prior to computation. The follo
 \begin{table}[H]
 	\centering
 	\begin{tabular}{ l | p{12em} | c }
-		parameter            & description                                              & notation \\
+		parameter            & description                                                 & notation \\
 		\hline
 		\hline
-		number\_walks        & number of walks for each node                            & $\gamma$ \\
+		number\_walks        & number of random walks for each node                        & $\gamma$ \\
 		\hline
-		walk\_length         & length of each walk                                      & $\ell$   \\
+		walk\_length         & length of each walk                                         & $\ell$   \\
 		\hline
-		representation\_size & dimensionality of the embedding                          & $D$      \\
+		representation\_size & dimensionality of the embedding                             & $D$      \\
 		\hline
-		num\_workers         & number of threads                                        & \empty   \\
+		num\_workers         & number of threads                                           & \empty   \\
 		\hline
-		num\_iter            & number of overall iterations                             & \empty   \\
+		num\_iter            & number of overall iterations                                & \empty   \\
 		\hline
-		com\_n\_init         & number of initializations of BGMM or GMM models          & \empty   \\
+		com\_n\_init         & number of initializations to run on the BGMM or GMM model   & \empty   \\
 		\hline
-		reg\_covar           & regularization coefficient to ensure positive covariance & \empty   \\
+		reg\_covar           & regularization coefficient for ensuring positive covariance & \empty   \\
 		\hline
-		batch\_size          & size of the batch                                        & \empty   \\
+		batch\_size          & size of the batch                                           & \empty   \\
 		\hline
-		window\_size         & windows size used to compute the context embedding       & $\zeta$  \\
+		window\_size         & windows size used to compute the context embedding          & $\zeta$  \\
 		\hline
-		negative             & number of negative samples                               & $m$      \\
+		negative             & number of negative samples                                  & $m$      \\
 		\hline
-		lr                   & learning rate                                            & \empty   \\
+		lr                   & learning rate                                               & \empty   \\
 		\hline
-		alpha                & Trade-off parameter for context embedding                & $\alpha$ \\
+		alpha                & Trade-off parameter for context embedding                   & $\alpha$ \\
 		\hline
-		beta                 & Trade-off parameter for community embedding              & $\beta$  \\
+		beta                 & Trade-off parameter for community embedding                 & $\beta$  \\
 		\hline
-		down\_sampling       & \empty                                                   & \empty   \\
+		down\_sampling       & \empty                                                      & \empty   \\
 		\hline
-		communities          & number of communities                                    & $K$      \\
+		communities          & number of communities                                       & $K$      \\
 	\end{tabular}
 	\caption{Hyperparameters used by \citeauthor{ComE_GH}'s implementation of ComE.\cite{ComE_GH}}
 	\label{table:params_ComE}
@@ -145,9 +145,9 @@ ComE requires multiple hyperparameters to be set prior to computation. The follo
 \section{ComE with Bayesian Gaussian mixture models}
 \label{sec:ComE_BGMM}
 
-While Gaussian mixture models (GMM) and expectation-maximization (EM) is a viable method for clustering, GMMs have some drawbacks. Namely, when initializing and  training a GMM with EM, the hyperparameter number of communities $K$ needs to be known at initialization. If $K$ is poorly chosen with respect to the data, the GMM may not correctly represent the underlying data, and singularities may occur.
+While a Gaussian mixture model (GMM) with expectation-maximization (EM) is a viable method for clustering, a GMM has a drawback. Namely, when initializing and  training a GMM with EM, the hyperparameter number of communities $K$ needs to be known at initialization. If $K$ is poorly chosen with respect to the data, the GMM may not correctly represent the underlying data, and singularities may occur.
 
-Taking a Bayesian-approach to Gaussian mixture models, it is viable alternative to the standard, non-Bayesian Gaussian mixture model. Utilizing a Bayesian Gaussian mixture model with variational inference, it is possible for the model to drop unused Gaussian components, thereby reducing the number of communities $K$ through some tradeoff hyperparameter, namely the weight concentration prior.
+Taking a Bayesian-approach to GMMs is a viable alternative to the standard, non-Bayesian GMM. Utilizing a Bayesian Gaussian mixture model (BGMM) with variational inference (VI), it is possible for the model to drop unused Gaussian components, thereby reducing the number of communities $K$ through some tradeoff hyperparameter, namely the weight concentration prior.
 
 Bayesian Gaussian mixture models and variational inference has been explored in detail in previous work and the classic \citeyear{Bishop06} \citetitle{Bishop06} by \citeauthor{Bishop06} devotes a exemplary section to BGMM with VI.\cite{Bishop06} Further sources for the Bayesian-approach, especially in concordance with Gaussian mixture models, include the \citeyear{6653} paper \citetitle{6653} by \citeauthor{6653}, the \citeyear{Attias99varbayfra} paper \citetitle{Attias99varbayfra} by \citeauthor{Attias99varbayfra}, and the \citeyear{Blei05variationalinference} paper \citetitle{Blei05variationalinference} by \citeauthor{Blei05variationalinference}.\cite{6653, Attias99varbayfra, Blei05variationalinference}
 
@@ -170,14 +170,14 @@ Bayesian Gaussian mixture models and variational inference has been explored in 
 	\label{fig:GMM_vs_BGMM_plates}
 \end{figure}
 
-Figure \ref{fig:GMM_vs_BGMM_plates} compares a non-Bayesian and a Bayesian Gaussian mixture model side-by-side in plate notation: Squares indicate fixed parameters and circles indicate random variables.
+Figure \ref{fig:GMM_vs_BGMM_plates} compares a non-Bayesian and a Bayesian GMM side-by-side in plate notation: Squares indicate fixed parameters and circles indicate random variables.
 
 The Bayesian Gaussian mixture model assumes all parameters of the Gaussian mixture model (number of communities $K$, means $\mu_k$, and covariances $\sigma_k$) are themselves generated by some distribution. This is represented in the plate diagrams in figure \ref{fig:GMM_vs_BGMM_plates}.
 
 \subsection{Advantage of Bayesian Gaussian mixture models}
 \label{subsec:BGMM_advantages}
 
-Bayesian Gaussian mixture models (BGMMs) and variational inference (VI) offer a solution to the issue of introducing the number of communities $K$ as a fixed parameter, by taking advantage of Bayesian methods.
+A Bayesian Gaussian mixture model (BGMM) with variational inference (VI) offers a solution to the issue of introducing the number of communities $K$ as a fixed parameter, by taking advantage of Bayesian methods.
 
 A BGMM with VI tends to utilize some components heavily while eliminating other components, if the provided dataset suggests so, by applying a tradeoff parameter. Therefore, the parameter $K$ represents a maximum of communities and not the final number of communities like for GMMs.
 
