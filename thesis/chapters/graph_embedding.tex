@@ -1,11 +1,11 @@
 \chapter{Community Embedding}
 \label{ch:motivation}
 
-In this chapter graph and community embeddings are introduced. The community embeddings algorithm ComE is presented and extended to utilozing a Bayesian GMM for community embedding and detection, similar to ComE+.\cite{ComE, ComE+}
+In this chapter, graph embeddings and community embeddings are introduced. The community embedding algorithm ComE is presented. ComE uses a non-Bayesian Gaussian mixture model (GMM) with expectation-maximization (EM) for community embedding and detection. The original ComE GMM+EM is extended to ComE BGMM+VI, by using a Bayesian GMM with variational inference (VI), similar to ComE+.\cite{ComE, ComE+}
 
 \section{From Graph to Community and Role Embedding}
 
-A graph embedding is a representation of a graph datastructure in lower-dimensional space. Utilizing graph embeddings has recently gained traction in the research community for representing and analyzing graph data.\cite{Goyal_2018} Possible applications of graph embeddings include node and graph classification, anomaly detection, link prediction, recommender systems, graph compression, and visualizations.\cite{rossi20tkdd-roles}
+A graph embedding is a representation of a graph data structure in lower-dimensional space. Utilizing graph embeddings has recently gained traction in the research community for representing and analyzing graph data.\cite{Goyal_2018} Possible applications of graph embeddings include node and graph classification, anomaly detection, link prediction, recommender systems, graph compression, and visualizations.\cite{rossi20tkdd-roles}
 
 There are multiple advantages of graph embeddings over the original graph data-structure $G = (V, E)$:
 
@@ -19,13 +19,13 @@ Popular graph embedding algorithms include DeepWalk, introduced by \citeauthor{P
 
 \subsection{Community Embeddings}
 
-Recently, a graph embedding algorithm has been altered and extended to include the concept of communities. Communities refer to groups of nodes which have a high inner connectivity and low outer connectivity to other communities.\cite{ComE} Proximity of nodes hereby is extended to include the concept of higher-order proximity, in addition to the prior concepts of first-order and second-order-proximity.\cite{ComE}
+Recently, a graph embedding algorithm has been altered and extended to include the concept of communities. Communities refer to groups of nodes which have high inner connectivity and low outer connectivity to other communities.\cite{ComE} Proximity of nodes hereby is extended to include the concept of higher-order proximity, in addition to first-order and second-order-proximity.\cite{ComE}
 
 The community embedding algorithm ComE, first published by \citeauthor{ComE} in their \citeyear{ComE} paper \citetitle{ComE} makes use of communities through recognizing higher-order proximity as relevant for graph embeddings and modeling communities through a Gaussian mixture model over node embeddings initialized by DeepWalk.\cite{ComE}
 
 \subsection{Role Embeddings}
 
-In addition to communities, graph embedding algorithms have been altered and extended to include the concepts of roles.\cite{Rossi2019FromCT} Roles refer to the structural significance of nodes in a network. Community embeddings measure proximity of nodes by interconnectivity between groups of nodes, while role embeddings measure proximity as structural similarity in form of the role nodes are playing in connecting other nodes.
+In addition to communities, graph embedding algorithms have been altered and extended to include the concepts of roles.\cite{Rossi2019FromCT} Roles refer to the structural significance of nodes in a network. Community embeddings measure the proximity of nodes by interconnectivity between groups of nodes, while role embeddings measure proximity as structural similarity in form of the role nodes are playing in connecting other nodes.
 
 \citeauthor{Rossi2019FromCT} demonstrate a the concept of role embeddings in their \citeyear{Rossi2019FromCT} paper \citetitle{Rossi2019FromCT}.\cite{Rossi2019FromCT, Rossi2019FromCT} Figure 1 in the \citeyear{Goyal_2018} survey \citetitle{Goyal_2018} by \citeauthor{Goyal_2018} offers a compelling visual comparison between community and role embeddings.\cite{Goyal_2018}
 
@@ -50,7 +50,7 @@ The ComE algorithm is sketched out as follows:
 	\item Repeat steps 3 and 4 at will. Step 3 represents community detection and embedding. Step 4 represents updating the node embedding.
 \end{enumerate}
 
-The context embedding $\Phi'$ is used for second-order proximity and is associated with a nodes neighborhood. The update functions for training a GMM and the optimization functions for node embedding are presented in sections \ref{sec:ComE_step3} and \ref{sec:ComE_step4} respectively.
+The context embedding $\Phi'$ is used for second-order proximity and is associated with the neighborhood of a node. The update functions for training a GMM and the optimization functions for node embedding are presented in sections \ref{sec:ComE_step3} and \ref{sec:ComE_step4} respectively.
 
 In their \citeyear{ComE} paper \citetitle{ComE}, \citeauthor{ComE} present ComE. The formulas and concepts used in this chapter are borrowed from the original ComE paper.\cite{ComE} For a pseudocode implementation including more detail, see algorithm 1 of the original ComE paper.\cite{ComE}
 
@@ -63,7 +63,7 @@ In their \citeyear{ComE} paper \citetitle{ComE}, \citeauthor{ComE} present ComE.
 	\label{fig:come/closed_loop}
 \end{figure}
 
-As illustrated in section \ref{sec:ComE_alg} above, ComE implements a closed loop between node embedding, community detection, and community embedding. The closed loop is ComE's main advantage over previous methods for community embedding. Previous methods did node embedding and community detection separately and then produced a community embedding from the community detection and node embedding results.\cite{ComE, ASDSComE} \citeauthor{ComE} make use of the integral relationship between node embeddings and community embeddings through higher-order proximity and create this closed loop over multiple optimization functions.
+As illustrated in section \ref{sec:ComE_alg} above, ComE implements a closed-loop between node embedding, community detection, and community embedding. The closed-loop is ComE's main advantage over previous methods for community embedding. Previous methods did node embedding and community detection separately and then produced a community embedding from the community detection and node embedding results.\cite{ComE, ASDSComE} \citeauthor{ComE} make use of the integral relationship between node embeddings and community embeddings through higher-order proximity and create this closed-loop over multiple optimization functions.
 
 
 \subsection{Community Detection and Embedding}
@@ -195,7 +195,7 @@ In their \citeyear{ComE+} paper \citetitle{ComE+}, \citeauthor{ComE+} present th
 \subsection{Community Detection and Embedding}
 \label{sec:ComE+_step3}
 
-While the expectation (E) and maximization (M) steps from the expectation-maximization algorithm do not for variational inference, there can be considered analogous steps in variational inference for Bayesian Gaussian mixture models. The update step handles more variables than EM for non-Bayesian GMM, since for the Bayesian GMM the parameters themselves are probabilistic values distributes by a Dirichlet distribution.
+While the expectation (E) and maximization (M) steps from the expectation-maximization algorithm do not for variational inference, there can be considered analogous steps in variational inference for Bayesian Gaussian mixture models. The update step handles more variables than EM for non-Bayesian GMM since for the Bayesian GMM the parameters themselves are probabilistic values distributes by a Dirichlet distribution.
 
 In his classical \citeyear{Bishop06} book \citetitle{Bishop06} in section \textit{10.2. Illustration: Variational Mixture of Gaussians}, \citeauthor{Bishop06} describes variational inference for a Bayesian GMM in great detail and underlines analogies to EM. The equations are not repeated here, instead we notice, that updated values for $(\Pi, \Psi, \Sigma)$ are computed by optimizing the variational distribution, which factorizes between the latent variables and the parameters.\cite{Bishop06}
 
