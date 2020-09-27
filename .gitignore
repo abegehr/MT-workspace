@@ -9,17 +9,24 @@
 # iCloud
 *.icloud
 
+# LaTeX
+thesis-blx.bib
+thesis.aux
+thesis.bbl
+thesis.blg
+thesis.fdb_latexmk
+thesis.fls
+thesis.log
+thesis.out
+thesis.pdfsync
+thesis.run.xml
+thesis.synctex.gz
+thesis.toc
+
 # VSC LaTeX Workshop
-thesis/__latexindent_temp.tex
-thesis/thesis-blx.bib
-thesis/thesis.aux
-thesis/thesis.bbl
-thesis/thesis.blg
-thesis/thesis.fdb_latexmk
-thesis/thesis.fls
-thesis/thesis.log
-thesis/thesis.out
-thesis/thesis.pdfsync
-thesis/thesis.run.xml
-thesis/thesis.synctex.gz
-thesis/thesis.toc
+*_temp.tex
+*(busy)
+
+
+# logs
+*.log
