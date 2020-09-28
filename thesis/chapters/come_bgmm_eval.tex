@@ -326,9 +326,30 @@ It seems that for higher $K>K^*$, ComE BGMM+VI can maintain higher NMI values fo
 \subsection{Number of Communities}
 \label{sec:eval_DBLP_result_k}
 
-From the weights of communties for GMM and BGMM with $K=20$, it can be seen that the BGMM is not able to drop components when
+Figure \ref{fig:dblp_conductance} showed, that ComE BGMM+VI is better able to maintain a good NMI for higher values of $K>K^*$, when the dimensionality of the embedding is low, in this case 2-dimensional instead of 128-dimensional.
 
-//TODO BGMM drops unused components?
+To understand why ComE BGMM+VI is able to maintain an NMI score for larger values of $K$ for the 2-dimensional embedding, but not for the 128-dimensional embedding, the weights of the components for $K=20$ is presented:
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{.5\textwidth}
+		\centering
+		\includegraphics[width=1\linewidth]{images/eval/weights_BGMM_d2_k5.png}
+		\caption{Graph}
+	\end{subfigure}%
+	%
+	\begin{subfigure}{.5\textwidth}
+		\centering
+		\includegraphics[width=1\linewidth]{images/eval/weights_GMM_d2_k5.png}
+		\caption{Embeddings}
+	\end{subfigure}%
+	%
+	\caption{ComE with #1, $K=#2$}
+	\label{fig:results/#1/#2}
+\end{figure}
+
+
+%TODO BGMM drops unused components?
 
 
 \section{Results of Node Classification}
