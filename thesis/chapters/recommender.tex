@@ -55,7 +55,7 @@ The simple consumption-based data model can be extended by weighting the relatio
 	\label{fig:rec_dm2}
 \end{figure}
 
-The data model extended by ratings, depicted in figure \ref{fig:rec_dm2} can be used for example for movie streaming services and e-commerce shops. Ratings are oftentimes necessary to make useful recommendations. For example, it is not solely important, if a user watched a movie, but also if the user liked or disliked the movie.
+The data model extended by ratings, depicted in Figure \ref{fig:rec_dm2} can be used for example for movie streaming services and e-commerce shops. Ratings are oftentimes necessary to make useful recommendations. For example, it is not solely important, if a user watched a movie, but also if the user liked or disliked the movie.
 
 \subsubsection{Social}
 \label{sec:social_dm}
@@ -98,7 +98,7 @@ User attributes, which can be valuable for recommender systems include among oth
 
 Item attributes valuable for recommender systems are domain-specific. For example, regarding movie recommendations, attributes of interest include the title, actors, genre, release date, average rating.
 
-Utilizing user and item attributes in recommendation computation is denoted as a content-based recommendation method. Content-based methods are further described in section \ref{sec:rec_content}.
+Utilizing user and item attributes in recommendation computation is denoted as a content-based recommendation method. Content-based methods are further described in Section \ref{sec:rec_content}.
 
 
 \subsection{Collaborative Filtering Methods}
@@ -110,7 +110,7 @@ CF uses the known preferences of a set of users to make predictions or recommend
 
 \subsubsection{Example for Consumption Data Models}
 
-Let's evaluate a simple example to clarify collaborative filtering. Examine the bellow graph dataset in figure \ref{fig:rec_cf1}:
+Let's evaluate a simple example to clarify collaborative filtering. Examine the bellow graph dataset in Figure \ref{fig:rec_cf1}:
 
 \begin{figure}[H]
 	\centering
@@ -138,11 +138,11 @@ Let's evaluate a simple example to clarify collaborative filtering. Examine the 
 	\label{fig:rec_cf1}
 \end{figure}
 
-Now consider what a good recommendation system would do. A rational recommendation system will first examine the tastes or preferences of the included users. It will then evaluate how similar users are based on their tastes. In real-world cases, the similarity between users can also be determined by user metadata attributes (see section \ref{sec:rec_content}).
+Now consider what a good recommendation system would do. A rational recommendation system will first examine the tastes or preferences of the included users. It will then evaluate how similar users are based on their tastes. In real-world cases, the similarity between users can also be determined by user metadata attributes (see Section \ref{sec:rec_content}).
 
 There are three possible similarity relationships between the three users. Users A and C's tastes are not similar, because they do not purchase any of the same items. Users B and C's tastes are not similar, because they do not purchase any of the same items. Users A and B's tastes are similar because they do both purchase pizza and salad.
 
-The evaluation results in a new similarity edge between Users A and B, which can be seen in figure \ref{fig:rec_cf2}.
+The evaluation results in a new similarity edge between Users A and B, which can be seen in Figure \ref{fig:rec_cf2}.
 
 \begin{figure}[H]
 	\centering
@@ -304,7 +304,7 @@ While the above recommender system based on collaborative filtering (CF) does pr
 \subsection{Content Based Methods}
 \label{sec:rec_content}
 
-In contrast to collaboration filtering methods for recommender systems, content-based recommender systems do not solely rely on interactions but also consider attributes. The attributes correspond to the user or item attributes mentioned in section \ref{sec:rec_dm}.
+In contrast to collaboration filtering methods for recommender systems, content-based recommender systems do not solely rely on interactions but also consider attributes. The attributes correspond to the user or item attributes mentioned in Section \ref{sec:rec_dm}.
 
 User attributes to consider for recommendations with content-based methods could include among others: age, gender, job status, relationship status, living situation, children.
 
@@ -327,9 +327,9 @@ In their \citeyear{ano2017HybridRS} paper \citetitle{ano2017HybridRS}, \citeauth
 	\item Knowledge Based Filtering
 \end{enumerate}
 
-Collaborative filtering (CF) was examined in detail in section \ref{sec:rec_cf} and is the recommendation strategy of the focus of this work because Graph and community embedding is used to generate recommendations based on the CF assumption that the graph of users and items contains information valuable for recommendations.
+Collaborative filtering (CF) was examined in detail in Section \ref{sec:rec_cf} and is the recommendation strategy of the focus of this work because Graph and community embedding is used to generate recommendations based on the CF assumption that the graph of users and items contains information valuable for recommendations.
 
-Content-based filtering is briefly discussed in section \ref{sec:rec_content}. Content-based filtering includes attributes of users and items for computing recommendations.
+Content-based filtering is briefly discussed in Section \ref{sec:rec_content}. Content-based filtering includes attributes of users and items for computing recommendations.
 
 Demographic filtering specifically targets demographic user attributes such as age, gender, and education for generating recommendations.\cite{ano2017HybridRS}
 
@@ -357,7 +357,7 @@ To extend their recommender system with Matrix factorization and Restricted Bolt
 
 The Netflix Prize clearly demonstrates that their recommender system is an essential business asset and in addition to requiring exceptional performance, needs to run with big data in a live system, providing great recommendations to users almost instantly.
 
-Netflix utilizes all data which is available, including user ratings and interactions, as well as content metadata.\cite{Amatriain2013BigP} Therefore, Netflix utilizes a combination of collaborative filtering and content-based methods with the rated consumption data model (see section \ref{sec:rec_dm}) for computing valuable recommendations for their users.
+Netflix utilizes all data which is available, including user ratings and interactions, as well as content metadata.\cite{Amatriain2013BigP} Therefore, Netflix utilizes a combination of collaborative filtering and content-based methods with the rated consumption data model (see Section \ref{sec:rec_dm}) for computing valuable recommendations for their users.
 
 
 \subsection{Amazon: Product Recommendations}
@@ -384,7 +384,7 @@ Although facebook's official friend suggestion algorithm is kept secret by the c
 \section{Evaluation}
 \label{sec:rec_eval}
 
-As showcased in section \ref{sec:rec_use}, recommender systems are utilized for a multitude of use-cases and are essential for business success in the highly competitive space of online business.
+As showcased in Section \ref{sec:rec_use}, recommender systems are utilized for a multitude of use-cases and are essential for business success in the highly competitive space of online business.
 To find the best recommendation system, academics and companies need to be able to evaluate recommender systems against baselines and other recommender systems to find the highest performer.
 
 This section provides an overview of the two most prominent methods of evaluating recommendation systems in academia and the real world.
@@ -420,7 +420,7 @@ Four main graph data models for recommender systems are differentiated:
 
 The most prominent and widely researched concept of recommender systems collaborative filtering (CF) is based on the assumption that users like items similar to other items they like and items that are liked by other users with similar tastes.\cite{Grover17} Content-based recommendation methods use attributes on the entities user and item for determining a recommendation. Collaborative filtering and content-based methods can be used with demographic filtering and knowledge-based filtering in different combinations to create hybrid systems combining the advantages of each method into one superior method.\cite{Amatriain2013BigP}
 
-Many contemporary online services like Netflix, Amazon, YouTube, and Facebook heavily rely on recommendation systems to drive user engagement on their platforms. In section \ref{sec:rec_use}, recommender system use-cases are explored in detail.
+Many contemporary online services like Netflix, Amazon, YouTube, and Facebook heavily rely on recommendation systems to drive user engagement on their platforms. In Section \ref{sec:rec_use}, recommender system use-cases are explored in detail.
 
 Properly evaluating recommendations is essential when experimenting with recommender systems. While standard link prediction can be used to evaluate recommendations, an approach mimicking the real-world interaction of users with recommender systems should be deployed. The preferred approach is to evaluate top-$N$ recommendations with the evaluation metric hit-rate. Top-$N$ recommendations are a ranked list on the $N$ best recommendations in descending order for a specific user. In combination with the leave-one-out strategy for generating testing datasets, the hit-rate evaluation metric measures the precision of recommendations: the hit-rate is the quotient of top-$N$ recommendations including the user's left-out edge overall testing users. Utilizing top-$N$ recommendations with leave-one-out and hit-rate as evaluation metric mimics the real-world use of recommendation systems, where the right recommendation needs to be presented to the user as one of a limited number of $N$ recommendations.
 

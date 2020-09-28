@@ -5,7 +5,7 @@ In their original \citeyear{ComE} paper \citetitle{ComE}, \citeauthor{ComE} iden
 
 In this chapter community embeddings based on a non-Bayesian Gaussian Mixture Model with Expectation-maximization (GMM+EM), as presented with the ComE algorithm, and community embeddings based on a Bayesian Gaussian Mixture Model with Variational Inference (BGMM+VI), similar to the ComE+ algorithm, are evaluated quantitatively over multiple values for the number of communities $K$ hyperparameter.
 
-Node and community embeddings are computed on larger graph datasets, compared to chapter \ref{ch:come_visual}, using multiple values for the hyperparameter number of communities $K$ to explore the hypothesized advantage of ComE BGMM+VI over ComE GMM+EM, and therefore the advantage of the Bayesian approach to community embeddings with a Gaussian mixture model, under the conditions that the number of communities hyperparameter $K$ is unknown.
+Node and community embeddings are computed on larger graph datasets, compared to Chapter \ref{ch:come_visual}, using multiple values for the hyperparameter number of communities $K$ to explore the hypothesized advantage of ComE BGMM+VI over ComE GMM+EM, and therefore the advantage of the Bayesian approach to community embeddings with a Gaussian mixture model, under the conditions that the number of communities hyperparameter $K$ is unknown.
 
 \section{Datasets}
 
@@ -31,7 +31,7 @@ To evaluate ComE GMM+EM and ComE BGMM+VI on the tasks graph visualization, commu
 	\label{table:evaluation_datasets}
 \end{table}
 
-\citeauthor{ComE} use the listed datasets for evaluating ComE. The table shows the dataset name, node count, edge count, class count, labels per node, as well as evaluated tasks. In chapter \ref{ch:come_visual}, the Karate Club dataset was used for a comparison of the graph visualization over ComE GMM+EM and ComE BGMM+VI. In this chapter ComE BGMM+VI will be evaluated against the DBLP dataset on the tasks community detection and node classification.
+\citeauthor{ComE} use the listed datasets for evaluating ComE. The table shows the dataset name, node count, edge count, class count, labels per node, as well as evaluated tasks. In Chapter \ref{ch:come_visual}, the Karate Club dataset was used for a comparison of the graph visualization over ComE GMM+EM and ComE BGMM+VI. In this chapter ComE BGMM+VI will be evaluated against the DBLP dataset on the tasks community detection and node classification.
 
 
 \section{Evaluation Metrics}
@@ -114,9 +114,9 @@ For comparability, the same hyperparameters are used for ComE GMM+EM and for the
 	\label{table:params_DBLP}
 \end{table}
 
-See table \ref{table:params_ComE} for a descriptions of the hyperparameters.
+See Table \ref{table:params_ComE} for a descriptions of the hyperparameters.
 
-Notice, that the true number of communities is denoted as $K^*$. The used hyperparameter number of communities $K$ is varied as described in section \ref{sec:eval_DBLP_K}.
+Notice, that the true number of communities is denoted as $K^*$. The used hyperparameter number of communities $K$ is varied as described in Section \ref{sec:eval_DBLP_K}.
 
 In addition to varying the hyper-parameter number of communities $K$, the dimensionality of the representation (representation\_size) is varied. The tasks are evaluated for two-dimensional and 128-dimensional embeddings to determine the effect of embedding size on the quality of results.
 
@@ -143,12 +143,12 @@ It can be assumed, that using different values for the weight concentration prio
 
 \section{Results of Community Detection}
 
-In this section the results of ComE GMM+EM and ComE BGMM+VI on the task community detection are compared over multiple vales for the hyperparameter number of communities $K$. Community detection references the task of clustering nodes into communities and comparing the detected communities to the true communities as obtained from the true node classifications. The evaluation metrics conductance and NMI used for community detection are described in section \ref{sec:come_eval_metrics_cd}.
+In this section the results of ComE GMM+EM and ComE BGMM+VI on the task community detection are compared over multiple vales for the hyperparameter number of communities $K$. Community detection references the task of clustering nodes into communities and comparing the detected communities to the true communities as obtained from the true node classifications. The evaluation metrics conductance and NMI used for community detection are described in Section \ref{sec:come_eval_metrics_cd}.
 
 
 \subsection{Conductance}
 
-Figure \ref{fig:dblp_conductance} shows the conductance obtained from communities generated with ComE GMM+EM and ComE BGMM+VI on the DBLP graph with two- and 128-dimensional embeddings. As described in section \ref{sec:come_eval_metrics_cd}, lower conductance is better.
+Figure \ref{fig:dblp_conductance} shows the conductance obtained from communities generated with ComE GMM+EM and ComE BGMM+VI on the DBLP graph with two- and 128-dimensional embeddings. As described in Section \ref{sec:come_eval_metrics_cd}, lower conductance is better.
 
 \begin{figure}[H]
 	\centering
@@ -229,14 +229,14 @@ Figure \ref{fig:dblp_conductance} shows the conductance obtained from communitie
 
 As was expected, the conductance achieved with the true hyperparameter number of communities $K=K^*=5$ is very similar for GMM and BGMM. The conductance achieved for $K=2$ is similar for two-dimensional embeddings and higher for BGMM for 128-dimensional embeddings.
 
-The conductances for $K=10$ and $K=20$ are different depending on the dimensionality of the embedding. For a large representation size of 128 dimensions (see figure \ref{fig:dblp_conductance_d128}), the conductance for the tested values for $K$ where $K>K^*$ increases in variability and decreases in overall quality in comparison to the smaller representation size of 2 dimensions (see figure \ref{fig:dblp_conductance_d2}), where the conductance stays mostly the same with $K=10$ and $K=20$.
+The conductances for $K=10$ and $K=20$ are different depending on the dimensionality of the embedding. For a large representation size of 128 dimensions (see Figure \ref{fig:dblp_conductance_d128}), the conductance for the tested values for $K$ where $K>K^*$ increases in variability and decreases in overall quality in comparison to the smaller representation size of 2 dimensions (see Figure \ref{fig:dblp_conductance_d2}), where the conductance stays mostly the same with $K=10$ and $K=20$.
 
 No advantage of BGMM over GMM for community embeddings can be identified from this experiment evaluating conductance over the DBLP dataset for $K=[2,5,10,20]$ and $D=[2, 128]$.
 
 \subsection{NMI}
 \label{sec:eval_nmi}
 
-Figure \ref{fig:dblp_nmi} shows the NMIs obtained from communities generated by ComE GMM+EM and ComE BGMM+VI with two- and 128-dimensional embeddings on the DBLP graph. As described in section \ref{sec:come_eval_metrics_cd}, higher NMI is better.
+Figure \ref{fig:dblp_nmi} shows the NMIs obtained from communities generated by ComE GMM+EM and ComE BGMM+VI with two- and 128-dimensional embeddings on the DBLP graph. As described in Section \ref{sec:come_eval_metrics_cd}, higher NMI is better.
 
 \begin{figure}[H]
 	\centering
@@ -315,7 +315,7 @@ Figure \ref{fig:dblp_nmi} shows the NMIs obtained from communities generated by 
 ComE GMM+EM and ComE BGMM+VI perform very similar for the true hyperparameter number of communities $K=K^*=5$ over both two-dimensional and 128-dimensional embeddings, as was to be expected. The controlling experiment $K=2$ produces similar results for GMM and BGMM as well for both two- and 128-dimensional embeddings.
 
 ComE GMM+EM achieves an NMI of $0.68$ and ComE BGMM+VI achieves an NMI of $0.70$ for the 128-dimensional embedding.
-\citeauthor{ComE} state an NMI of over $0.7$ for the ComE algorithm as well.\cite{ComE} It is not clearly stated how many iterations are run specifically on DBLP in the original ComE paper, but it is stated that ComE converges within two or three iterations.\cite{ComE} In this experiment three iterations were applied, as stated in section \ref{sec:come_eval_hyper-params}.
+\citeauthor{ComE} state an NMI of over $0.7$ for the ComE algorithm as well.\cite{ComE} It is not clearly stated how many iterations are run specifically on DBLP in the original ComE paper, but it is stated that ComE converges within two or three iterations.\cite{ComE} In this experiment three iterations were applied, as stated in Section \ref{sec:come_eval_hyper-params}.
 
 With two-dimensional embeddings, an around $0.2$ units smaller NMI is achieved for $K=K^*=5$ than for the 128-dimensional embedding. It seems that the two-dimensional embedding is not capable to capture the complexity of the graph as well as the 128-dimensional embedding.
 
@@ -382,14 +382,14 @@ To understand why ComE BGMM+VI is able to maintain an NMI score for larger value
 
 Figure \ref{fig:dblp_weights} shows in subfigures \ref{fig:dblp_weights_d2_k5}, \ref{fig:dblp_weights_d2_k10}, and \ref{fig:dblp_weights_d2_k20}, that ComE BGMM+VI is able to identify $K^*=5$ communities for the initial hyperparameter settings $K=[5, 10, 20]$ if a two-dimensional embedding is choosen. For the 128-dimensional embeddings in subfigures \ref{fig:dblp_weights_d128_k5}, \ref{fig:dblp_weights_d128_k10}, and \ref{fig:dblp_weights_d128_k20}, ComE BGMM+VI is not able to drop communities to identify the $K^*=5$ with initial values of $K=[5,10,20]$.
 
-The finding from comparing community weights over the two- and 128-dimensional embedding of ComE BGMM+VI not dropping components for the 128-dimensional embeddings could explain the observation in section \ref{sec:eval_nmi} of a better NMI for $D=2$ when $K=20$.
+The finding from comparing community weights over the two- and 128-dimensional embedding of ComE BGMM+VI not dropping components for the 128-dimensional embeddings could explain the observation in Section \ref{sec:eval_nmi} of a better NMI for $D=2$ when $K=20$.
 
 It is left for future work to consider different weight concentration priors and further explorations into the ability of BGMM and variational inference to unused drop components dependant of the dimensionality of input space.
 
 
 \section{Results of Node Classification}
 
-Figure \ref{table:dblp_f1} shows the results of ComE GMM+EM and ComE BGMM+VI on the task node classification compared over multiple values for the hyperparameter number of communities $K$. The evaluation metrics micro- and macro-F1 used for node classification are described in section \ref{sec:come_eval_metrics_nc}.
+Figure \ref{table:dblp_f1} shows the results of ComE GMM+EM and ComE BGMM+VI on the task node classification compared over multiple values for the hyperparameter number of communities $K$. The evaluation metrics micro- and macro-F1 used for node classification are described in Section \ref{sec:come_eval_metrics_nc}.
 
 First, embeddings are generated from the whole graph. Then, node classification is done by a support vector machine (SVM), which is trained on $90\%$ of the node embeddings and tested on the remaining $10\%$ of node embeddings. The two- or 128-dimensional node embeddings are used as features for the support vector machine.
 
