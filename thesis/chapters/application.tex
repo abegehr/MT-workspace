@@ -32,7 +32,7 @@ The \citetitle{social_circles_fb} dataset was sourced from the profile and netwo
 
 Figure \ref{fig:egonet} shows an example illustration of the ego-network of user $u$. User $u$ has direct connections to $v_i$, called alters. These alters in turn can be connected to each other and build circles of users through real-world contexts, like family members, highschool friends, or college friends
 
-\citeauthor{social_circles_in_ego_networks} obtained profile and network data from ten Facebook ego-networks, consisting of 193 circles, 4039 users (nodes), and 88234 friendships (edges) with a custom-built Facebook application and survey. On average, the ten users identified 19 circles in their ego-networks, with an average 22 friends per circle.\cite{social_circles_in_ego_networks}
+\citeauthor{social_circles_in_ego_networks} obtained profile and network data from ten Facebook ego-networks, consisting of 193 circles, 4039 users (nodes), and 88234 friendships (edges) with a custom-built Facebook application and survey. On average, the ten users identified 19 circles in their ego-networks, with an average of 22 friends per circle.\cite{social_circles_in_ego_networks}
 
 The \citetitle{social_circles_fb} dataset was published for download at \citeurl{social_circles_fb} by the Stanford Network Analysis Project (SNAP).\cite{social_circles_fb}
 
@@ -77,7 +77,7 @@ The following dataset statistics are published with the \citetitle{social_circle
 
 WCC stands for 'weakly connected component'. A WCC is a connected subgraph, in that, from any node part of the WCC, all other nodes of the WCC can be reached in a finite number of steps while disregarding the direction of edges.
 
-SCC stand for 'strongly connected component'. An SCC is a bi-directional connected subgraph, in that, from any node part of the WCC, all other nodes of the WCC can be reached in a finite number of steps while regarding the direction of edges.
+SCC stands for 'strongly connected component'. An SCC is a bi-directional connected subgraph, in that, from any node part of the WCC, all other nodes of the WCC can be reached in a finite number of steps while regarding the direction of edges.
 
 For undirected graphs, the distinction between WCC and SCC cannot be made, since an undirected graph's edges are not directed. Both WCCs and SCCs are essentially alterations of the breadth-first algorithm (BFS), which has linear runtime $O(\abs{V}+\abs{E})$.\cite{10.1016/S1389-1286(00)00083-9}
 
@@ -113,12 +113,12 @@ A social graph's diameter of $8$ and a 90-percentile effective diameter of $4.7$
 
 Figure \ref{fig:fb_graph} shows the \citetitle{social_circles_fb} dataset plotted as a graph with the Python network package networkx and integrated spring layout.\cite{networkx}
 
-From the low-resolution and two-dimensional plotted graph of the \citetitle{social_circles_fb} dataset shown in figure \ref{fig:fb_graph}, the connectivity and clustering of the dataset can be visually interpreted. Figure \ref{fig:fb_graph} shows that the graph is one connected component, as also described in section \ref{sec:fb_wccscc}. Furthermore, multiple groups of nodes can be determined. Depending on the cluster determining heuristically abstraction level used, three to ten clusters or communities are determined by visual analysis of figure \ref{fig:fb_graph}. Ten communities match with the data knowledge obtained by the description of data sourcing, see section \ref{sec:fb_source}.
+From the low-resolution and two-dimensional plotted graph of the \citetitle{social_circles_fb} dataset shown in figure \ref{fig:fb_graph}, the connectivity, and clustering of the dataset can be visually interpreted. Figure \ref{fig:fb_graph} shows that the graph is one connected component, as also described in section \ref{sec:fb_wccscc}. Furthermore, multiple groups of nodes can be determined. Depending on the cluster determining heuristically abstraction level used, three to ten clusters or communities are determined by visual analysis of figure \ref{fig:fb_graph}. Ten communities match with the data knowledge obtained by the description of data sourcing, see section \ref{sec:fb_source}.
 
 
 \section{Training and Testing Split}
 
-In this section the training and testing dataset split performed on the \citetitle{social_circles_fb} graph dataset is described.
+In this section, the training and testing dataset split performed on the \citetitle{social_circles_fb} graph dataset is described.
 
 To properly evaluate the friend suggestion recommendations generated in section \ref{sec:fb_rec}, the data needs to be split into training and testing datasets. Friend suggestions will be generated from the training dataset only and will be evaluated on the testing dataset.
 
@@ -131,9 +131,9 @@ To determine the best training-testing split for the data, first, the whole \cit
 	\label{fig:fb_degree_hist}
 \end{figure}
 
-Figure \ref{fig:fb_degree_hist} shows the distribution of node's degrees, in other words user's friend count, of the \citetitle{social_circles_fb} graph. The friend counts are clearly Pareto distributed for the \citetitle{social_circles_fb} graph. A Pareto distribution describes is characterized by the observation, that the majority of nodes have a small number of connections, while a few nodes have the majority of connections.\cite{Newman2004PowerLP}
+Figure \ref{fig:fb_degree_hist} shows the distribution of node's degrees, in other words user's friend count, of the \citetitle{social_circles_fb} graph. The friend counts are Pareto distributed for the \citetitle{social_circles_fb} graph. A Pareto distribution describes is characterized by the observation, that the majority of nodes have a small number of connections, while a few nodes have the majority of connections.\cite{Newman2004PowerLP}
 
-Since many users, in the \citetitle{social_circles_fb} graph, have a low number of friends, recommendations are not computed for all users, but only for users with at least $50$ friends. The threshold of $50$ friends for considering users for the testing dataset has be set, because generating friend suggestions solely based on the friendship graph's structure for users who are not established in the structure seems counter-intuitive. $1169$ of the 4039 users of the \citetitle{social_circles_fb} graph have at least $50$ connections and will be used for testing friend suggestions.
+Since many users, in the \citetitle{social_circles_fb} graph, have a low number of friends, recommendations are not computed for all users, but only for users with at least $50$ friends. The threshold of $50$ friends for considering users for the testing dataset has to be set, because generating friend suggestions solely based on the friendship graph's structure for users who are not established in the structure seems counter-intuitive. $1169$ of the 4039 users of the \citetitle{social_circles_fb} graph have at least $50$ connections and will be used for testing friend suggestions.
 
 Now that the testing users are identified, next, the leave-one-out method is employed for obtaining one testing friendship per testing user. The friendship chosen to leave out for testing for each testing user is chosen randomly using NumPy's random choice.\cite{oliphant2006guide, van2011numpy}
 
@@ -144,7 +144,7 @@ Since they do not add information to the training set, users with one connection
 
 The \citetitle{social_circles_fb} dataset includes users as nodes and friendships as edges. The chosen task for recommendation is friend suggestion. This section describes how recommendations in form of friend suggestions are generated using Community Embeddings with a Bayesian Gaussian mixture model and variational inference.
 
-Similar to the process described in section \ref{sec:srec_visual}, recommendations in form of friend suggestions are generated by first computing node and community embeddings with ComE with BGMM and VI and then, making use of the shortest distance heuristic, recommendation are generated as a top-$N$ list of friend suggestions. The advantage of generating a list of top-$N$ friend suggestions in comparison to evaluating recommendations via standard link prediction evaluation is outlined in section \ref{sec:rec_eval}.
+Similar to the process described in section \ref{sec:srec_visual}, recommendations in form of friend suggestions are generated by first computing node and community embeddings with ComE with BGMM and VI and then, making use of the shortest distance heuristic, recommendations are generated as a top-$N$ list of friend suggestions. The advantage of generating a list of top-$N$ friend suggestions in comparison to evaluating recommendations via standard link prediction evaluation is outlined in section \ref{sec:rec_eval}.
 
 \subsection{Embedding}
 
@@ -242,7 +242,7 @@ Top-$N$ friend suggestions are generated with the algorithms \ref{alg:friend_sug
 
 Friend suggestions were generated for testing users of the \citetitle{social_circles_fb} graph dataset in the previous sections. In this section, the resulting friend suggestions are evaluated through the hit-rate metric.
 
-The following two charts show the hit-rates for top-$N$ recommendations where $N$ is the number of recommendations tested. A recommendation is a hit if the top-$N$ recommendations includes the testing edge, otherwise a miss is counted. The hit-rate is the number of hits over all tests. Hit-rates are presented in dependence of the number of recommendations $N$.
+The following two charts show the hit-rates for top-$N$ recommendations where $N$ is the number of recommendations tested. A recommendation is a hit if the top-$N$ recommendations include the testing edge, otherwise, a miss is counted. The hit-rate is the number of hits over all tests. Hit-rates are presented dependant on the number of recommendations $N$.
 
 \begin{figure}[H]
 	\centering
@@ -268,14 +268,14 @@ With only $N=10$, representing ten friend suggestions per testing user, a hit-ra
 
 In addition to the clear improvement over the random baseline, the achieved hit-rate of $15\%$ when considering only users of the same community with $K=10$ demonstrates better results than would be possible by selecting a random out of the $K=10$ communities per user. Selecting a random community per user, would limit the hit-rate to an upper bound of $\frac{100\%}{10\%} = 10\%$, while the figure \ref{fig:fb_hit_rates} shows an upper-bound of the hit-rate of over $20\%$.
 
-In their \citeyear{Cremonesi2010PerformanceOR} paper \citetitle{Cremonesi2010PerformanceOR}, \citeauthor{Cremonesi2010PerformanceOR} evaluate multiple different recommender systems for item-based recommendations over a Movielense and Netflix dataset consisting of users and movies each. A hit-rate between around $5\%$ and $55\%$ is achieved over all used algorithms. While the Netflix and Movielense recommendations are item-based and the recommendations presented in this chapter are user-based, social, friend suggestion recommendations, the validity of the resulting hit-rate is still underlined.
+In their \citeyear{Cremonesi2010PerformanceOR} paper \citetitle{Cremonesi2010PerformanceOR}, \citeauthor{Cremonesi2010PerformanceOR} evaluate multiple different recommender systems for item-based recommendations over a Movielense and Netflix dataset consisting of users and movies each. A hit-rate between around $5\%$ and $55\%$ is achieved overall used algorithms. While the Netflix and Movielense recommendations are item-based and the recommendations presented in this chapter are user-based, social, friend suggestion recommendations, the validity of the resulting hit-rate is still underlined.
 
-The achieved hit-rate of $40\%$ (or $15\%$) is comparable to similar recommendation research and is applicable to real business situations. Achieving a hit-rate of $40\%$ in friend suggestions means that in $40\%$ of cases, a user is inclined to send out a friend suggestion when he sees the recommendation.
+The achieved hit-rate of $40\%$ (or $15\%$) is comparable to similar recommendation research and can be applied to real business situations. Achieving a hit-rate of $40\%$ in friend suggestions means that in $40\%$ of cases, a user is inclined to send out a friend suggestion when he sees the recommendation.
 
 
 \section{Summary}
 
-The algorithm for friend suggestions, as proposed in section \ref{sec:srec_alg}, is evaluated on the real-world \citetitle{social_circles_fb} dataset. The dataset includes $4039$ users and $88234$ Facebook friendships. \citeauthor{social_circles_in_ego_networks} gathered the data from ten Facebook ego-networks.\cite{social_circles_in_ego_networks} A train-test split is achieved by excluding one random testing friendship from the $1169$ testing user with at least $50$ friends. Users with less friends are excluded from testing, as the low number of friends might make friend suggestions solely through graph structure infeasible.
+The algorithm for friend suggestions, as proposed in section \ref{sec:srec_alg}, is evaluated on the real-world \citetitle{social_circles_fb} dataset. The dataset includes $4039$ users and $88234$ Facebook friendships. \citeauthor{social_circles_in_ego_networks} gathered the data from ten Facebook ego-networks.\cite{social_circles_in_ego_networks} A train-test split is achieved by excluding one random testing friendship from the $1169$ testing user with at least $50$ friends. Users with fewer friends are excluded from testing, as the low number of friends might make friend suggestions solely through graph structure infeasible.
 
 Top-$N$ friend suggestion recommendations are generated for all of the $1169$ testing users for values of $N$ of $1$ to $100$. Generating suggestions with both considering all users and only considering users from the same community with $K=10$ is performed. A top-$10$ hit-rate of over $40\%$ is achieved when considering all users and over $15\%$ when considering only users of the same community.
 
