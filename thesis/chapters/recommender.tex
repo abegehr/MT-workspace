@@ -1,7 +1,7 @@
 \chapter{Recommender Systems}
 \label{ch:recommender}
 
-Recommender Systems are eagerly researched in academia and widely deployed in real-world business applications. Most contemporary technology companies heavily rely on recommender systems to drive usage of their services and consumption of their content. Users, in turn, rely on recommender systems to find what they want and need and save searching time. State-of-the-art recommender systems provide a competitive advantage desperately needed by online services. Companies using recommender systems range from Youtube, over Amazon, to Netflix, and countless more.\cite{Rocca19}
+Recommender Systems are eagerly researched in academia and widely deployed in real-world business applications. Most contemporary technology companies heavily rely on recommender systems to drive usage of their services and consumption of their content. Users, in turn, rely on recommender systems to find what they want and need and save searching time. State-of-the-art recommender systems provide a competitive advantage desperately needed by online services. Companies using recommender systems range from YouTube, over Amazon, to Netflix, and countless more.\cite{Rocca19}
 
 The purpose of this chapter is to outline the need and use-cases of recommender systems, provide an overview of recommendation strategies, and examine recommender systems evaluation approaches.
 
@@ -110,7 +110,7 @@ CF uses the known preferences of a set of users to make predictions or recommend
 
 \subsubsection{Example for Consumption Data Models}
 
-Let's evaluate a simple example to clarify collaborative filtering. Examine the bellow graph dataset in Figure \ref{fig:rec_cf1}:
+Examine the graph dataset in Figure \ref{fig:rec_cf1} for a simple example to clarify collaborative filtering (CF):
 
 \begin{figure}[H]
 	\centering
@@ -365,11 +365,11 @@ Netflix utilizes all data which is available, including user ratings and interac
 Amazon utilized item-item collaborative filtering methods during a wide span of its operations and have recently developed a neural network approach outperforming even their collaborative filtering methods.\cite{amazon_rec} it is to be expected that Amazon's high investments in state-of-the-art recommender systems have had a great positive impact on their ability to control huge parts of the contemporary retail business.
 
 
-\subsection{Youtube: Video Recommendations}
+\subsection{YouTube: Video Recommendations}
 
 The online video portal YouTube heavily relies on recommendations to keep their users engaged. Convinced of the quality of their recommendations, YouTube continues playing the next recommendation after one video ends. The strong effect YouTube's recommendations have had on YouTube video consumption can hardly be denied.
 
-Some papers underline the effectiveness of YouTube's recommendation system by exploring Youtube's potential for addiction.\cite{Moghavvemi2017FacebookAY, Balakrishnan2017SocialMA}. \citeauthor{Moghavvemi2017FacebookAY} even claim that $22\%$ of YouTube users are addicted to YouTube, in their \citeyear{Moghavvemi2017FacebookAY} paper \citetitle{Moghavvemi2017FacebookAY}.\cite{Moghavvemi2017FacebookAY}
+Some papers underline the effectiveness of YouTube's recommendation system by exploring YouTube's potential for addiction.\cite{Moghavvemi2017FacebookAY, Balakrishnan2017SocialMA}. \citeauthor{Moghavvemi2017FacebookAY} even claim that $22\%$ of YouTube users are addicted to YouTube, in their \citeyear{Moghavvemi2017FacebookAY} paper \citetitle{Moghavvemi2017FacebookAY}.\cite{Moghavvemi2017FacebookAY}
 
 
 \subsection{Facebook: Friend Suggestions}
@@ -404,7 +404,7 @@ The top-$N$ recommendations with a hit-rate approach to evaluating recommendatio
 
 Once the model is trained, a list of top-$N$ recommendations is generated for each testing user. If the item corresponding to the user is in the user's top-$N$ list, a hit is counted, otherwise, a miss is counted. The hit-rate is defined as the quotient of hits overall test-users.
 
-Utilizing the top-$N$ approach with hit-rate to evaluating recommender systems is advantageous to evaluating recommender systems by the standard link prediction approach because the top-$N$ approach is more realistic for actual recommender system use-cases. When you open Netflix, Amazon, Youtube, or Facebook friend suggestions, one or multiple top-$N$ recommendation lists are generated and displayed. If you click on an item and buy, watch, or befriend, that is a hit, otherwise it is a miss.
+Utilizing the top-$N$ approach with hit-rate to evaluating recommender systems is advantageous to evaluating recommender systems by the standard link prediction approach because the top-$N$ approach is more realistic for actual recommender system use-cases. When you open Netflix, Amazon, YouTube, or Facebook friend suggestions, one or multiple top-$N$ recommendation lists are generated and displayed. If you click on an item and buy, watch, or befriend, that is a hit, otherwise it is a miss.
 
 
 \section{Summary}
