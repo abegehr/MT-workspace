@@ -26,14 +26,14 @@ Recommender systems require the data to adhere to specific data models. In this 
 A simple data model that allows for recommendations contains users, items, and the consumption of said items by said users:
 
 \begin{figure}[H]
-	\centering
-	\begin{tikzpicture}[node distance=6cm]
-		\node (user) [user] {User};
-		\node (item) [item, right of=user] {Item};
-		\path [arrow] (user) edge node[above]{consume} (item);
-	\end{tikzpicture}
-	\caption{Consumption data model supporting recommendations}
-	\label{fig:rec_dm1}
+  \centering
+  \begin{tikzpicture}[node distance=6cm]
+    \node (user) [user] {User};
+    \node (item) [item, right of=user] {Item};
+    \path [arrow] (user) edge node[above]{consume} (item);
+  \end{tikzpicture}
+  \caption{Consumption data model supporting recommendations}
+  \label{fig:rec_dm1}
 \end{figure}
 
 Figure \ref{fig:rec_dm1} shows a simple data model for supporting recommendations: users consume items. Users are necessary, as they are receiving recommendations. Items are necessary, as the item is the recommended entity. Consumption relationships are necessary, as increasing or facilitating consumption is the goal of recommender systems.
@@ -45,14 +45,14 @@ Naturally, recommendations start to make sense, when the number of users and ite
 The simple consumption-based data model can be extended by weighting the relation between users and items through a rating:
 
 \begin{figure}[H]
-	\centering
-	\begin{tikzpicture}[node distance=6cm]
-		\node (user) [user] {User};
-		\node (item) [item, right of=user] {Item};
-		\path [arrow] (user) edge node[above]{rating} node[below]{$\star\star\star\star\star$} (item);
-	\end{tikzpicture}
-	\caption{Consumption with ratings data model supporting recommendations}
-	\label{fig:rec_dm2}
+  \centering
+  \begin{tikzpicture}[node distance=6cm]
+    \node (user) [user] {User};
+    \node (item) [item, right of=user] {Item};
+    \path [arrow] (user) edge node[above]{rating} node[below]{$\star\star\star\star\star$} (item);
+  \end{tikzpicture}
+  \caption{Consumption with ratings data model supporting recommendations}
+  \label{fig:rec_dm2}
 \end{figure}
 
 The data model extended by ratings, depicted in Figure \ref{fig:rec_dm2} can be used for example for movie streaming services and e-commerce shops. Ratings are oftentimes necessary to make useful recommendations. For example, it is not solely important, if a user watched a movie, but also if the user liked or disliked the movie.
@@ -63,13 +63,13 @@ The data model extended by ratings, depicted in Figure \ref{fig:rec_dm2} can be 
 Next to consumption and rating data models supporting recommendations, there is an even simpler model, which supports recommender systems. In the social data model, no distinction is made between users and items. Users are both the subject and object of the recommendation.
 
 \begin{figure}[H]
-	\centering
-	\begin{tikzpicture}[node distance=6cm]
-		\node (user) [user] {User};
-		\path [arrow] (user) edge[loop right] node[right]{related} (user);
-	\end{tikzpicture}
-	\caption{Social data model supporting recommendations}
-	\label{fig:rec_dm3}
+  \centering
+  \begin{tikzpicture}[node distance=6cm]
+    \node (user) [user] {User};
+    \path [arrow] (user) edge[loop right] node[right]{related} (user);
+  \end{tikzpicture}
+  \caption{Social data model supporting recommendations}
+  \label{fig:rec_dm3}
 \end{figure}
 
 The social data model is often sufficient for describing the special recommendations use-case of friend suggestions.
@@ -79,13 +79,13 @@ The social data model is often sufficient for describing the special recommendat
 The social data model for recommendations can, just as the consumption data model, be extended to include ratings.
 
 \begin{figure}[H]
-	\centering
-	\begin{tikzpicture}[node distance=6cm]
-		\node (user) [user] {User};
-		\path [arrow] (user) edge[loop right] node[right]{rating} node[left]{$\star\star\star$} (user);
-	\end{tikzpicture}
-	\caption{Social data model supporting recommendations}
-	\label{fig:rec_dm4}
+  \centering
+  \begin{tikzpicture}[node distance=6cm]
+    \node (user) [user] {User};
+    \path [arrow] (user) edge[loop right] node[right]{rating} node[left]{$\star\star\star$} (user);
+  \end{tikzpicture}
+  \caption{Social data model supporting recommendations}
+  \label{fig:rec_dm4}
 \end{figure}
 
 In social networks, the social data model is mostly sufficient for friend suggestion recommendations since the edge between users signifies a positive connection and is not rated in the popular social networks. Nevertheless, the rated social data model can be applicable in use-cases like online dating, where users often like and dislike or quantitatively rate other users or, for example, social scoring applications, where customers rate employees on their performance.
@@ -113,29 +113,29 @@ CF uses the known preferences of a set of users to make predictions or recommend
 Examine the graph dataset in Figure \ref{fig:rec_cf1} for a simple example to clarify collaborative filtering (CF):
 
 \begin{figure}[H]
-	\centering
-	\begin{tikzpicture}[node distance=4.2cm]
-		\node (A) [user] {User A};
-		\node (B) [user, right of=A] {User B};
-		\node (C) [user, below of=A] {User C};
-		\node (1a) [item, above left of=A] {Pizza};
-		\node (1b) [item, above right of=B] {Pizza};
-		\node (2a) [item, left of=A] {Salad};
-		\node (2b) [item, right of=B] {Salad};
-		\node (3b) [item, below right of=B] {Coke};
-		\node (4c) [item, left of=C] {Bicycle};
-		\node (5c) [item, below of=C] {Air Pump};
+  \centering
+  \begin{tikzpicture}[node distance=4.2cm]
+    \node (A) [user] {User A};
+    \node (B) [user, right of=A] {User B};
+    \node (C) [user, below of=A] {User C};
+    \node (1a) [item, above left of=A] {Pizza};
+    \node (1b) [item, above right of=B] {Pizza};
+    \node (2a) [item, left of=A] {Salad};
+    \node (2b) [item, right of=B] {Salad};
+    \node (3b) [item, below right of=B] {Coke};
+    \node (4c) [item, left of=C] {Bicycle};
+    \node (5c) [item, below of=C] {Air Pump};
 
-		\path [arrow] (A) edge node[right]{buy} (1a);
-		\path [arrow] (A) edge node[above]{buy} (2a);
-		\path [arrow] (B) edge node[left]{buy} (1b);
-		\path [arrow] (B) edge node[above]{buy} (2b);
-		\path [arrow] (B) edge node[right]{buy} (3b);
-		\path [arrow] (C) edge node[above]{buy} (4c);
-		\path [arrow] (C) edge node[above]{buy} (5c);
-	\end{tikzpicture}
-	\caption{Example consumption dataset with users A, B, and C, and items pizza, salad, coke, bicycle, and airpump}
-	\label{fig:rec_cf1}
+    \path [arrow] (A) edge node[right]{buy} (1a);
+    \path [arrow] (A) edge node[above]{buy} (2a);
+    \path [arrow] (B) edge node[left]{buy} (1b);
+    \path [arrow] (B) edge node[above]{buy} (2b);
+    \path [arrow] (B) edge node[right]{buy} (3b);
+    \path [arrow] (C) edge node[above]{buy} (4c);
+    \path [arrow] (C) edge node[above]{buy} (5c);
+  \end{tikzpicture}
+  \caption{Example consumption dataset with users A, B, and C, and items pizza, salad, coke, bicycle, and airpump}
+  \label{fig:rec_cf1}
 \end{figure}
 
 Now consider what a good recommendation system would do. A rational recommendation system will first examine the tastes or preferences of the included users. It will then evaluate how similar users are based on their tastes. In real-world cases, the similarity between users can also be determined by user metadata attributes (see Section \ref{sec:rec_content}).
@@ -145,30 +145,30 @@ There are three possible similarity relationships between the three users. Users
 The evaluation results in a new similarity edge between Users A and B, which can be seen in Figure \ref{fig:rec_cf2}.
 
 \begin{figure}[H]
-	\centering
-	\begin{tikzpicture}[node distance=4.2cm]
-		\node (A) [user] {User A};
-		\node (B) [user, right of=A] {User B};
-		\node (C) [user, below of=A] {User C};
-		\node (1a) [item, above left of=A] {Pizza};
-		\node (1b) [item, above right of=B] {Pizza};
-		\node (2a) [item, left of=A] {Salad};
-		\node (2b) [item, right of=B] {Salad};
-		\node (3b) [item, below of=B] {Coke};
-		\node (4c) [item, left of=C] {Bicycle};
-		\node (5c) [item, below left of=C] {Air Pump};
+  \centering
+  \begin{tikzpicture}[node distance=4.2cm]
+    \node (A) [user] {User A};
+    \node (B) [user, right of=A] {User B};
+    \node (C) [user, below of=A] {User C};
+    \node (1a) [item, above left of=A] {Pizza};
+    \node (1b) [item, above right of=B] {Pizza};
+    \node (2a) [item, left of=A] {Salad};
+    \node (2b) [item, right of=B] {Salad};
+    \node (3b) [item, below of=B] {Coke};
+    \node (4c) [item, left of=C] {Bicycle};
+    \node (5c) [item, below left of=C] {Air Pump};
 
-		\path [bi-arrow] (A) edge node[above]{similar} (B);
-		\path [arrow] (A) edge node[right]{buy} (1a);
-		\path [arrow] (A) edge node[above]{buy} (2a);
-		\path [arrow] (B) edge node[left]{buy} (1b);
-		\path [arrow] (B) edge node[above]{buy} (2b);
-		\path [arrow] (B) edge node[right]{buy} (3b);
-		\path [arrow] (C) edge node[above]{buy} (4c);
-		\path [arrow] (C) edge node[above]{buy} (5c);
-	\end{tikzpicture}
-	\caption{Example consumption dataset with user similarities determined}
-	\label{fig:rec_cf2}
+    \path [bi-arrow] (A) edge node[above]{similar} (B);
+    \path [arrow] (A) edge node[right]{buy} (1a);
+    \path [arrow] (A) edge node[above]{buy} (2a);
+    \path [arrow] (B) edge node[left]{buy} (1b);
+    \path [arrow] (B) edge node[above]{buy} (2b);
+    \path [arrow] (B) edge node[right]{buy} (3b);
+    \path [arrow] (C) edge node[above]{buy} (4c);
+    \path [arrow] (C) edge node[above]{buy} (5c);
+  \end{tikzpicture}
+  \caption{Example consumption dataset with user similarities determined}
+  \label{fig:rec_cf2}
 \end{figure}
 
 Now that the similarity between users is determined and can be utilized by the recommender system for computing recommendations for users to consume items, the tastes of similar users can be used to recommend the consumption of items to other users.
@@ -176,31 +176,31 @@ Now that the similarity between users is determined and can be utilized by the r
 User A has similar tastes to user B. from the items consumed by user B, one is not consumed by user A: coke. The recommender system will recommend user A to consume coke.
 
 \begin{figure}[H]
-	\centering
-	\begin{tikzpicture}[node distance=4.2cm]
-		\node (A) [user] {User A};
-		\node (B) [user, right of=A] {User B};
-		\node (C) [user, below of=A] {User C};
-		\node (1a) [item, above left of=A] {Pizza};
-		\node (1b) [item, above right of=B] {Pizza};
-		\node (2a) [item, left of=A] {Salad};
-		\node (2b) [item, right of=B] {Salad};
-		\node (3b) [item, below of=B] {Coke};
-		\node (4c) [item, left of=C] {Bicycle};
-		\node (5c) [item, below left of=C] {Air Pump};
+  \centering
+  \begin{tikzpicture}[node distance=4.2cm]
+    \node (A) [user] {User A};
+    \node (B) [user, right of=A] {User B};
+    \node (C) [user, below of=A] {User C};
+    \node (1a) [item, above left of=A] {Pizza};
+    \node (1b) [item, above right of=B] {Pizza};
+    \node (2a) [item, left of=A] {Salad};
+    \node (2b) [item, right of=B] {Salad};
+    \node (3b) [item, below of=B] {Coke};
+    \node (4c) [item, left of=C] {Bicycle};
+    \node (5c) [item, below left of=C] {Air Pump};
 
-		\path [bi-arrow] (A) edge node[above]{similar} (B);
-		\path [arrow] (A) edge node[right]{buy} (1a);
-		\path [arrow] (A) edge node[above]{buy} (2a);
-		\path [arrow] (B) edge node[left]{buy} (1b);
-		\path [arrow] (B) edge node[above]{buy} (2b);
-		\path [arrow] (B) edge node[right]{buy} (3b);
-		\path [arrow] (C) edge node[above]{buy} (4c);
-		\path [arrow] (C) edge node[above]{buy} (5c);
-		\path [arrow] (3b) edge node[left]{recommend} (A);
-	\end{tikzpicture}
-	\caption{Example consumption dataset with recommendation computed by collaborative filtering (CF)}
-	\label{fig:rec_cf3}
+    \path [bi-arrow] (A) edge node[above]{similar} (B);
+    \path [arrow] (A) edge node[right]{buy} (1a);
+    \path [arrow] (A) edge node[above]{buy} (2a);
+    \path [arrow] (B) edge node[left]{buy} (1b);
+    \path [arrow] (B) edge node[above]{buy} (2b);
+    \path [arrow] (B) edge node[right]{buy} (3b);
+    \path [arrow] (C) edge node[above]{buy} (4c);
+    \path [arrow] (C) edge node[above]{buy} (5c);
+    \path [arrow] (3b) edge node[left]{recommend} (A);
+  \end{tikzpicture}
+  \caption{Example consumption dataset with recommendation computed by collaborative filtering (CF)}
+  \label{fig:rec_cf3}
 \end{figure}
 
 Ultimately, a recommendation has been determined through collaborative filtering (CF): 'User A is recommended to consume coke.'
@@ -211,64 +211,64 @@ Ultimately, a recommendation has been determined through collaborative filtering
 Just as for consumption datasets, collaborative filtering (CF) can be used to compute recommendations on social datasets as well. Consider a simple example for determining recommendations with CF on a social dataset.
 
 \begin{figure}[H]
-	\centering
-	\begin{tikzpicture}[node distance=6cm]
-		\node (A) [user] {User A};
-		\node (B) [user, below left of=A] {User B};
-		\node (C) [user, below right of=A] {User C};
-		\node (D) [user, below right of=B] {User D};
-		\node (E) [user, above right of=C] {User E};
+  \centering
+  \begin{tikzpicture}[node distance=6cm]
+    \node (A) [user] {User A};
+    \node (B) [user, below left of=A] {User B};
+    \node (C) [user, below right of=A] {User C};
+    \node (D) [user, below right of=B] {User D};
+    \node (E) [user, above right of=C] {User E};
 
-		\path [line] (A) edge (B);
-		\path [line] (A) edge (C);
-		\path [line] (B) edge (D);
-		\path [line] (C) edge (D);
-		\path [line] (C) edge (E);
-	\end{tikzpicture}
-	\caption{Example social dataset with users A, B, C, D, and E}
-	\label{fig:rec_cf4}
+    \path [line] (A) edge (B);
+    \path [line] (A) edge (C);
+    \path [line] (B) edge (D);
+    \path [line] (C) edge (D);
+    \path [line] (C) edge (E);
+  \end{tikzpicture}
+  \caption{Example social dataset with users A, B, C, D, and E}
+  \label{fig:rec_cf4}
 \end{figure}
 
 Examining the above example, it can be seen that there are four users, A, B, C, D, and E. The edges signify friendships. The set of friends of each user is as follows:
 
 \begin{center}
-	\begin{tabular}{ c | c }
-		user & friends \\
-		\hline
-		A    & B, C    \\
-		B    & A, D    \\
-		C    & A, D, E \\
-		D    & B, C    \\
-		E    & C
-	\end{tabular}
+  \begin{tabular}{ c | c }
+    user & friends \\
+    \hline
+    A    & B, C    \\
+    B    & A, D    \\
+    C    & A, D, E \\
+    D    & B, C    \\
+    E    & C
+  \end{tabular}
 \end{center}
 
 All non-existing friendship between users are determined:
 
 \begin{center}
-	\begin{tabular}{ c | c }
-		user & non-friends \\
-		\hline
-		A    & D, E        \\
-		B    & C, E        \\
-		C    & B           \\
-		D    & A, E        \\
-		E    & A, B, D
-	\end{tabular}
+  \begin{tabular}{ c | c }
+    user & non-friends \\
+    \hline
+    A    & D, E        \\
+    B    & C, E        \\
+    C    & B           \\
+    D    & A, E        \\
+    E    & A, B, D
+  \end{tabular}
 \end{center}
 
 For all non-existing friendships, the support is determined. The support of a non-existing friendship is defined as the number of common friends between the two users of the non-existing friendship.
 
 \begin{center}
-	\begin{tabular}{ c | c | c }
-		non-friendship & common friends & support \\
-		\hline
-		AD             & B, C           & 2       \\
-		BC             & A, D           & 2       \\
-		AE             & C              & 1       \\
-		DE             & C              & 1       \\
-		BE             & \empty         & 0
-	\end{tabular}
+  \begin{tabular}{ c | c | c }
+    non-friendship & common friends & support \\
+    \hline
+    AD             & B, C           & 2       \\
+    BC             & A, D           & 2       \\
+    AE             & C              & 1       \\
+    DE             & C              & 1       \\
+    BE             & \empty         & 0
+  \end{tabular}
 \end{center}
 
 The non-friendships are sorted by support descending. The non-friendships with the highest support of value $2$ are the strongest recommendation of this simple example: AD and BC. All non-friendships between users and D are weaker recommendations because they have only at most a value $1$ support.
@@ -276,24 +276,24 @@ The non-friendships are sorted by support descending. The non-friendships with t
 The evaluation of this simple example for social datasets of the collaborative filtering (CF) method for recommender systems leads to the following graph with recommendations:
 
 \begin{figure}[H]
-	\centering
-	\begin{tikzpicture}[node distance=6cm]
-		\node (A) [user] {User A};
-		\node (B) [user, below left of=A] {User B};
-		\node (C) [user, below right of=A] {User C};
-		\node (D) [user, below right of=B] {User D};
-		\node (E) [user, above right of=C] {User E};
+  \centering
+  \begin{tikzpicture}[node distance=6cm]
+    \node (A) [user] {User A};
+    \node (B) [user, below left of=A] {User B};
+    \node (C) [user, below right of=A] {User C};
+    \node (D) [user, below right of=B] {User D};
+    \node (E) [user, above right of=C] {User E};
 
-		\path [line] (A) edge (B);
-		\path [line] (A) edge (C);
-		\path [line] (B) edge (D);
-		\path [line] (C) edge (D);
-		\path [line] (C) edge (E);
-		\path [bi-arrow] (A) edge node[above right]{recommend} (D);
-		\path [bi-arrow] (B) edge node[below left]{recommend} (C);
-	\end{tikzpicture}
-	\caption{Example social dataset with recommendations computed by collaborative filtering (CF)}
-	\label{fig:rec_cf5}
+    \path [line] (A) edge (B);
+    \path [line] (A) edge (C);
+    \path [line] (B) edge (D);
+    \path [line] (C) edge (D);
+    \path [line] (C) edge (E);
+    \path [bi-arrow] (A) edge node[above right]{recommend} (D);
+    \path [bi-arrow] (B) edge node[below left]{recommend} (C);
+  \end{tikzpicture}
+  \caption{Example social dataset with recommendations computed by collaborative filtering (CF)}
+  \label{fig:rec_cf5}
 \end{figure}
 
 Figure \ref{fig:rec_cf5} shows the two most supported recommendations with the support of two mutual friends for the user pairs A and D as well as B and C.
@@ -312,7 +312,7 @@ Items attributes are widely domain-specific. For the example of movie recommende
 
 Collaboration filter (CF) methods, suffer from the cold start problem, which describes the scenario where new users, who do not yet have many interactions with other users and items, will not get valuable recommendations from recommender systems working solely with CF methods. Content-based recommender systems suffer far less from the cold start problem than CF methods because users attributes are oftentimes available immediately after registration.\cite{Rocca19}
 
-In their \citeyear{Pereira2016SurveyOC} paper \citetitle{Pereira2016SurveyOC}, \citeauthor{Pereira2016SurveyOC} survey content based recommender systems.
+In their \citeyear{Lops2011SurveyCB} paper \citetitle{Lops2011SurveyCB}, \citeauthor{Lops2011SurveyCB} survey content based recommender systems.
 
 While content-based recommender systems do provide the advantage of not suffering from the cold start problem as CF methods do, solely content-based recommender systems miss a great part of the available data in terms of user and item interactions. Solely content-based recommender systems will not further be considered in this work.
 
@@ -321,10 +321,10 @@ While content-based recommender systems do provide the advantage of not sufferin
 In their \citeyear{ano2017HybridRS} paper \citetitle{ano2017HybridRS}, \citeauthor{ano2017HybridRS} identify four types of recommendation strategies as listed below.\cite{ano2017HybridRS}
 
 \begin{enumerate}
-	\item Collaborative Filtering (CF)
-	\item Content Based Filtering
-	\item Demographic Filtering
-	\item Knowledge Based Filtering
+  \item Collaborative Filtering (CF)
+  \item Content Based Filtering
+  \item Demographic Filtering
+  \item Knowledge Based Filtering
 \end{enumerate}
 
 Collaborative filtering (CF) was examined in detail in Section \ref{sec:rec_cf} and is the recommendation strategy of the focus of this work because Graph and community embedding is used to generate recommendations based on the CF assumption that the graph of users and items contains information valuable for recommendations.
@@ -412,10 +412,10 @@ Utilizing the top-$N$ approach with hit-rate to evaluating recommender systems i
 Four main graph data models for recommender systems are differentiated:
 
 \begin{enumerate}
-	\item Consumption: A user consumes an item.
-	\item Rated Consumption: A user consumes an item. The user rates the item.
-	\item Social: A user relates to another user.
-	\item Rated Social: A user relates to another user. The user rates the other user.
+  \item Consumption: A user consumes an item.
+  \item Rated Consumption: A user consumes an item. The user rates the item.
+  \item Social: A user relates to another user.
+  \item Rated Social: A user relates to another user. The user rates the other user.
 \end{enumerate}
 
 The most prominent and widely researched concept of recommender systems collaborative filtering (CF) is based on the assumption that users like items similar to other items they like and items that are liked by other users with similar tastes.\cite{Grover17} Content-based recommendation methods use attributes on the entities user and item for determining a recommendation. Collaborative filtering and content-based methods can be used with demographic filtering and knowledge-based filtering in different combinations to create hybrid systems combining the advantages of each method into one superior method.\cite{Amatriain2013BigP}

@@ -9,7 +9,7 @@ Recommendations, in form of top-$N$ recommendations for each testing user, are g
 
 The method of generating friend suggestions using ComE BGMM+VI embeddings and the smallest-distance approach is applied to the \citetitle{social_circles_fb} graph. The resulting friend suggestions are examined and presented in Chapter \ref{ch:Facebook}.
 
-Results are evaluated using a top-$N$ approach with hit-rate as the ultimate metric of evaluation. The top-$N$ approach with hit-rate is described in further detail in Section \ref{sec:topn_hitrate}. Evaluation of the top-$N$ social recommendations is shared in Section \ref{sec:fb_eval}.
+Results are evaluated using a top-$N$ approach with hit-rate as the metric of evaluation. The top-$N$ approach with hit-rate is described in further detail in Section \ref{sec:topn_hitrate}. Results are presented in Section \ref{sec:fb_eval}.
 
 \section{Dataset: Facebook Social Circles}
 \label{sec:fb_dataset}
@@ -24,52 +24,50 @@ The \citetitle{social_circles_fb} dataset was downloaded from the \citeauthor{so
 The \citetitle{social_circles_fb} dataset was sourced from the profile and network data of ten ego-networks (egonets) through a custom Facebook app by \citeauthor{social_circles_in_ego_networks} as part of their \citeyear{social_circles_in_ego_networks} article \citetitle{social_circles_in_ego_networks}.\cite{social_circles_in_ego_networks}
 
 \begin{figure}[H]
-	\centering
-	\includegraphics[width=1\textwidth]{images/fb/egonet.png}
-	\caption{Illustrative example of an ego-networks from \citetitle{social_circles_in_ego_networks} by \citeauthor{social_circles_in_ego_networks}.\cite{social_circles_in_ego_networks}}
-	\label{fig:egonet}
+  \centering
+  \includegraphics[width=1\textwidth]{images/fb/egonet.png}
+  \caption{Illustrative example of an ego-networks from \citetitle{social_circles_in_ego_networks} by \citeauthor{social_circles_in_ego_networks}.\cite{social_circles_in_ego_networks}}
+  \label{fig:egonet}
 \end{figure}
 
 Figure \ref{fig:egonet} shows an example illustration of the ego-network of user $u$. User $u$ has direct connections to $v_i$, called alters. These alters in turn can be connected to each other and build circles of users through real-world contexts, like family members, highschool friends, or college friends
 
 \citeauthor{social_circles_in_ego_networks} obtained profile and network data from ten Facebook ego-networks, consisting of 193 circles, 4039 users (nodes), and 88234 friendships (edges) with a custom-built Facebook application and survey. On average, the ten users identified 19 circles in their ego-networks, with an average of 22 friends per circle.\cite{social_circles_in_ego_networks}
 
-The \citetitle{social_circles_fb} dataset was published for download at \citeurl{social_circles_fb} by the Stanford Network Analysis Project (SNAP).\cite{social_circles_fb}
-
 \subsection{Dataset Statistics}
 
 The following dataset statistics are published with the \citetitle{social_circles_fb} dataset at \citeurl{social_circles_fb}:
 
 \begin{table}[H]
-	\centering
-	\begin{tabular}{ l | r }
-		Attribute                        & Value     \\
-		\hline
-		\hline
-		Nodes                            & $4039$    \\
-		\hline
-		Edges                            & $88234$   \\
-		\hline
-		Nodes in largest WCC             & $4039$    \\
-		\hline
-		Edges in largest WCC             & $88234$   \\
-		\hline
-		Nodes in largest SCC             & $4039$    \\
-		\hline
-		Edges in largest SCC             & $88234$   \\
-		\hline
-		Average clustering coefficient   & $0.6055$  \\
-		\hline
-		Number of triangles              & $1612010$ \\
-		\hline
-		Fraction of closed triangles     & $0.2647$  \\
-		\hline
-		Diameter (longest shortest path) & $8$       \\
-		\hline
-		90-percentile effective diameter & $4.7$     \\
-	\end{tabular}
-	\caption{Dataset statistics of the \citetitle{social_circles_fb} graph.\cite{social_circles_fb}}
-	\label{table:stats_FB}
+  \centering
+  \begin{tabular}{ l | r }
+    Attribute                        & Value     \\
+    \hline
+    \hline
+    Nodes                            & $4039$    \\
+    \hline
+    Edges                            & $88234$   \\
+    \hline
+    Nodes in largest WCC             & $4039$    \\
+    \hline
+    Edges in largest WCC             & $88234$   \\
+    \hline
+    Nodes in largest SCC             & $4039$    \\
+    \hline
+    Edges in largest SCC             & $88234$   \\
+    \hline
+    Average clustering coefficient   & $0.6055$  \\
+    \hline
+    Number of triangles              & $1612010$ \\
+    \hline
+    Fraction of closed triangles     & $0.2647$  \\
+    \hline
+    Diameter (longest shortest path) & $8$       \\
+    \hline
+    90-percentile effective diameter & $4.7$     \\
+  \end{tabular}
+  \caption{Dataset statistics of the \citetitle{social_circles_fb} graph.\cite{social_circles_fb}}
+  \label{table:stats_FB}
 \end{table}
 
 \subsection{WCC and SCC}
@@ -89,15 +87,15 @@ The maximum number of hops needed to connect two users is represented by the dia
 
 The \citetitle{social_circles_fb} graph's diameter or longest shortest path is 8, therefore all pairs of nodes are connected by at most 7 hops. While the diameter describes the graph spread at its maximum, the diameter is not the best measure for describing the average spread of the graph.
 
-A better measure for the average spread or connectivity of the graph the graph's maximal diameter or longest shortest path, is the 90-percentile effective diameter, which can be obtained by determining distances between all nodes on the graph, sorting the distances ascending, and finding the threshold for which $90\%$ of distances are smaller than the threshold and the remaining $10\%$ of distances are larger or equal to the threshold.\cite{kunegis_blog_path_length} The \citetitle{social_circles_fb}'s 90-percentile effective diameter is reported to be $4.7$.\cite{social_circles_fb}
+A better measure for a graph's average spread or connectivity is the graph's maximal diameter or longest shortest path, is the 90-percentile effective diameter, which can be obtained by determining distances between all nodes on the graph, sorting the distances ascending, and finding the threshold for which $90\%$ of distances are smaller than the threshold and the remaining $10\%$ of distances are larger or equal to the threshold.\cite{kunegis_blog_path_length} The \citetitle{social_circles_fb}'s 90-percentile effective diameter is reported to be $4.7$.\cite{social_circles_fb}
 
 In his \citeyear{kunegis_blog_path_length} blogpost \citetitle{kunegis_blog_path_length}, \citeauthor{kunegis_blog_path_length} determins the 90-percentile effective diameter of the \cite{slashdot_dataset} dataset to be $4.71$.\cite{kunegis_blog_path_length} The \cite{slashdot_dataset} social network dataset is therefore comparable to the \citetitle{social_circles_fb} dataset in terms of connectivity, even though the \citetitle{slashdot_dataset} dataset allows for multiple types of edges, while the \citetitle{social_circles_fb} dataset has only one type of edge: friendship. The \citetitle{slashdot_dataset} dataset, which was scraped from the Slashdot website's Slashdot Zoo feature, is further explored and described by \citeauthor{DBLP:phd/de/Kunegis2011} is his \citeyear{DBLP:phd/de/Kunegis2011} PhD thesis \citetitle{DBLP:phd/de/Kunegis2011}. The \citetitle{slashdot_dataset} dataset was first published in the \citeyear{slashdot} paper \citetitle{slashdot}.\cite{slashdot} In the year \citeyear{KONECT} the \citetitle{slashdot_dataset} dataset was then released along with many other datasets as part of the \citetitle{KONECT} publication by \citeauthor{KONECT}.\cite{KONECT} We note that a 90-percentile effective diameter of around $4.7$ is therefore a common observation for a social network graph dataset.
 
 \begin{figure}[H]
-	\centering
-	\includegraphics[width=0.6\textwidth]{images/fb/sdos.jpg}
-	\caption{Illustrative example of the six degrees of separation concept.\cite{Zhang2009SixDO}}
-	\label{fig:sdos}
+  \centering
+  \includegraphics[width=0.6\textwidth]{images/fb/sdos.jpg}
+  \caption{Illustrative example of the six degrees of separation concept.\cite{Zhang2009SixDO}}
+  \label{fig:sdos}
 \end{figure}
 
 A social graph's diameter of $8$ and a 90-percentile effective diameter of $4.7$ are in the same order of magnitude, and therefore aligned to the concept of \textit{six degrees of separation}. \textit{Six degrees of separation} is the concept, that any two people on this planet can be connected by an average number of six hops.\cite{Zhang2009SixDO} Figure \ref{fig:sdos} shows an illustrative example of the \textit{six degrees of separation} concept obtained from the \citeyear{Zhang2009SixDO} paper \citetitle{Zhang2009SixDO} by \citeauthor{Zhang2009SixDO}.\cite{Zhang2009SixDO} In their paper \citetitle{Zhang2009SixDO}, \citeauthor{Zhang2009SixDO} present their mathematical analysis and measurements suggesting, that the concept of six degrees of separation hold in the online sphere of social media as well or even especially, in comparison to real-world connections.\cite{Zhang2009SixDO} \citeauthor{Lawrence2015AnalysisOS} further examine the concept of six degrees of separation in their \citeyear{Lawrence2015AnalysisOS} paper \citetitle{Lawrence2015AnalysisOS} with explicit reference to the Facebook social network.\cite{Lawrence2015AnalysisOS}
@@ -105,10 +103,10 @@ A social graph's diameter of $8$ and a 90-percentile effective diameter of $4.7$
 \subsection{Communities}
 
 \begin{figure}[H]
-	\centering
-	\includegraphics[width=0.6\textwidth]{images/fb/graph.png}
-	\caption{\citetitle{social_circles_fb} graph plotted with the Python network package networkx and spring layout.\cite{networkx}}
-	\label{fig:fb_graph}
+  \centering
+  \includegraphics[width=0.6\textwidth]{images/fb/graph.png}
+  \caption{\citetitle{social_circles_fb} graph plotted with the Python network package networkx and spring layout.\cite{networkx}}
+  \label{fig:fb_graph}
 \end{figure}
 
 Figure \ref{fig:fb_graph} shows the \citetitle{social_circles_fb} dataset plotted as a graph with the Python network package networkx and integrated spring layout.\cite{networkx}
@@ -125,13 +123,13 @@ To properly evaluate the friend suggestion recommendations generated in Section 
 To determine the best training-testing split for the data, first, the whole \citetitle{social_circles_fb} graph is explored.
 
 \begin{figure}[H]
-	\centering
-	\includegraphics[width=1\textwidth]{images/fb/degree_hist.png}
-	\caption{\citetitle{social_circles_fb} graph's degree histogram plotted with \citetitle{jeff_reback_2020_3964380}.\cite{jeff_reback_2020_3964380, mckinney-proc-scipy-2010}}
-	\label{fig:fb_degree_hist}
+  \centering
+  \includegraphics[width=1\textwidth]{images/fb/degree_hist.png}
+  \caption{\citetitle{social_circles_fb} graph's degree histogram plotted with \citetitle{jeff_reback_2020_3964380}.\cite{jeff_reback_2020_3964380, mckinney-proc-scipy-2010}}
+  \label{fig:fb_degree_hist}
 \end{figure}
 
-Figure \ref{fig:fb_degree_hist} shows the distribution of node's degrees, in other words user's friend count, of the \citetitle{social_circles_fb} graph. The friend counts are Pareto distributed for the \citetitle{social_circles_fb} graph. A Pareto distribution describes is characterized by the observation, that the majority of nodes have a small number of connections, while a few nodes have the majority of connections.\cite{Newman2004PowerLP}
+Figure \ref{fig:fb_degree_hist} shows the distribution of node's degrees, in other words user's friend count, of the \citetitle{social_circles_fb} graph. The friend counts are Pareto distributed for the \citetitle{social_circles_fb} graph. A Pareto distribution describes is characterized by the observation, that the majority of nodes have a small number of connections, while a few nodes have the majority of connections.\cite{Newman_2005}
 
 Since many users, in the \citetitle{social_circles_fb} graph, have a low number of friends, recommendations are not computed for all users, but only for users with at least $50$ friends. The threshold of $50$ friends for considering users for the testing dataset has to be set because generating friend suggestions solely based on the friendship graph's structure for users who are not established in the structure seems counter-intuitive. $1169$ of the 4039 users of the \citetitle{social_circles_fb} graph have at least $50$ connections and will be used for testing friend suggestions.
 
@@ -151,43 +149,43 @@ Similar to the process described in Section \ref{sec:srec_visual}, recommendatio
 Community embeddings for the \citetitle{social_circles_fb} testing-graph are generated by running ComE BGMM+VI with the hyperparameters displayed in Table \ref{table:params_fb}. The specific procedure of generating embeddings is described in detail in Section \ref{sec:srec_visual_rec_come} for the small Karateclub dataset as a visual example.
 
 \begin{table}[H]
-	\centering
-	\begin{tabular}{ l | c | r }
-		parameter                    & notation & value     \\
-		\hline
-		\hline
-		number\_walks                & $\gamma$ & $10$      \\
-		\hline
-		walk\_length                 & $\ell$   & $80$      \\
-		\hline
-		representation\_size         & $D$      & $128$     \\
-		\hline
-		num\_workers                 & \empty   & $10$      \\
-		\hline
-		num\_iter                    & \empty   & $3$       \\
-		\hline
-		reg\_covar                   & \empty   & $0.00001$ \\
-		\hline
-		batch\_size                  & \empty   & $50$      \\
-		\hline
-		window\_size                 & $\zeta$  & $10$      \\
-		\hline
-		negative                     & $m$      & $5$       \\
-		\hline
-		lr                           & \empty   & $0.025$   \\
-		\hline
-		alpha                        & $\alpha$ & $0.1$     \\
-		\hline
-		beta                         & $\beta$  & $0.1$     \\
-		\hline
-		down\_sampling               & \empty   & $0.0$     \\
-		\hline
-		communities                  & $K$      & $10$      \\
-		\hline
-		weight\_concentration\_prior & $\Gamma$ & $10^{-5}$ \\
-	\end{tabular}
-	\caption{Hyperparameters used for the \citetitle{social_circles_fb} dataset for generating friend suggestions. See Table \ref{table:params_ComE} for descriptions of hyperparameters.}
-	\label{table:params_fb}
+  \centering
+  \begin{tabular}{ l | c | r }
+    parameter                    & notation & value     \\
+    \hline
+    \hline
+    number\_walks                & $\gamma$ & $10$      \\
+    \hline
+    walk\_length                 & $\ell$   & $80$      \\
+    \hline
+    representation\_size         & $D$      & $128$     \\
+    \hline
+    num\_workers                 & \empty   & $10$      \\
+    \hline
+    num\_iter                    & \empty   & $3$       \\
+    \hline
+    reg\_covar                   & \empty   & $0.00001$ \\
+    \hline
+    batch\_size                  & \empty   & $50$      \\
+    \hline
+    window\_size                 & $\zeta$  & $10$      \\
+    \hline
+    negative                     & $m$      & $5$       \\
+    \hline
+    lr                           & \empty   & $0.025$   \\
+    \hline
+    alpha                        & $\alpha$ & $0.1$     \\
+    \hline
+    beta                         & $\beta$  & $0.1$     \\
+    \hline
+    down\_sampling               & \empty   & $0.0$     \\
+    \hline
+    communities                  & $K$      & $10$      \\
+    \hline
+    weight\_concentration\_prior & $\Gamma$ & $10^{-5}$ \\
+  \end{tabular}
+  \caption{Hyperparameters used for the \citetitle{social_circles_fb} dataset for generating friend suggestions. See Table \ref{table:params_ComE} for descriptions of hyperparameters.}
+  \label{table:params_fb}
 \end{table}
 
 Figure \ref{table:params_fb} shows the hyperparameters used for running ComE BGMM+VI and generating node and community embeddings and assignments. Notice that the representation size $D$ has been set to $128$ instead of two as for the small Karate Club graph because two dimensions are not sufficient to capture the structure of the \citetitle{social_circles_fb} graph.
@@ -195,27 +193,27 @@ Figure \ref{table:params_fb} shows the hyperparameters used for running ComE BGM
 The node and community embeddings in $128$ dimensions cannot effectively be plotted, but two select dimensions of the node embeddings can be plotted to gain a narrow perspective on the resulting node embeddings.
 
 \begin{figure}[H]
-	\centering
-	\begin{subfigure}{.3\textwidth}
-		\centering
-		\includegraphics[width=1\linewidth]{images/fb/anim-0.png}
-		\caption{Iteration 1}
-	\end{subfigure}%
-	%
-	\begin{subfigure}{.3\textwidth}
-		\centering
-		\includegraphics[width=1\linewidth]{images/fb/anim-1.png}
-		\caption{Iteration 2}
-	\end{subfigure}%
-	%
-	\begin{subfigure}{.3\textwidth}
-		\centering
-		\includegraphics[width=1\linewidth]{images/fb/anim-2.png}
-		\caption{Iteration 3}
-	\end{subfigure}%
-	%
-	\caption{The first two dimensions of the resulting node embeddings after one, two, and three iterations of ComE's closed loop algorithm.}
-	\label{fig:fb_emb_anim}
+  \centering
+  \begin{subfigure}{.3\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{images/fb/anim-0.png}
+    \caption{Iteration 1}
+  \end{subfigure}%
+  %
+  \begin{subfigure}{.3\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{images/fb/anim-1.png}
+    \caption{Iteration 2}
+  \end{subfigure}%
+  %
+  \begin{subfigure}{.3\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{images/fb/anim-2.png}
+    \caption{Iteration 3}
+  \end{subfigure}%
+  %
+  \caption{The first two dimensions of the resulting node embeddings after one, two, and three iterations of ComE's closed loop algorithm.}
+  \label{fig:fb_emb_anim}
 \end{figure}
 
 While Figure \ref{fig:fb_emb_anim} shows merely the first two dimensions, of the node embedding for the first, second, and third iteration of ComE, the general structure of communities is visible and the development of the node embedding shows the manifestation of higher-order proximity in the node embeddings.
@@ -223,13 +221,13 @@ While Figure \ref{fig:fb_emb_anim} shows merely the first two dimensions, of the
 Node are distributed over the $K=10$ communities as shown in the histogram in Figure \ref{fig:fb_emb_weights}:
 
 \begin{figure}[H]
-	\centering
-	\includegraphics[width=0.66\linewidth]{images/fb/weights.png}
-	\caption{Weights of communities with $K=10$.}
-	\label{fig:fb_emb_weights}
+  \centering
+  \includegraphics[width=0.66\linewidth]{images/fb/weights.png}
+  \caption{Weights of communities with $K=10$.}
+  \label{fig:fb_emb_weights}
 \end{figure}
 
-Tuning the number of communities and evaluating friend suggestions of multiple $K$'s is an idea of further interest to see the effect of $K$ on larger datasets and specifically the use-case of recommendations and specifically friend suggestions.
+Tuning the hyperparameters number of communities $K$ and representation size $D$ to optimize friend suggestions is an idea of further interest to be explored in future work. Especially, since in section \ref{sec:eval_DBLP_result_k} we noticed that ComE BGMM+VI does not drop communities $K$ for large embedding dimensionality $D$.
 
 \subsection{Computing Friend Suggestions}
 
@@ -245,17 +243,17 @@ Friend suggestions were generated for testing users of the \citetitle{social_cir
 The following two charts show the hit-rates for top-$N$ recommendations where $N$ is the number of recommendations tested. A recommendation is a hit if the top-$N$ recommendations include the testing edge, otherwise, a miss is counted. The hit-rate is the number of hits over all tests. Hit-rates are presented dependant on the number of recommendations $N$.
 
 \begin{figure}[H]
-	\centering
-	\includegraphics[width=1\textwidth]{images/fb/hit_rates.png}
-	\caption{Hit-rates of friend suggestions generated in Section \ref{sec:fb_rec} on linear $N$ scale.}
-	\label{fig:fb_hit_rates}
+  \centering
+  \includegraphics[width=1\textwidth]{images/fb/hit_rates.png}
+  \caption{Hit-rates of friend suggestions generated in Section \ref{sec:fb_rec} on linear $N$ scale.}
+  \label{fig:fb_hit_rates}
 \end{figure}
 
 \begin{figure}[H]
-	\centering
-	\includegraphics[width=1\textwidth]{images/fb/hit_rates_log.png}
-	\caption{Hit-rates of friend suggestions generated in Section \ref{sec:fb_rec} on log $N$ scale.}
-	\label{fig:fb_hit_rates_log}
+  \centering
+  \includegraphics[width=1\textwidth]{images/fb/hit_rates_log.png}
+  \caption{Hit-rates of friend suggestions generated in Section \ref{sec:fb_rec} on log $N$ scale.}
+  \label{fig:fb_hit_rates_log}
 \end{figure}
 
 Two hit-rate lines are shown. The blue line shows the hit-rates when generating recommendations by comparing all users (see Algorithm \ref{alg:friend_sug}). The orange line shows the hit-rate when generating recommendations from only users in the same community as the testing user (see Algorithm \ref{alg:friend_sug_com}).
@@ -266,11 +264,11 @@ Both $N$ to hit-rate relation plots are comprehendible, as the hit-rate, which i
 
 With only $N=10$, representing ten friend suggestions per testing user, a hit-rate of over $40\%$, when considering all users, or over $15\%$, when considering only users from the same community, is achieved. The simplest baseline would comprise selecting a random friend suggestion from the whole set of non-friend users. Using the random baseline, a hit-rate of under $0.025\%$ could be expected. It is advisable to generate more baselines including simple graph baselines to establish a stronger comparison of the results.
 
-In addition to the clear improvement over the random baseline, the achieved hit-rate of $15\%$ when considering only users of the same community with $K=10$ demonstrates better results than would be possible by selecting a random out of the $K=10$ communities per user. Selecting a random community per user, would limit the hit-rate to an upper bound of $\frac{100\%}{10\%} = 10\%$, while the Figure \ref{fig:fb_hit_rates} shows an upper-bound of the hit-rate of over $20\%$.
+In addition to the clear improvement over the random baseline, the achieved hit-rate of $15\%$ when considering only users of the same community with $K=10$ demonstrates better results than would be possible by selecting a random out of the $K=10$ communities per user. Selecting a random community per user, would limit the hit-rate to an upper bound of $\frac{100\%}{10} = 10\%$, while the Figure \ref{fig:fb_hit_rates} shows an upper-bound of the hit-rate of over $20\%$.
 
 In their \citeyear{Cremonesi2010PerformanceOR} paper \citetitle{Cremonesi2010PerformanceOR}, \citeauthor{Cremonesi2010PerformanceOR} evaluate multiple different recommender systems for item-based recommendations over a Movielense and Netflix dataset consisting of users and movies each. A hit-rate between around $5\%$ and $55\%$ is achieved overall used algorithms. While the Netflix and Movielense recommendations are item-based and the recommendations presented in this chapter are user-based, social, friend suggestion recommendations, the validity of the resulting hit-rate is still underlined.
 
-The achieved hit-rate of $40\%$ (or $15\%$) is comparable to similar recommendation research and can be applied to real business situations. Achieving a hit-rate of $40\%$ in friend suggestions means that in $40\%$ of cases, a user is inclined to send out a friend suggestion when he sees the recommendation.
+The achieved hit-rate of $40\%$ (or $15\%$) is comparable to similar recommendation research and is appliable to real business situations. Achieving a hit-rate of $40\%$ in friend suggestions means that in $40\%$ of cases, a user is inclined to send out a friend suggestion when he sees the recommendation.
 
 
 \section{Summary}

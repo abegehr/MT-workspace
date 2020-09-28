@@ -18,7 +18,7 @@ Evaluating graph embeddings, and specifically, community embeddings, on the use-
 
 The recent \citeyear{ComE} graph embeddings algorithm ComE is extended similarily to the \citeyear{ComE+} ComE+ by taking a Bayesian approach. The open-source code for the Bayesian approach to ComE's community embedding is published on GitHub\footnote{at \citeurl{ComE_BGMM_GH}} and serves as a contribution to community embedding research.\cite{ComE_BGMM_GH}
 
-Recommender systems are relevant in both business and academia.\cite{Amatriain2013BigP, Bobadilla2013RecommenderSS} With the gain in traction of research focusing on graph embeddings, some papers evaluating graph embeddings for recommender systems have been published very recently, most in the last two years.\cite{Sathish2019GraphEB, Palumbo2018AnEC, Palumbo2018KnowledgeGE, Palumbo2020entity2recPK, Wang2019UnifiedCF} In addition to the recent papers, \citeauthor{Palumbo2020} published his doctoral thesis on the topic of \citetitle{Palumbo2020} in \citeyear{Palumbo2020}.\cite{Palumbo2020} The publications show promising results, mostly for item-based recommendations, based on graph embeddings. Recommender systems based on community embeddings and specifically ComE have not been identified as of the date of writing.
+Recommender systems are relevant in both business and academia.\cite{Amatriain2013BigP, Bobadilla2013RecommenderSS} With the gain in traction of research focusing on graph embeddings, some papers evaluating graph embeddings for recommender systems have been published very recently, most in the last two years.\cite{Sathish2019GraphEB, Palumbo2018AnEC, Palumbo2018KnowledgeGE, Palumbo2020entity2recPK, Palumbo2017entity2rec, Wang2019UnifiedCF} In addition to the recent papers, \citeauthor{Palumbo2020} published his doctoral thesis on the topic of \citetitle{Palumbo2020} in \citeyear{Palumbo2020}.\cite{Palumbo2020} The publications show promising results, mostly for item-based recommendations, based on graph embeddings. Recommender systems based on community embeddings and specifically ComE have not been identified as of the date of writing.
 
 This work is academically relevant because a contemporary community embeddings algorithm is extended through a Bayesian approach and used to generate friend suggestion recommendations for social network data.
 
@@ -61,18 +61,18 @@ In Chapters \ref{ch:social_rec} and \ref{ch:Facebook}, recommendations are gener
 The primary sources of information are related to the following concepts:
 
 \begin{itemize}
-	\item graph embeddings
-	\item community embeddings
-	\item Gaussian mixture models (GMM)
-	\item expectation-maximization (EM)
-	\item Bayesian Gaussian mixture models (BGMM)
-	\item variational inference (VI)
-	\item recommender systems
+  \item graph embeddings
+  \item community embeddings
+  \item Gaussian mixture models (GMM)
+  \item expectation-maximization (EM)
+  \item Bayesian Gaussian mixture models (BGMM)
+  \item variational inference (VI)
+  \item recommender systems
 \end{itemize}
 
 The original ComE paper \citetitle{ComE} by \citeauthor{ComE} and the ComE+ paper \citetitle{ComE+} by \citeauthor{ComE+} in combination with the ComE source code have provided the basis and architecture for the community embeddings utilized in this work.\cite{ComE, ComE+, ComE_GH}
 
-Multiple surveys and articles on graph embeddings were consulted to build a full picture of the current state of graph embedding research. Especially the \citeyear{Goyal_2018} survey \citetitle{Goyal_2018} by \citeauthor{Goyal_2018} and the \citeyear{Rossi2019FromCT} paper \citetitle{Rossi2019FromCT} by \citeauthor{Rossi2019FromCT} have proven to be primary resources for understanding the current landscape of graph embedding research.\cite{Goyal_2018, Rossi2019FromCT}
+Multiple surveys and articles on graph embeddings were consulted to build a full picture of the current state of graph embedding research. Especially the \citeyear{Goyal_2018} survey \citetitle{Goyal_2018} by \citeauthor{Goyal_2018} and the \citeyear{rossi20tkdd-roles} paper \citetitle{rossi20tkdd-roles} by \citeauthor{rossi20tkdd-roles} have proven to be primary resources for understanding the current landscape of graph embedding research.\cite{Goyal_2018, rossi20tkdd-roles}
 
 On part of comparing the Bayesian Gaussian mixture model with variational inference to the Gaussian mixture model with expectation-maximization, the \citeyear{Bishop06} book \citetitle{Bishop06} by \citeauthor{Bishop06} includes essential statistics and information science knowledge and explanations.\cite{Bishop06}
 

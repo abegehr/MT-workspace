@@ -12,23 +12,23 @@ Node and community embeddings are computed on larger graph datasets, compared to
 To evaluate ComE GMM+EM and ComE BGMM+VI on the tasks graph visualization, community detection, and node classification, \citeauthor{ComE} use the following datasets, as presented in their  original \citeyear{ComE} paper \citetitle{ComE}:
 
 \begin{table}[H]
-	\centering
-	\begin{tabular}{ c || c | c | c | c | c }
-		\thead{graph                                                                                                                    \\$G=(V, E)$} & \thead{\#(node)\\$\abs{V}$} & \thead{\#(edge)\\$\abs{E}$} & \thead{\#(class)\\$K$} & \thead{\#(label)/node} & \thead{tasks} \\
-		\hline
-		\hline
-		\makecell{Blog Catalog} & \makecell{10,312} & \makecell{333,983}   & \makecell{39}  & \makecell{$\geq1$} & \makecell{d + c}     \\
-		\hline
-		\makecell{Flickr}       & \makecell{80,513} & \makecell{5,899,882} & \makecell{195} & \makecell{$\geq1$} & \makecell{d + c}     \\
-		\hline
-		\makecell{Wikipedia}    & \makecell{4,777}  & \makecell{184,812}   & \makecell{40}  & \makecell{$\geq1$} & \makecell{d + c}     \\
-		\hline
-		\makecell{DBLP}         & \makecell{13,184} & \makecell{48,018}    & \makecell{5}   & \makecell{$1$}     & \makecell{v + d + c} \\
-		\hline
-		\makecell{Karate Club}  & \makecell{34}     & \makecell{78}        & \makecell{2}   & \makecell{$\geq1$} & \makecell{v}         \\
-	\end{tabular}
-	\caption{Datasets used by \citeauthor{ComE} to evaluate ComE on graph visualization (v), community detection (d), and node classification (c).\cite{ComE}}
-	\label{table:evaluation_datasets}
+  \centering
+  \begin{tabular}{ c || c | c | c | c | c }
+    \thead{graph                                                                                                                    \\$G=(V, E)$} & \thead{\#(node)\\$\abs{V}$} & \thead{\#(edge)\\$\abs{E}$} & \thead{\#(class)\\$K$} & \thead{\#(label)/node} & \thead{tasks} \\
+    \hline
+    \hline
+    \makecell{Blog Catalog} & \makecell{10,312} & \makecell{333,983}   & \makecell{39}  & \makecell{$\geq1$} & \makecell{d + c}     \\
+    \hline
+    \makecell{Flickr}       & \makecell{80,513} & \makecell{5,899,882} & \makecell{195} & \makecell{$\geq1$} & \makecell{d + c}     \\
+    \hline
+    \makecell{Wikipedia}    & \makecell{4,777}  & \makecell{184,812}   & \makecell{40}  & \makecell{$\geq1$} & \makecell{d + c}     \\
+    \hline
+    \makecell{DBLP}         & \makecell{13,184} & \makecell{48,018}    & \makecell{5}   & \makecell{$1$}     & \makecell{v + d + c} \\
+    \hline
+    \makecell{Karate Club}  & \makecell{34}     & \makecell{78}        & \makecell{2}   & \makecell{$\geq1$} & \makecell{v}         \\
+  \end{tabular}
+  \caption{Datasets used by \citeauthor{ComE} to evaluate ComE on graph visualization (v), community detection (d), and node classification (c).\cite{ComE}}
+  \label{table:evaluation_datasets}
 \end{table}
 
 \citeauthor{ComE} use the listed datasets for evaluating ComE. The table shows the dataset name, node count, edge count, class count, labels per node, as well as evaluated tasks. In Chapter \ref{ch:come_visual}, the Karate Club dataset was used for a comparison of the graph visualization over ComE GMM+EM and ComE BGMM+VI. In this chapter ComE BGMM+VI will be evaluated against the DBLP dataset on the tasks community detection and node classification.
@@ -45,8 +45,8 @@ To properly evaluate the proposed algorithm ComE BGMM+VI, proven evaluation metr
 For the task \textit{community detection}, the resulting community embeddings are evaluated with Conductance and Normalized Mutual Information (NMI):
 
 \begin{itemize}
-	\item Conductance: the fraction of total edge volume that points outside the community.\cite{DBLP:journals_corr_abs-1205-6233} The conductance over multiple communities of a graph considers the minimum of each community's conductance. Smaller conductance represents a denser community concerning the graph and therefore is considered better than higher conductance.
-	\item Normalized Mutual Information (NMI): normalization of the mutual information (MI) score between 0 (no mutual information) and 1 (perfect correlation). Mutual information is independent of the absolute values of the labels and considers only information content.\cite{scikit-learn} Higher NMI is better.
+  \item Conductance: the fraction of total edge volume that points outside the community.\cite{10.1007/s10115-013-0693-z} The conductance over multiple communities of a graph considers the minimum of each community's conductance. Smaller conductance represents a denser community concerning the graph and therefore is considered better than higher conductance.
+  \item Normalized Mutual Information (NMI): normalization of the mutual information (MI) score between 0 (no mutual information) and 1 (perfect correlation). Mutual information is independent of the absolute values of the labels and considers only information content.\cite{scikit-learn} Higher NMI is better.
 \end{itemize}
 
 \subsection{Node Classification}
@@ -55,8 +55,8 @@ For the task \textit{community detection}, the resulting community embeddings ar
 For the task \textit{node classification}, the resulting node embeddings are split into training and testing datasets, with $10\%$ of nodes reserved for testing and the remaining $90\%$ of nodes used for training. The training node embeddings are used, together with their labels, to train a classifier by LibSVM.\cite{} Then node classifications for the testing node embeddings are predicted and evaluated with Micro- and Macro-F1 against the true values.
 
 \begin{itemize}
-	\item Micro-F1: weighted average of the precision and recall, where an F1 score reaches its best value at 1 and the worst score at 0. Micro denotes that the metric is calculated by aggregating the contributions of classes.\cite{scikit-learn}
-	\item Macro-F1: weighted average of the precision and recall, where an F1 score reaches its best value at 1 and the worst score at 0. Macro denotes that the metric is calculated for each class and then the unweighted mean is applied to all class-specific metrics.\cite{scikit-learn}
+  \item Micro-F1: weighted average of the precision and recall, where an F1 score reaches its best value at 1 and the worst score at 0. Micro denotes that the metric is calculated by aggregating the contributions of classes.\cite{scikit-learn}
+  \item Macro-F1: weighted average of the precision and recall, where an F1 score reaches its best value at 1 and the worst score at 0. Macro denotes that the metric is calculated for each class and then the unweighted mean is applied to all class-specific metrics.\cite{scikit-learn}
 \end{itemize}
 
 
@@ -73,45 +73,45 @@ To achieve comparable results, ComE BGMM+VI and the original ComE are evaluated 
 For comparability, the same hyperparameters are used for ComE GMM+EM and for the proposed ComE BGMM+VI, with the addition of the weight concentration prior hyperparameter for ComE BGMM+VI. The following hyperparameters were used for evaluating the DBLP dataset:
 
 \begin{table}[H]
-	\centering
-	\begin{tabular}{ l | c | r }
-		parameter                    & notation & value      \\
-		\hline
-		\hline
-		number\_walks                & $\gamma$ & $10$       \\
-		\hline
-		walk\_length                 & $\ell$   & $80$       \\
-		\hline
-		representation\_size         & $D$      & $[128, 2]$ \\
-		\hline
-		num\_workers                 & \empty   & $10$       \\
-		\hline
-		num\_iter                    & \empty   & $3$        \\
-		\hline
-		com\_n\_init                 & \empty   & $10$       \\
-		\hline
-		reg\_covar                   & \empty   & $0.00001$  \\
-		\hline
-		batch\_size                  & \empty   & $50$       \\
-		\hline
-		window\_size                 & $\zeta$  & $10$       \\
-		\hline
-		negative                     & $m$      & $5$        \\
-		\hline
-		lr                           & \empty   & $0.025$    \\
-		\hline
-		alpha                        & $\alpha$ & $0.1$      \\
-		\hline
-		beta                         & $\beta$  & $0.1$      \\
-		\hline
-		down\_sampling               & \empty   & $0.0$      \\
-		\hline
-		true communities             & $K^*$    & $5$        \\
-		\hline
-		weight\_concentration\_prior & $\Gamma$ & $10^{-5}$  \\
-	\end{tabular}
-	\caption{Hyperparameters used for the DBLP dataset.}
-	\label{table:params_DBLP}
+  \centering
+  \begin{tabular}{ l | c | r }
+    parameter                    & notation & value      \\
+    \hline
+    \hline
+    number\_walks                & $\gamma$ & $10$       \\
+    \hline
+    walk\_length                 & $\ell$   & $80$       \\
+    \hline
+    representation\_size         & $D$      & $[128, 2]$ \\
+    \hline
+    num\_workers                 & \empty   & $10$       \\
+    \hline
+    num\_iter                    & \empty   & $3$        \\
+    \hline
+    com\_n\_init                 & \empty   & $10$       \\
+    \hline
+    reg\_covar                   & \empty   & $0.00001$  \\
+    \hline
+    batch\_size                  & \empty   & $50$       \\
+    \hline
+    window\_size                 & $\zeta$  & $10$       \\
+    \hline
+    negative                     & $m$      & $5$        \\
+    \hline
+    lr                           & \empty   & $0.025$    \\
+    \hline
+    alpha                        & $\alpha$ & $0.1$      \\
+    \hline
+    beta                         & $\beta$  & $0.1$      \\
+    \hline
+    down\_sampling               & \empty   & $0.0$      \\
+    \hline
+    true communities             & $K^*$    & $5$        \\
+    \hline
+    weight\_concentration\_prior & $\Gamma$ & $10^{-5}$  \\
+  \end{tabular}
+  \caption{Hyperparameters used for the DBLP dataset.}
+  \label{table:params_DBLP}
 \end{table}
 
 See Table \ref{table:params_ComE} for a descriptions of the hyperparameters.
@@ -126,10 +126,10 @@ In addition to varying the hyper-parameter number of communities $K$, the dimens
 For comparability, results are computed with the true number of communities $K^\ast$ as used in the original ComE paper. To evaluate the hypothesized advantage of utilizing a BGMM for community embeddings when the number of communities $K$ is unknown, next to the true number of communities $K^\ast$, results are evaluated for more values of $K$:
 
 \begin{enumerate}
-	\item $K_1 = K^\ast$.
-	\item $K_2 = 2K^\ast$
-	\item $K_3 = 4K^\ast$.
-	\item $K_4 = \floor*{\dfrac{K^\ast}{2}}$.
+  \item $K_1 = K^\ast$.
+  \item $K_2 = 2K^\ast$
+  \item $K_3 = 4K^\ast$.
+  \item $K_4 = \floor*{\dfrac{K^\ast}{2}}$.
 \end{enumerate}
 
 The number of communities $K$ hyperparameter is varied to the true values $K^*$ in multitudes of $1$, $2$, $4$, and $\frac{1}{2}$. The factors $2$ and $4$ are chosen to evaluate the hypothesized advantage of utilizing BGMM for community embeddings with an unknown number of communities $K$. The factor $\frac{1}{2}$ is evaluated to determine the effect of choosing the number of communities $K$ too small and therefore not allowing the model to fit the data effectively.
@@ -151,80 +151,80 @@ In this section the results of ComE GMM+EM and ComE BGMM+VI on the task communit
 Figure \ref{fig:dblp_conductance} shows the conductance obtained from communities generated with ComE GMM+EM and ComE BGMM+VI on the DBLP graph with two- and 128-dimensional embeddings. As described in Section \ref{sec:come_eval_metrics_cd}, lower conductance is better.
 
 \begin{figure}[H]
-	\centering
-	\begin{subfigure}{.5\textwidth}
-		\centering
-		\begin{tikzpicture}
-			\pgfplotstableread[row sep=\\,col sep=&]{
-				K	& GMM					& BGMM					\\
-				2	& 0.02054029917392275	& 0.021070234113712373	\\
-				5	& 0.030399077942659558	& 0.02551070276610302	\\
-				10	& 0.01722986509950581	& 0.030197444831591175					\\
-				20	& 0.029249335242380856	& 0.03289726818006926	\\
-			}\mydata
-			\begin{axis}[
-					ybar,
-					bar width=.5cm,
-					width=\linewidth,
-					height=\linewidth,
-					legend style={at={(0.5,1)},
-							anchor=north,legend columns=-1},
-					symbolic x coords={2,5,10,20},
-					xtick=data,
-					point meta={y*100},
-					yticklabel= {\pgfmathparse{\tick*100}\pgfmathprintnumber{\pgfmathresult}\%},
-					ymin=0, ymax=0.15,
-					xlabel={$K$},
-					ylabel={Conductance},
-					nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
-					nodes near coords align={vertical},
-				]
-				\addplot table[x=K,y=GMM]{\mydata};
-				\addplot table[x=K,y=BGMM]{\mydata};
-				\legend{GMM, BGMM}
-			\end{axis}
-		\end{tikzpicture}
-		\caption{two-dimensional embeddings.}
-		\label{fig:dblp_conductance_d2}
-	\end{subfigure}%
-	%
-	\begin{subfigure}{.5\textwidth}
-		\centering
-		\begin{tikzpicture}
-			\pgfplotstableread[row sep=\\,col sep=&]{
-				K	& GMM					& BGMM					\\
-				2	& 0.02982812550385347	& 0.05153027478804642	\\
-				5	& 0.011954077405610131	& 0.011492883939736796	\\
-				10	& 0.024672675833936442	& 0.04919872794163497					\\
-				20	& 0.11969825263644061	& 0.07018888966334426 \\
-			}\mydata
-			\begin{axis}[
-					ybar,
-					bar width=.5cm,
-					width=\linewidth,
-					height=\linewidth,
-					legend style={at={(0.5,1)},
-							anchor=north,legend columns=-1},
-					symbolic x coords={2,5,10,20},
-					xtick=data,
-					point meta={y*100},
-					yticklabel= {\pgfmathparse{\tick*100}\pgfmathprintnumber{\pgfmathresult}\%},
-					ymin=0, ymax=0.15,
-					xlabel={$K$},
-					nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
-					nodes near coords align={vertical},
-				]
-				\addplot table[x=K,y=GMM]{\mydata};
-				\addplot table[x=K,y=BGMM]{\mydata};
-				\legend{GMM, BGMM}
-			\end{axis}
-		\end{tikzpicture}
-		\caption{128-dimensional embeddings.}
-		\label{fig:dblp_conductance_d128}
-	\end{subfigure}
+  \centering
+  \begin{subfigure}{.5\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \pgfplotstableread[row sep=\\,col sep=&]{
+        K	& GMM					& BGMM					\\
+        2	& 0.02054029917392275	& 0.021070234113712373	\\
+        5	& 0.030399077942659558	& 0.02551070276610302	\\
+        10	& 0.01722986509950581	& 0.030197444831591175					\\
+        20	& 0.029249335242380856	& 0.03289726818006926	\\
+      }\mydata
+      \begin{axis}[
+          ybar,
+          bar width=.5cm,
+          width=\linewidth,
+          height=\linewidth,
+          legend style={at={(0.5,1)},
+              anchor=north,legend columns=-1},
+          symbolic x coords={2,5,10,20},
+          xtick=data,
+          point meta={y*100},
+          yticklabel= {\pgfmathparse{\tick*100}\pgfmathprintnumber{\pgfmathresult}\%},
+          ymin=0, ymax=0.15,
+          xlabel={$K$},
+          ylabel={Conductance},
+          nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+          nodes near coords align={vertical},
+        ]
+        \addplot table[x=K,y=GMM]{\mydata};
+        \addplot table[x=K,y=BGMM]{\mydata};
+        \legend{GMM, BGMM}
+      \end{axis}
+    \end{tikzpicture}
+    \caption{two-dimensional embeddings.}
+    \label{fig:dblp_conductance_d2}
+  \end{subfigure}%
+  %
+  \begin{subfigure}{.5\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \pgfplotstableread[row sep=\\,col sep=&]{
+        K	& GMM					& BGMM					\\
+        2	& 0.02982812550385347	& 0.05153027478804642	\\
+        5	& 0.011954077405610131	& 0.011492883939736796	\\
+        10	& 0.024672675833936442	& 0.04919872794163497					\\
+        20	& 0.11969825263644061	& 0.07018888966334426 \\
+      }\mydata
+      \begin{axis}[
+          ybar,
+          bar width=.5cm,
+          width=\linewidth,
+          height=\linewidth,
+          legend style={at={(0.5,1)},
+              anchor=north,legend columns=-1},
+          symbolic x coords={2,5,10,20},
+          xtick=data,
+          point meta={y*100},
+          yticklabel= {\pgfmathparse{\tick*100}\pgfmathprintnumber{\pgfmathresult}\%},
+          ymin=0, ymax=0.15,
+          xlabel={$K$},
+          nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+          nodes near coords align={vertical},
+        ]
+        \addplot table[x=K,y=GMM]{\mydata};
+        \addplot table[x=K,y=BGMM]{\mydata};
+        \legend{GMM, BGMM}
+      \end{axis}
+    \end{tikzpicture}
+    \caption{128-dimensional embeddings.}
+    \label{fig:dblp_conductance_d128}
+  \end{subfigure}
 
-	\caption{Conductance on DBLP dataset. Lower conductance is better.}
-	\label{fig:dblp_conductance}
+  \caption{Conductance on DBLP dataset. Lower conductance is better.}
+  \label{fig:dblp_conductance}
 \end{figure}
 
 As was expected, the conductance achieved with the true hyperparameter number of communities $K=K^*=5$ is very similar for GMM and BGMM. The conductance achieved for $K=2$ is similar for two-dimensional embeddings and higher for BGMM for 128-dimensional embeddings.
@@ -239,76 +239,76 @@ No advantage of BGMM over GMM for community embeddings can be identified from th
 Figure \ref{fig:dblp_nmi} shows the NMIs obtained from communities generated by ComE GMM+EM and ComE BGMM+VI with two- and 128-dimensional embeddings on the DBLP graph. As described in Section \ref{sec:come_eval_metrics_cd}, higher NMI is better.
 
 \begin{figure}[H]
-	\centering
-	\begin{subfigure}{.5\textwidth}
-		\centering
-		\begin{tikzpicture}
-			\pgfplotstableread[row sep=\\,col sep=&]{
-				K	& GMM					& BGMM					\\
-				2	& 0.4636647057169119	& 0.4623820822063423	\\
-				5	& 0.46257130393293455		& 0.46502447614120096		\\
-				10	& 0.43349289423082416		& 0.46005304584573076		\\
-				20	& 0.3999601374635516	& 0.45371067853180896	\\
-			}\mydata
-			\begin{axis}[
-					ybar,
-					bar width=.5cm,
-					width=\linewidth,
-					height=\linewidth,
-					legend style={at={(0.5,1)},
-							anchor=north,legend columns=-1},
-					symbolic x coords={2,5,10,20},
-					xtick=data,
-					nodes near coords,
-					nodes near coords align={vertical},
-					ymin=0,ymax=1,
-					xlabel={$K$},
-					ylabel={NMI},
-				]
-				\addplot table[x=K,y=GMM]{\mydata};
-				\addplot table[x=K,y=BGMM]{\mydata};
-				\legend{GMM, BGMM}
-			\end{axis}
-		\end{tikzpicture}
-		\caption{two-dimensional embeddings.}
-		\label{fig:dblp_nmi_d2}
-	\end{subfigure}%
-	%
-	\begin{subfigure}{.5\textwidth}
-		\centering
-		\begin{tikzpicture}
-			\pgfplotstableread[row sep=\\,col sep=&]{
-				K	& GMM					& BGMM					\\
-				2	& 0.43201662871155316	& 0.43575239496704926	\\
-				5	& 0.6759869880106791		& 0.668553614850714		\\
-				10	& 0.45463103916973724		& 0.47369605057376785		\\
-				20	& 0.3018911505699723	& 0.30816578800908423	\\
-			}\mydata
-			\begin{axis}[
-					ybar,
-					bar width=.5cm,
-					width=\linewidth,
-					height=\linewidth,
-					legend style={at={(0.5,1)},
-							anchor=north,legend columns=-1},
-					symbolic x coords={2,5,10,20},
-					xtick=data,
-					nodes near coords,
-					nodes near coords align={vertical},
-					ymin=0,ymax=1,
-					xlabel={$K$},
-				]
-				\addplot table[x=K,y=GMM]{\mydata};
-				\addplot table[x=K,y=BGMM]{\mydata};
-				\legend{GMM, BGMM}
-			\end{axis}
-		\end{tikzpicture}
-		\caption{128-dimensional embeddings.}
-		\label{fig:dblp_nmi_d128}
-	\end{subfigure}
+  \centering
+  \begin{subfigure}{.5\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \pgfplotstableread[row sep=\\,col sep=&]{
+        K	& GMM					& BGMM					\\
+        2	& 0.4636647057169119	& 0.4623820822063423	\\
+        5	& 0.46257130393293455		& 0.46502447614120096		\\
+        10	& 0.43349289423082416		& 0.46005304584573076		\\
+        20	& 0.3999601374635516	& 0.45371067853180896	\\
+      }\mydata
+      \begin{axis}[
+          ybar,
+          bar width=.5cm,
+          width=\linewidth,
+          height=\linewidth,
+          legend style={at={(0.5,1)},
+              anchor=north,legend columns=-1},
+          symbolic x coords={2,5,10,20},
+          xtick=data,
+          nodes near coords,
+          nodes near coords align={vertical},
+          ymin=0,ymax=1,
+          xlabel={$K$},
+          ylabel={NMI},
+        ]
+        \addplot table[x=K,y=GMM]{\mydata};
+        \addplot table[x=K,y=BGMM]{\mydata};
+        \legend{GMM, BGMM}
+      \end{axis}
+    \end{tikzpicture}
+    \caption{two-dimensional embeddings.}
+    \label{fig:dblp_nmi_d2}
+  \end{subfigure}%
+  %
+  \begin{subfigure}{.5\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \pgfplotstableread[row sep=\\,col sep=&]{
+        K	& GMM					& BGMM					\\
+        2	& 0.43201662871155316	& 0.43575239496704926	\\
+        5	& 0.6759869880106791		& 0.668553614850714		\\
+        10	& 0.45463103916973724		& 0.47369605057376785		\\
+        20	& 0.3018911505699723	& 0.30816578800908423	\\
+      }\mydata
+      \begin{axis}[
+          ybar,
+          bar width=.5cm,
+          width=\linewidth,
+          height=\linewidth,
+          legend style={at={(0.5,1)},
+              anchor=north,legend columns=-1},
+          symbolic x coords={2,5,10,20},
+          xtick=data,
+          nodes near coords,
+          nodes near coords align={vertical},
+          ymin=0,ymax=1,
+          xlabel={$K$},
+        ]
+        \addplot table[x=K,y=GMM]{\mydata};
+        \addplot table[x=K,y=BGMM]{\mydata};
+        \legend{GMM, BGMM}
+      \end{axis}
+    \end{tikzpicture}
+    \caption{128-dimensional embeddings.}
+    \label{fig:dblp_nmi_d128}
+  \end{subfigure}
 
-	\caption{NMI on DBLP dataset. Higher NMI is better.}
-	\label{fig:dblp_nmi}
+  \caption{NMI on DBLP dataset. Higher NMI is better.}
+  \label{fig:dblp_nmi}
 \end{figure}
 
 
@@ -332,52 +332,52 @@ Figure \ref{fig:dblp_conductance} showed, that ComE BGMM+VI is better able to ma
 To understand why ComE BGMM+VI is able to maintain an NMI score for larger values of $K$ for the two-dimensional embedding, but not for the 128-dimensional embedding, the weights of the components for $K=20$ is presented:
 
 \begin{figure}[H]
-	\centering
-	% K=5
-	\begin{subfigure}[b]{.5\textwidth}
-		\centering
-		\includegraphics[width=1\linewidth]{images/eval/weights_BGMM_d2_k5.png}
-		\caption{D=2, K=5}
-		\label{fig:dblp_weights_d2_k5}
-	\end{subfigure}%
-	%
-	\begin{subfigure}[b]{.5\textwidth}
-		\centering
-		\includegraphics[width=1\linewidth]{images/eval/weights_BGMM_d128_k5.png}
-		\caption{D=128, K=5}
-		\label{fig:dblp_weights_d128_k5}
-	\end{subfigure}
-	% K=10
-	\begin{subfigure}[b]{.5\textwidth}
-		\centering
-		\includegraphics[width=1\linewidth]{images/eval/weights_BGMM_d2_k10.png}
-		\caption{D=2, K=10}
-		\label{fig:dblp_weights_d2_k10}
-	\end{subfigure}%
-	%
-	\begin{subfigure}[b]{.5\textwidth}
-		\centering
-		\includegraphics[width=1\linewidth]{images/eval/weights_BGMM_d128_k10.png}
-		\caption{D=128, K=10}
-		\label{fig:dblp_weights_d128_k10}
-	\end{subfigure}
-	% K=20
-	\begin{subfigure}[b]{.5\textwidth}
-		\centering
-		\includegraphics[width=1\linewidth]{images/eval/weights_BGMM_d2_k20.png}
-		\caption{D=2, K=20}
-		\label{fig:dblp_weights_d2_k20}
-	\end{subfigure}%
-	%
-	\begin{subfigure}[b]{.5\textwidth}
-		\centering
-		\includegraphics[width=1\linewidth]{images/eval/weights_BGMM_d128_k20.png}
-		\caption{D=128, K=20}
-		\label{fig:dblp_weights_d128_k20}
-	\end{subfigure}
+  \centering
+  % K=5
+  \begin{subfigure}[b]{.5\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{images/eval/weights_BGMM_d2_k5.png}
+    \caption{D=2, K=5}
+    \label{fig:dblp_weights_d2_k5}
+  \end{subfigure}%
+  %
+  \begin{subfigure}[b]{.5\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{images/eval/weights_BGMM_d128_k5.png}
+    \caption{D=128, K=5}
+    \label{fig:dblp_weights_d128_k5}
+  \end{subfigure}
+  % K=10
+  \begin{subfigure}[b]{.5\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{images/eval/weights_BGMM_d2_k10.png}
+    \caption{D=2, K=10}
+    \label{fig:dblp_weights_d2_k10}
+  \end{subfigure}%
+  %
+  \begin{subfigure}[b]{.5\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{images/eval/weights_BGMM_d128_k10.png}
+    \caption{D=128, K=10}
+    \label{fig:dblp_weights_d128_k10}
+  \end{subfigure}
+  % K=20
+  \begin{subfigure}[b]{.5\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{images/eval/weights_BGMM_d2_k20.png}
+    \caption{D=2, K=20}
+    \label{fig:dblp_weights_d2_k20}
+  \end{subfigure}%
+  %
+  \begin{subfigure}[b]{.5\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{images/eval/weights_BGMM_d128_k20.png}
+    \caption{D=128, K=20}
+    \label{fig:dblp_weights_d128_k20}
+  \end{subfigure}
 
-	\caption{Weights of communties generated by ComE BGMM+VI over hyperparameters representation sizes $D=[2, 128]$ and number of communities $K=[5, 10, 20]$.}
-	\label{fig:dblp_weights}
+  \caption{Weights of communties generated by ComE BGMM+VI over hyperparameters representation sizes $D=[2, 128]$ and number of communities $K=[5, 10, 20]$.}
+  \label{fig:dblp_weights}
 \end{figure}
 
 Figure \ref{fig:dblp_weights} shows in subfigures \ref{fig:dblp_weights_d2_k5}, \ref{fig:dblp_weights_d2_k10}, and \ref{fig:dblp_weights_d2_k20}, that ComE BGMM+VI is able to identify $K^*=5$ communities for the initial hyperparameter settings $K=[5, 10, 20]$ if a two-dimensional embedding is choosen. For the 128-dimensional embeddings in subfigures \ref{fig:dblp_weights_d128_k5}, \ref{fig:dblp_weights_d128_k10}, and \ref{fig:dblp_weights_d128_k20}, ComE BGMM+VI is not able to drop communities to identify the $K^*=5$ with initial values of $K=[5,10,20]$.
@@ -394,50 +394,50 @@ Figure \ref{table:dblp_f1} shows the results of ComE GMM+EM and ComE BGMM+VI on 
 First, embeddings are generated from the whole graph. Then, node classification is done by a support vector machine (SVM), which is trained on $90\%$ of the node embeddings and tested on the remaining $10\%$ of node embeddings. The two- or 128-dimensional node embeddings are used as features for the support vector machine.
 
 \begin{figure}[H]
-	\centering
+  \centering
 
-	\begin{subfigure}[b]{\textwidth}
-		\begin{table}[H]
-			\centering
-			\begin{tabular}{ l | l | c | c | c | c }
-				\hline
-				\empty                         & \#(communities) $K$ & 2             & 5             & 10            & 20            \\
-				\hline
-				\hline
-				\multirow{2}{*}{Micro-F1 (\%)} & ComE BGMM+VI        & \textbf{67.1} & 67.2          & 66.2          & \textbf{67.0} \\
-				                               & ComE                & 66.9          & \textbf{67.4} & \textbf{66.6} & 66.5          \\
-				\hline
-				\multirow{2}{*}{Macro-F1 (\%)} & ComE BGMM+VI        & \textbf{50.9} & 49.6          & 48.6          & \textbf{49.6} \\
-				                               & ComE                & 50.0          & \textbf{50.0} & \textbf{49.3} & 49.0          \\
-				\hline
-			\end{tabular}
-			\caption{two-dimensional embeddings.}
-			\label{table:dblp_f1_d2}
-		\end{table}
-	\end{subfigure}
+  \begin{subfigure}[b]{\textwidth}
+    \begin{table}[H]
+      \centering
+      \begin{tabular}{ l | l | c | c | c | c }
+        \hline
+        \empty                         & \#(communities) $K$ & 2             & 5             & 10            & 20            \\
+        \hline
+        \hline
+        \multirow{2}{*}{Micro-F1 (\%)} & ComE BGMM+VI        & \textbf{67.1} & 67.2          & 66.2          & \textbf{67.0} \\
+                                       & ComE                & 66.9          & \textbf{67.4} & \textbf{66.6} & 66.5          \\
+        \hline
+        \multirow{2}{*}{Macro-F1 (\%)} & ComE BGMM+VI        & \textbf{50.9} & 49.6          & 48.6          & \textbf{49.6} \\
+                                       & ComE                & 50.0          & \textbf{50.0} & \textbf{49.3} & 49.0          \\
+        \hline
+      \end{tabular}
+      \caption{two-dimensional embeddings.}
+      \label{table:dblp_f1_d2}
+    \end{table}
+  \end{subfigure}
 
-	\begin{subfigure}[b]{\textwidth}
-		\begin{table}[H]
-			\centering
-			\begin{tabular}{ l | l | c | c | c | c }
-				\hline
-				\empty                         & \#(communities) $K$ & 2             & 5             & 10            & 20            \\
-				\hline
-				\hline
-				\multirow{2}{*}{Micro-F1 (\%)} & ComE BGMM+VI        & 92.6          & \textbf{92.6} & \textbf{93.3} & 92.3          \\
-				                               & ComE                & 92.6          & 92.5          & 93.2          & \textbf{92.7} \\
-				\hline
-				\multirow{2}{*}{Macro-F1 (\%)} & ComE BGMM+VI        & \textbf{92.7} & \textbf{92.4} & \textbf{93.0} & 91.9          \\
-				                               & ComE                & 92.6          & 92.3          & 92.9          & \textbf{92.7} \\
-				\hline
-			\end{tabular}
-			\caption{128-dimensional embeddings.}
-			\label{table:dblp_f1_d128}
-		\end{table}
-	\end{subfigure}
+  \begin{subfigure}[b]{\textwidth}
+    \begin{table}[H]
+      \centering
+      \begin{tabular}{ l | l | c | c | c | c }
+        \hline
+        \empty                         & \#(communities) $K$ & 2             & 5             & 10            & 20            \\
+        \hline
+        \hline
+        \multirow{2}{*}{Micro-F1 (\%)} & ComE BGMM+VI        & 92.6          & \textbf{92.6} & \textbf{93.3} & 92.3          \\
+                                       & ComE                & 92.6          & 92.5          & 93.2          & \textbf{92.7} \\
+        \hline
+        \multirow{2}{*}{Macro-F1 (\%)} & ComE BGMM+VI        & \textbf{92.7} & \textbf{92.4} & \textbf{93.0} & 91.9          \\
+                                       & ComE                & 92.6          & 92.3          & 92.9          & \textbf{92.7} \\
+        \hline
+      \end{tabular}
+      \caption{128-dimensional embeddings.}
+      \label{table:dblp_f1_d128}
+    \end{table}
+  \end{subfigure}
 
-	\caption{Micro- and Macro-F1 on the DBLP dataset with two- and 128-dimensional embeddings. Higher F1 values are better.}
-	\label{table:dblp_f1}
+  \caption{Micro- and Macro-F1 on the DBLP dataset with two- and 128-dimensional embeddings. Higher F1 values are better.}
+  \label{table:dblp_f1}
 \end{figure}
 
 The Micro- and Macro-F1 scores attained by ComE GMM+EM and ComE BGMM+VI node embeddings through an SVM are very similar. No advantage of one over the other can be determined from the results. The similarity between results for node classification could be due to the specialties of the used DBLP dataset. To gain more clarity, further datasets should be evaluated in future work.
