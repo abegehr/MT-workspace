@@ -148,83 +148,109 @@ In this section the results of ComE GMM+EM and ComE BGMM+VI on the task communit
 
 \subsection{Conductance}
 
-Figure \ref{fig:dblp_conductance} shows the conductance obtained from communities generated with ComE GMM+EM and ComE BGMM+VI on the DBLP graph. As described in section \ref{sec:come_eval_metrics_cd}, lower conductance is better.
+Figure \ref{fig:dblp_conductance_128} shows the conductance obtained from communities generated with ComE GMM+EM and ComE BGMM+VI on the DBLP graph with 128-dimensional embeddings. As described in section \ref{sec:come_eval_metrics_cd}, lower conductance is better.
 
 \begin{figure}[H]
 	\centering
-	\begin{tikzpicture}
-		\pgfplotstableread[row sep=\\,col sep=&]{
-			K	& GMM					& BGMM					\\
-			2	& 0.02982812550385347	& 0.01865322875604503	\\
-			5	& 0.011954077405610131	& 0.01089402013025459	\\
-			10	& 0.024672675833936442	& 0.1					\\
-			20	& 0.10360797788899678	& 0.058978995687856445	\\ % TODO update GMM K=20 d=128
-		}\mydata
+	\begin{subfigure}[b]{\textwidth}
+		\begin{tikzpicture}
+			\pgfplotstableread[row sep=\\,col sep=&]{
+				K	& GMM					& BGMM					\\
+				2	& 0.02982812550385347	& 0.01865322875604503	\\
+				5	& 0.011954077405610131	& 0.01089402013025459	\\
+				10	& 0.024672675833936442	& 0.1					\\
+				20	& 0.10360797788899678	& 0.0589789956878564 \\
+			}\mydata % TODO update GMM K=20 d=128
+			\begin{axis}[
+					ybar,
+					bar width=.5cm,
+					width=\textwidth,
+					height=.5\textwidth,
+					legend style={at={(0.5,1)},
+							anchor=north,legend columns=-1},
+					symbolic x coords={2,5,10,20},
+					xtick=data,
+					point meta={y*100},
+					yticklabel= {\pgfmathparse{\tick*100}\pgfmathprintnumber{\pgfmathresult}\%},
+					ymin=0, ymax=0.15,
+					xlabel={$K$},
+					ylabel={Conductance},
+					nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+					nodes near coords align={vertical},
+				]
+				\addplot table[x=K,y=GMM]{\mydata};
+				\addplot table[x=K,y=BGMM]{\mydata};
+				\legend{GMM, BGMM}
+			\end{axis}
+		\end{tikzpicture}
+		\caption{128-dimensional embeddings.}
+		\label{fig:dblp_conductance_d128}
+	\end{subfigure}
 
-		\begin{axis}[
-				ybar,
-				bar width=.5cm,
-				width=\textwidth,
-				height=.5\textwidth,
-				legend style={at={(0.5,1)},
-						anchor=north,legend columns=-1},
-				symbolic x coords={2,5,10,20},
-				xtick=data,
-				point meta={y*100},
-				yticklabel= {\pgfmathparse{\tick*100}\pgfmathprintnumber{\pgfmathresult}\%},
-				ymin=0, ymax=0.15,
-				xlabel={$K$},
-				ylabel={Conductance},
-				nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
-				nodes near coords align={vertical},
-			]
-			\addplot table[x=K,y=GMM]{\mydata};
-			\addplot table[x=K,y=BGMM]{\mydata};
-			\legend{GMM, BGMM}
-		\end{axis}
-	\end{tikzpicture}
-	\caption{Achieved conductance on DBLP dataset with 128-dimensional embeddings. Lower conductance is better.}
-	\label{fig:dblp_conductance_d128}
+	\begin{subfigure}{\textwidth}
+		\begin{tikzpicture}
+			\pgfplotstableread[row sep=\\,col sep=&]{
+				K	& GMM					& BGMM					\\
+				2	& 0.02054029917392275	& 0.021070234113712373	\\
+				5	& 0.030399077942659558	& 0.02551070276610302	\\
+				10	& 0.01722986509950581	& 0.030197444831591175					\\
+				20	& 0.029249335242380856	& 0.03289726818006926	\\
+			}\mydata
+			\begin{axis}[
+					ybar,
+					bar width=.5cm,
+					width=\textwidth,
+					height=.5\textwidth,
+					legend style={at={(0.5,1)},
+							anchor=north,legend columns=-1},
+					symbolic x coords={2,5,10,20},
+					xtick=data,
+					point meta={y*100},
+					yticklabel= {\pgfmathparse{\tick*100}\pgfmathprintnumber{\pgfmathresult}\%},
+					ymin=0, ymax=0.15,
+					xlabel={$K$},
+					ylabel={Conductance},
+					nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+					nodes near coords align={vertical},
+				]
+				\addplot table[x=K,y=GMM]{\mydata};
+				\addplot table[x=K,y=BGMM]{\mydata};
+				\legend{GMM, BGMM}
+			\end{axis}
+		\end{tikzpicture}
+		\caption{2-dimensional embeddings.}
+		\label{fig:dblp_conductance_d2}
+	\end{subfigure}
+
+	\caption{Conductance on DBLP dataset. Lower conductance is better.}
+	\label{fig:dblp_conductance}
 \end{figure}
 
 
-\begin{figure}[H]
-	\centering
-	\begin{tikzpicture}
-		\pgfplotstableread[row sep=\\,col sep=&]{
-			K	& GMM					& BGMM					\\
-			2	& 0.02054029917392275	& 0.021070234113712373	\\
-			5	& 0.030399077942659558	& 0.02551070276610302	\\
-			10	& 0.01722986509950581	& 0.030197444831591175					\\
-			20	& 0.029249335242380856	& 0.03289726818006926	\\
-		}\mydata
-
-		\begin{axis}[
-				ybar,
-				bar width=.5cm,
-				width=\textwidth,
-				height=.5\textwidth,
-				legend style={at={(0.5,1)},
-						anchor=north,legend columns=-1},
-				symbolic x coords={2,5,10,20},
-				xtick=data,
-				point meta={y*100},
-				yticklabel= {\pgfmathparse{\tick*100}\pgfmathprintnumber{\pgfmathresult}\%},
-				ymin=0, ymax=0.15,
-				xlabel={$K$},
-				ylabel={Conductance},
-				nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
-				nodes near coords align={vertical},
-			]
-			\addplot table[x=K,y=GMM]{\mydata};
-			\addplot table[x=K,y=BGMM]{\mydata};
-			\legend{GMM, BGMM}
-		\end{axis}
-	\end{tikzpicture}
-	\caption{Achieved conductance on DBLP dataset with 2-dimensional embeddings. Lower conductance is better.}
-	\label{fig:dblp_conductance_d2}
+\begin{figure}
+	\begin{subfigure}[b]{.5\linewidth}
+		%
+		\centering
+		\begin{tikzpicture}
+			\filldraw[red] (0,0) circle (3pt);
+		\end{tikzpicture}
+		%
+		\caption{A subfigure}
+		\label{subfig:CombinationLeft}
+	\end{subfigure}%
+	\begin{subfigure}[b]{.5\linewidth}
+		%
+		\centering
+		\begin{tikzpicture}
+			\filldraw[blue] (0,0) circle (3pt);
+		\end{tikzpicture}
+		%
+		\caption{Another subfigure}
+		\label{subfig:CombinationRight}
+	\end{subfigure}
+	\caption{Combination of \figurename~\ref{fig:TikzSimple} and \ref{fig:SubfigureManuel}.}
+	\label{fig:Combination}
 \end{figure}
-
 
 As was expected, the conductance achieved with the true hyperparameter number of communities $K=K^*=5$, is the best across all probed values for $K$ and is very similar for GMM and BGMM. The conductance achieved for $K=2$ is similar for GMM and BGMM as well since two communities are not sufficient to represent the community structure in the underlying data.
 
