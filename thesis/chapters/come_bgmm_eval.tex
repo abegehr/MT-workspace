@@ -45,14 +45,14 @@ To properly evaluate the proposed algorithm ComE BGMM+VI, proven evaluation metr
 For the task \textit{community detection}, the resulting community embeddings are evaluated with Conductance and Normalized Mutual Information (NMI):
 
 \begin{itemize}
-	\item Conductance: the fraction of total edge volume that points outside the community.\cite{DBLP:journals_corr_abs-1205-6233} The conductance over multiple communities of a graph considers the minimum of each community's conductance. Smaller conductance represents a denser community with respect to the graph and therefore is considered better than higher conductance.
+	\item Conductance: the fraction of total edge volume that points outside the community.\cite{DBLP:journals_corr_abs-1205-6233} The conductance over multiple communities of a graph considers the minimum of each community's conductance. Smaller conductance represents a denser community concerning the graph and therefore is considered better than higher conductance.
 	\item Normalized Mutual Information (NMI): normalization of the mutual information (MI) score between 0 (no mutual information) and 1 (perfect correlation). Mutual information is independent of the absolute values of the labels and considers only information content.\cite{scikit-learn} Higher NMI is better.
 \end{itemize}
 
 \subsection{Node Classification}
 \label{sec:come_eval_metrics_nc}
 
-For the task \textit{node classification}, the resulting node embeddings are split into training and testing datasets, with $10\%$ of nodes reserved for testing and the remaining $90\%$ of nodes used for training. The training node embedding are used, together with their labels, to train a classifier by LibSVM.\cite{} Then node classifications for the testing node embeddings are predicted and evaluated with Micro- and Macro-F1 against the true values.
+For the task \textit{node classification}, the resulting node embeddings are split into training and testing datasets, with $10\%$ of nodes reserved for testing and the remaining $90\%$ of nodes used for training. The training node embeddings are used, together with their labels, to train a classifier by LibSVM.\cite{} Then node classifications for the testing node embeddings are predicted and evaluated with Micro- and Macro-F1 against the true values.
 
 \begin{itemize}
 	\item Micro-F1: weighted average of the precision and recall, where an F1 score reaches its best value at 1 and the worst score at 0. Micro denotes that the metric is calculated by aggregating the contributions of classes.\cite{scikit-learn}
@@ -116,7 +116,7 @@ For comparability, the same hyperparameters are used for ComE GMM+EM and for the
 
 See table \ref{table:params_ComE} for a descriptions of the hyperparameters.
 
-Notice, that the true number of communities is denoted as $K^*$. The actually used hyperparameter number of communities $K$ is varied as described in section \ref{sec:eval_DBLP_K}.
+Notice, that the true number of communities is denoted as $K^*$. The used hyperparameter number of communities $K$ is varied as described in section \ref{sec:eval_DBLP_K}.
 
 In addition to varying the hyper-parameter number of communities $K$, the dimensionality of the representation (representation\_size) is varied. The tasks are evaluated for two-dimensional and 128-dimensional embeddings to determine the effect of embedding size on the quality of results.
 
@@ -229,7 +229,7 @@ Figure \ref{fig:dblp_conductance} shows the conductance obtained from communitie
 
 As was expected, the conductance achieved with the true hyperparameter number of communities $K=K^*=5$ is very similar for GMM and BGMM. The conductance achieved for $K=2$ is similar for two-dimensional embeddings and higher for BGMM for 128-dimensional embeddings.
 
-The conductances for $K=10$ and $K=20$ are different dependant on the dimensionality of the embedding. For a large representation size of 128 dimensions (see figure \ref{fig:dblp_conductance_d128}), the conductance for the tested values for $K$ where $K>K^*$ increases in variability and decreases in overall quality in comparison to the smaller representation size of 2 dimensions (see figure \ref{fig:dblp_conductance_d2}), where the conductance stays mostly the same with $K=10$ and $K=20$.
+The conductances for $K=10$ and $K=20$ are different depending on the dimensionality of the embedding. For a large representation size of 128 dimensions (see figure \ref{fig:dblp_conductance_d128}), the conductance for the tested values for $K$ where $K>K^*$ increases in variability and decreases in overall quality in comparison to the smaller representation size of 2 dimensions (see figure \ref{fig:dblp_conductance_d2}), where the conductance stays mostly the same with $K=10$ and $K=20$.
 
 No advantage of BGMM over GMM for community embeddings can be identified from this experiment evaluating conductance over the DBLP dataset for $K=[2,5,10,20]$ and $D=[2, 128]$.
 
@@ -315,19 +315,19 @@ Figure \ref{fig:dblp_nmi} shows the NMIs obtained from communities generated by 
 ComE GMM+EM and ComE BGMM+VI perform very similar for the true hyperparameter number of communities $K=K^*=5$ over both two-dimensional and 128-dimensional embeddings, as was to be expected. The controlling experiment $K=2$ produces similar results for GMM and BGMM as well for both two- and 128-dimensional embeddings.
 
 ComE GMM+EM achieves an NMI of $0.68$ and ComE BGMM+VI achieves an NMI of $0.70$ for the 128-dimensional embedding.
-\citeauthor{ComE} state an NMI of over $0.7$ for the ComE algorithm as well.\cite{ComE} It is not clearly states how many iterations are ran specifically on DBLP in the original ComE paper, but it is stated that ComE converges within two or three iterations.\cite{ComE} In this experiment three iterations were applied, as stated in section \ref{sec:come_eval_hyper-params}.
+\citeauthor{ComE} state an NMI of over $0.7$ for the ComE algorithm as well.\cite{ComE} It is not clearly stated how many iterations are run specifically on DBLP in the original ComE paper, but it is stated that ComE converges within two or three iterations.\cite{ComE} In this experiment three iterations were applied, as stated in section \ref{sec:come_eval_hyper-params}.
 
 With two-dimensional embeddings, an around $0.2$ units smaller NMI is achieved for $K=K^*=5$ than for the 128-dimensional embedding. It seems that the two-dimensional embedding is not capable to capture the complexity of the graph as well as the 128-dimensional embedding.
 
 The advantage of a smaller embedding becomes clearer for larger values of $K>K^*$. For $K=20$ the NMI for the 128-dimensional embedding is around $0.3$, while the BGMM two-dimensional embedding manages to hold at $0.45$.
 
-It seems that for higher $K>K^*$, ComE BGMM+VI can maintain higher NMI values for the two-dimensional embedding, while for the 128-dimensional embeddings, ComE BGMM+VI is no able to maintain the NMI score. Section \ref{sec:eval_DBLP_result_k} explores the different behavior of ComE BGMM+VI on low- and higher-dimensional embeddings further in comparison to ComE GMM+EM.
+It seems that for higher $K>K^*$, ComE BGMM+VI can maintain higher NMI values for the two-dimensional embedding, while for the 128-dimensional embeddings, ComE BGMM+VI is not able to maintain the NMI score. Section \ref{sec:eval_DBLP_result_k} explores the different behavior of ComE BGMM+VI on low- and higher-dimensional embeddings further in comparison to ComE GMM+EM.
 
 
 \subsection{Number of Communities and Dimensionality}
 \label{sec:eval_DBLP_result_k}
 
-Figure \ref{fig:dblp_conductance} showed, that ComE BGMM+VI is better able to maintain a good NMI for higher values of $K>K^*$, when the dimensionality of the embedding is low, in this case two-dimensional instead of 128-dimensional.
+Figure \ref{fig:dblp_conductance} showed, that ComE BGMM+VI is better able to maintain a good NMI for higher values of $K>K^*$, when the dimensionality of the embedding is low, in this case, two-dimensional instead of 128-dimensional.
 
 To understand why ComE BGMM+VI is able to maintain an NMI score for larger values of $K$ for the two-dimensional embedding, but not for the 128-dimensional embedding, the weights of the components for $K=20$ is presented:
 
@@ -382,7 +382,7 @@ To understand why ComE BGMM+VI is able to maintain an NMI score for larger value
 
 Figure \ref{fig:dblp_weights} shows in subfigures \ref{fig:dblp_weights_d2_k5}, \ref{fig:dblp_weights_d2_k10}, and \ref{fig:dblp_weights_d2_k20}, that ComE BGMM+VI is able to identify $K^*=5$ communities for the initial hyperparameter settings $K=[5, 10, 20]$ if a two-dimensional embedding is choosen. For the 128-dimensional embeddings in subfigures \ref{fig:dblp_weights_d128_k5}, \ref{fig:dblp_weights_d128_k10}, and \ref{fig:dblp_weights_d128_k20}, ComE BGMM+VI is not able to drop communities to identify the $K^*=5$ with initial values of $K=[5,10,20]$.
 
-The finding from comparing community weights over the two- and 128-dimensional embedding of ComE BGMM+VI not dropping components for the 128-dimensional embeddings could explains the observation in section \ref{sec:eval_nmi} of a better NMI for $D=2$ when $K=20$.
+The finding from comparing community weights over the two- and 128-dimensional embedding of ComE BGMM+VI not dropping components for the 128-dimensional embeddings could explain the observation in section \ref{sec:eval_nmi} of a better NMI for $D=2$ when $K=20$.
 
 It is left for future work to consider different weight concentration priors and further explorations into the ability of BGMM and variational inference to unused drop components dependant of the dimensionality of input space.
 
@@ -451,7 +451,7 @@ Evaluation of community detection aims to quantify the quality of the communitie
 
 No advantage of ComE BGMM+VI over ComE GMM+EM was identified for conductance.
 
-For NMI, ComE BGMM+VI seems to perform slightly better that ComE when choosing a two-dimensional embedding instead of a 128-dimensional embedding and larger initial number of communities that the true number of communities: $K>K^*$. It is hypothesized that this advantage comes from the ability of BGMM+VI to drop unused components in lower-dimensional space. It appears that BGMM+VI does not drop components as easy in higher-dimensional space.
+For NMI, ComE BGMM+VI seems to perform slightly better than ComE when choosing a two-dimensional embedding instead of a 128-dimensional embedding and larger initial number of communities that the true number of communities: $K>K^*$. It is hypothesized that this advantage comes from the ability of BGMM+VI to drop unused components in lower-dimensional space. It appears that BGMM+VI does not drop components as easy in higher-dimensional space.
 
 Examining the weights of components produced by ComE BGMM+VI in two- and 128-dimensional space provides the insight, that ComE BGMM+VI produces the same distributions of 5 components' weights for $K=K^*=5$, $K=10$, and $K=20$ in two-dimensional space. In 128-dimensional space, on the other hand, ComE BGMM+VI does not drop components and remains with weight distributions including all the components added at initialization. In future work, it might be interesting to explore the weight concentration prior or other mechanisms of the BGMM+VI to allow ComE to drop unused communities at higher dimensionality as well.
 
@@ -459,7 +459,7 @@ Evaluation of node classification aims to quantify the quality of classification
 
 A slight advantage of ComE BGMM+VI over ComE GMM+EM for community detection over the DBLP dataset under specific conditions was identified. No advantage for the task of node classification for ComE BGMM+VI over ComE GMM+EM could be identified for the DBLP dataset.
 
-It was identified, that while the BGMM with variational inference is able to drop unused components when operating in low dimensional space and achieve the same component weight distributions over multiple initial values for $K$, in high dimensional space, the BGMM does not drop components.
+It was identified, that while the BGMM with variational inference can drop unused components when operating in low dimensional space and achieve the same component weight distributions over multiple initial values for $K$, in high dimensional space, the BGMM does not drop components.
 
 Experimentation with further datasets and hyperparameter combinations is left for future work. The paper \citetitle{ComE+} by \citeauthor{ComE+} explores a Bayesian-approach to community embedding with the algorithm ComE+ and presents evaluation over multiple datasets.
 

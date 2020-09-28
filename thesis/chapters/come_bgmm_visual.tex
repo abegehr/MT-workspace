@@ -131,7 +131,7 @@ For each $K \in [2,3,4,15]$ embeddings based on ComE with GMM and ComE with BGMM
 \visresults{GMM}{2}
 \visresults{BGMM}{2}
 
-The intended number of communities is two. Setting $K=2$ leads to similar results for both using a GMM and a BGMM for community detection and embedding. Although the labels are inverted, and the separation between both community assignments is slightly different, the overall community assignment and structure are similar.
+Two is the intended number of communities. Setting $K=2$ leads to similar results for both using a GMM and a BGMM for community detection and embedding. Although the labels are inverted, and the separation between both community assignments is slightly different, the overall community assignment and structure are similar.
 
 \subsection{K=3}
 
@@ -157,7 +157,7 @@ Providing $K=15$ at initialization further underlines the potential advantage of
 
 \section{Summary}
 
-As hypothesized in the previous chapter, chapter \ref{ch:motivation}, the community embedding algorithm ComE underperforms when the hyperparameter number of communities $K$ is unknown. A Bayesian approach with variational inference similar to ComE+ is proposed to use the tradeoff parameter weight concentration prior to drop unused communities if $K$ is chosen too high.
+As hypothesized in the previous chapter, chapter \ref{ch:motivation}, the community embedding algorithm ComE underperforms when the hyperparameter number of communities $K$ is unknown. A Bayesian approach with variational inference similar to ComE+ is proposed to use the tradeoff parameter weight concentration before dropping unused communities if $K$ is chosen too high.
 
 The small Karate Club dataset, consisting only of 34 nodes, is used to test the hypothesis through a visual comparison experiment. The Karate Club graph is embedded into two-dimensional Euclidean space with ComE and ComE BGMM+VI for multiple values for the hyperparameter number of communities $K = [2, 3, 4, 15]$. The hypothesized advantage of BGMM over GMM for unknown numbers of communities $K$ when embedding with ComE becomes clear. Even with $K=15$, ComE BGMM+VI identifies the $2$ communities, while the non-Bayesian ComE utilizes all $15$ communities.
 
