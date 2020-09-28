@@ -103,40 +103,40 @@ ComE requires multiple hyperparameters to be set prior to computation. The follo
 
 \begin{table}[H]
 	\centering
-	\begin{tabular}{ l | p{12em} | c }
-		parameter            & description                                                 & notation \\
+	\begin{tabularx}{\textwidth}{ l | c | X }
+		parameter            & notation & description                                                                     \\
 		\hline
 		\hline
-		number\_walks        & number of random walks for each node                        & $\gamma$ \\
+		number\_walks        & $\gamma$ & number of random walks for each node                                            \\
 		\hline
-		walk\_length         & length of each walk                                         & $\ell$   \\
+		walk\_length         & $\ell$   & length of each walk                                                             \\
 		\hline
-		representation\_size & dimensionality of the embedding                             & $D$      \\
+		representation\_size & $D$      & dimensionality of the embedding                                                 \\
 		\hline
-		num\_workers         & number of threads                                           & \empty   \\
+		num\_workers         & \empty   & number of threads                                                               \\
 		\hline
-		num\_iter            & number of overall iterations                                & \empty   \\
+		num\_iter            & \empty   & number of overall iterations                                                    \\
 		\hline
-		com\_n\_init         & number of initializations to run on the BGMM or GMM model   & \empty   \\
+		com\_n\_init         & \empty   & number of initializations to run on the communtiy embedding model (GMM or BGMM) \\
 		\hline
-		reg\_covar           & regularization coefficient for ensuring positive covariance & \empty   \\
+		reg\_covar           & \empty   & regularization coefficient for ensuring positive covariance                     \\
 		\hline
-		batch\_size          & size of the batch                                           & \empty   \\
+		batch\_size          & \empty   & size of the batch                                                               \\
 		\hline
-		window\_size         & windows size used to compute the context embedding          & $\zeta$  \\
+		window\_size         & $\zeta$  & windows size used to compute the context embedding                              \\
 		\hline
-		negative             & number of negative samples                                  & $m$      \\
+		negative             & $m$      & number of negative samples                                                      \\
 		\hline
-		lr                   & learning rate                                               & \empty   \\
+		lr                   & \empty   & learning rate                                                                   \\
 		\hline
-		alpha                & Trade-off parameter for context embedding                   & $\alpha$ \\
+		alpha                & $\alpha$ & Trade-off parameter for context embedding                                       \\
 		\hline
-		beta                 & Trade-off parameter for community embedding                 & $\beta$  \\
+		beta                 & $\beta$  & Trade-off parameter for community embedding                                     \\
 		\hline
-		down\_sampling       & \empty                                                      & \empty   \\
+		down\_sampling       & \empty   & perform down_sampling of common nodes                                           \\
 		\hline
-		communities          & number of communities                                       & $K$      \\
-	\end{tabular}
+		communities          & $K$      & number of communities                                                           \\
+	\end{tabularx}
 	\caption{Hyperparameters used by \citeauthor{ComE_GH}'s implementation of ComE.\cite{ComE_GH}}
 	\label{table:params_ComE}
 \end{table}
