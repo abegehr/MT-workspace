@@ -152,7 +152,9 @@ Figure \ref{fig:dblp_conductance_128} shows the conductance obtained from commun
 
 \begin{figure}[H]
 	\centering
-	\begin{subfigure}[b]{\textwidth}
+
+	\begin{subfigure}{\textwidth}
+		\centering
 		\begin{tikzpicture}
 			\pgfplotstableread[row sep=\\,col sep=&]{
 				K	& GMM					& BGMM					\\
@@ -164,8 +166,8 @@ Figure \ref{fig:dblp_conductance_128} shows the conductance obtained from commun
 			\begin{axis}[
 					ybar,
 					bar width=.5cm,
-					width=\textwidth,
-					height=.5\textwidth,
+					width=\linewidth,
+					height=.5\linewidth,
 					legend style={at={(0.5,1)},
 							anchor=north,legend columns=-1},
 					symbolic x coords={2,5,10,20},
@@ -186,8 +188,9 @@ Figure \ref{fig:dblp_conductance_128} shows the conductance obtained from commun
 		\caption{128-dimensional embeddings.}
 		\label{fig:dblp_conductance_d128}
 	\end{subfigure}
-
+	\par\bigskip
 	\begin{subfigure}{\textwidth}
+		\centering
 		\begin{tikzpicture}
 			\pgfplotstableread[row sep=\\,col sep=&]{
 				K	& GMM					& BGMM					\\
@@ -199,8 +202,8 @@ Figure \ref{fig:dblp_conductance_128} shows the conductance obtained from commun
 			\begin{axis}[
 					ybar,
 					bar width=.5cm,
-					width=\textwidth,
-					height=.5\textwidth,
+					width=\linewidth,
+					height=.5\linewidth,
 					legend style={at={(0.5,1)},
 							anchor=north,legend columns=-1},
 					symbolic x coords={2,5,10,20},
