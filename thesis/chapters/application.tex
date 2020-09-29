@@ -98,7 +98,7 @@ In his \citeyear{kunegis_blog_path_length} blogpost \citetitle{kunegis_blog_path
   \label{fig:sdos}
 \end{figure}
 
-A social graph's diameter of $8$ and a 90-percentile effective diameter of $4.7$ are in the same order of magnitude, and therefore aligned to the concept of \textit{six degrees of separation}. \textit{Six degrees of separation} is the concept, that any two people on this planet can be connected by an average number of six hops.\cite{Zhang2009SixDO} Figure \ref{fig:sdos} shows an illustrative example of the \textit{six degrees of separation} concept obtained from the \citeyear{Zhang2009SixDO} paper \citetitle{Zhang2009SixDO} by \citeauthor{Zhang2009SixDO}.\cite{Zhang2009SixDO} In their paper \citetitle{Zhang2009SixDO}, \citeauthor{Zhang2009SixDO} present their mathematical analysis and measurements suggesting, that the concept of six degrees of separation hold in the online sphere of social media as well or even especially, in comparison to real-world connections.\cite{Zhang2009SixDO} \citeauthor{Lawrence2015AnalysisOS} further examine the concept of six degrees of separation in their \citeyear{Lawrence2015AnalysisOS} paper \citetitle{Lawrence2015AnalysisOS} with explicit reference to the Facebook social network.\cite{Lawrence2015AnalysisOS}
+A social graph's diameter of $8$ and a 90-percentile effective diameter of $4.7$ are in the same order of magnitude, and therefore aligned to the concept of \textit{six degrees of separation}. \textit{Six degrees of separation} is the concept, that any two people on this planet can be connected by an average number of six hops.\cite{Zhang2009SixDO} Figure \ref{fig:sdos} shows an illustrative example of the \textit{six degrees of  separation} concept obtained from the \citeyear{Zhang2009SixDO} paper \citetitle{Zhang2009SixDO} by \citeauthor{Zhang2009SixDO}.\cite{Zhang2009SixDO} In their paper \citetitle{Zhang2009SixDO}, \citeauthor{Zhang2009SixDO} present their mathematical analysis and measurements suggesting, that the concept of six degrees of separation hold in the online sphere of social media as well or even especially, in comparison to real-world connections.\cite{Zhang2009SixDO} \citeauthor{Lawrence2015AnalysisOS} further examine the concept of six degrees of separation in their \citeyear{Lawrence2015AnalysisOS} paper \citetitle{Lawrence2015AnalysisOS} with explicit reference to the Facebook social network.\cite{Lawrence2015AnalysisOS}
 
 \subsection{Communities}
 
@@ -111,8 +111,7 @@ A social graph's diameter of $8$ and a 90-percentile effective diameter of $4.7$
 
 Figure \ref{fig:fb_graph} shows the \citetitle{social_circles_fb} dataset plotted as a graph with the Python network package networkx and integrated spring layout.\cite{networkx}
 
-From the low-resolution and two-dimensional plotted graph of the \citetitle{social_circles_fb} dataset shown in Figure \ref{fig:fb_graph}, the connectivity, and clustering of the dataset can be visually interpreted. Figure \ref{fig:fb_graph} shows that the graph is one connected component, as also described in Section \ref{sec:fb_wccscc}. Furthermore, multiple groups of nodes can be determined. Depending on the cluster determining heuristically abstraction level used, three to ten clusters or communities are determined by visual analysis of Figure \ref{fig:fb_graph}. Ten communities match with the data knowledge obtained by the description of data sourcing, see Section \ref{sec:fb_source}.
-
+From the low-resolution, two-dimensional, spring-plotted graph of the \citetitle{social_circles_fb} dataset shown in Figure \ref{fig:fb_graph}, the connectivity, and clustering of the dataset can be visually interpreted. Figure \ref{fig:fb_graph} shows that the graph is one connected component, as described in Section \ref{sec:fb_wccscc}. Furthermore, multiple communities of nodes can be determined. According to the description of data sourcing (Section \ref{sec:fb_source}) ten users egonets are present in the \citetitle{social_circles_fb} dataset.
 
 \section{Training and Testing Split}
 
@@ -240,19 +239,19 @@ Top-$N$ friend suggestions are generated with the algorithms \ref{alg:friend_sug
 
 Friend suggestions were generated for testing users of the \citetitle{social_circles_fb} graph dataset in the previous sections. In this section, the resulting friend suggestions are evaluated through the hit-rate metric.
 
-The following two charts show the hit-rates for top-$N$ recommendations where $N$ is the number of recommendations tested. A recommendation is a hit if the top-$N$ recommendations include the testing edge, otherwise, a miss is counted. The hit-rate is the number of hits over all tests. Hit-rates are presented dependant on the number of recommendations $N$.
+The following two charts show the hit-rates for top-$N$ recommendations where $N$ is the number of recommendations tested. A recommendation is a hit if the top-$N$ recommendations include the testing edge, otherwise, a miss is counted. The hit-rate is the number of hits overall tests. Hit-rates are presented dependant on the number of recommendations $N$.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=1\textwidth]{images/fb/hit_rates.png}
-  \caption{Hit-rates of friend suggestions generated in Section \ref{sec:fb_rec} on linear $N$ scale.}
+  \caption{Hit-rates of friend suggestions generated on linear $N$ scale.}
   \label{fig:fb_hit_rates}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=1\textwidth]{images/fb/hit_rates_log.png}
-  \caption{Hit-rates of friend suggestions generated in Section \ref{sec:fb_rec} on log $N$ scale.}
+  \caption{Hit-rates of friend suggestions generated on log $N$ scale.}
   \label{fig:fb_hit_rates_log}
 \end{figure}
 
