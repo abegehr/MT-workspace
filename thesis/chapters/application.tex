@@ -237,31 +237,38 @@ Node are distributed over the $K=10$ communities as shown in the histogram in Fi
     \centering
     \includegraphics[width=1\linewidth]{images/fb/weights_d2.png}
     \caption{$D=2$}
+    \label{fig:fb_emb_weights_d2}
   \end{subfigure}%
   %
   \begin{subfigure}{.33\textwidth}
     \centering
     \includegraphics[width=1\linewidth]{images/fb/weights_d4.png}
     \caption{$D=4$}
+    \label{fig:fb_emb_weights_d4}
   \end{subfigure}%
   %
   \begin{subfigure}{.33\textwidth}
     \centering
     \includegraphics[width=1\linewidth]{images/fb/weights_d128.png}
     \caption{$D=128$}
+    \label{fig:fb_emb_weights_d128}
   \end{subfigure}%
   %
   \caption{Weights of communities with $K=10$ and $D=2,4,128$.}
   \label{fig:fb_emb_weights}
 \end{figure}
 
-Tuning the hyperparameters number of communities $K$ and representation size $D$ to optimize friend suggestions is an idea of further interest to be explored in future work. Especially, since in section \ref{sec:eval_DBLP_result_k} we noticed that ComE BGMM+VI does not drop communities $K$ for large embedding dimensionality $D$.
+Figure \ref{fig:fb_emb_weights_d2} shows that with representation size $D=2$, ComE BGMM+VI drops $7$ communites, effecitvelly using only $3$ communities in the final embedding, because the two-dimensional node embeddings are not expressive enough to support more communities with the set hyperparameters. Figures \ref{fig:fb_emb_weights_d4} and \ref{fig:fb_emb_weights_d128} show that with representation sizes $D=4$ and $D=128$ respectivelly, all possible $K=10$ communities are used.
+
+As noticed in section \ref{sec:eval_DBLP_result_k}, ComE BGMM+VI does not drop communities $K$ for larger representation size $D$. Higher-dimensional node embeddings include are expressive enough to support more communities than lower-, in this case two-, dimensional node embeddings.
+
+In the next sections, friend suggestions based on these node and community embeddings and . Tuning the hyperparameters number of communities $K$ to optimize friend suggestions is left for future work.
 
 \subsection{Computing Friend Suggestions}
 
-With node embeddings and community assignments generated, top-$N$ friend suggestion recommendations are generated from the training node and community embeddings for evaluated against the testing dataset.
+With node and community embeddings and community assignments generated for $D \in [2,4,128]$ and $K=10$ with training data in the previous section, top-$N$ friend suggestion recommendations are generated from the training node and community embeddings.
 
-Top-$N$ friend suggestions are generated with the algorithms \ref{alg:friend_sug} and \ref{alg:friend_sug_com} as presented in Section \ref{sec:srec_alg}. Section \ref{sec:srec_visual_rec_fs} includes a visual example for the shortest-embedding-distance-approach used for generating top-$N$ friend suggestions on the Karate club dataset.
+Top-$N$ friend suggestions are generated with the algorithms \ref{alg:friend_sug} and \ref{alg:friend_sug_com} as presented in Section \ref{sec:srec_alg}. Section \ref{sec:srec_visual_rec_fs} includes a visual example of the shortest-embedding-distance approach used for generating top-$N$ friend suggestions on the Karate club dataset.
 
 \section{Evaluation}
 \label{sec:fb_eval}
