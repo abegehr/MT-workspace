@@ -193,7 +193,6 @@ Figure \ref{table:params_fb} shows the hyperparameters used for running ComE BGM
 
 The $4$- and $128$-dimensional node and community embeddings cannot effectively be plotted in two dimensional print. Instead, in Figures \ref{fig:fb_emb_anim_d4} and \ref{{fig:fb_emb_anim_d128} the two first dimensions of the node and community embeddings are plotted to gain a narrow perspective on the resulting node embeddings.
 
-
 \newcommand{\fbEmbAnimD}[1]{
   \begin{figure}[H]
     \centering
@@ -270,25 +269,67 @@ With node and community embeddings and community assignments generated for $D \i
 
 Top-$N$ friend suggestions are generated with the algorithms \ref{alg:friend_sug} and \ref{alg:friend_sug_com} as presented in Section \ref{sec:srec_alg}. Section \ref{sec:srec_visual_rec_fs} includes a visual example of the shortest-embedding-distance approach used for generating top-$N$ friend suggestions on the Karate club dataset.
 
+Link predicting approaches using the embeddings as features for machine learning approaches can be envisioned and are left for future work. In this work, a simple shortest-embeddings-distance approach is employed, recommending friends to users that have the shortest distanced node embeddings over all users (Algorithm \ref{alg:friend_sug}) or only over users in the same community (Algorithm \ref{alg:friend_sug_com}). Users who are already connected are not recommended again.
+
 \section{Evaluation}
 \label{sec:fb_eval}
 
-Friend suggestions were generated for testing users of the \citetitle{social_circles_fb} graph dataset in the previous sections. In this section, the resulting friend suggestions are evaluated through the hit-rate metric.
+Friend suggestions were generated for testing users of the \citetitle{social_circles_fb} graph dataset by the shortest-embedding-distance approach. In this section, the resulting friend suggestions are evaluated through the hit-rate metric.
 
 The following two charts show the hit-rates for top-$N$ recommendations where $N$ is the number of recommendations tested. A recommendation is a hit if the top-$N$ recommendations include the testing edge, otherwise, a miss is counted. The hit-rate is the number of hits overall tests. Hit-rates are presented dependant on the number of recommendations $N$.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=1\textwidth]{images/fb/hit_rates.png}
-  \caption{Hit-rates of friend suggestions generated on linear $N$ scale.}
-  \label{fig:fb_hit_rates}
-\end{figure}
+  % d2
+  % lin
+  \begin{subfigure}{.5\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{images/fb/hit_rates_d-2.png}
+    \caption{$D=2$}
+    \label{fig:fb_hit_rates_d2}
+  \end{subfigure}%
+  % log
+  \begin{subfigure}{.5\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{images/fb/hit_rates_d-2_log.png}
+    \caption{$D=2$ on log $N$-axis}
+    \label{fig:fb_hit_rates_d2_log}
+  \end{subfigure}%
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=1\textwidth]{images/fb/hit_rates_log.png}
-  \caption{Hit-rates of friend suggestions generated on log $N$ scale.}
-  \label{fig:fb_hit_rates_log}
+  % d4
+  % lin
+  \begin{subfigure}{.5\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{images/fb/hit_rates_d-4.png}
+    \caption{$D=4$}
+    \label{fig:fb_hit_rates_d4}
+  \end{subfigure}%
+  % log
+  \begin{subfigure}{.5\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{images/fb/hit_rates_d-4_log.png}
+    \caption{$D=4$ on log $N$-axis}
+    \label{fig:fb_hit_rates_d4_log}
+  \end{subfigure}%
+
+  % d128
+  % lin
+  \begin{subfigure}{.5\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{images/fb/hit_rates_d-128.png}
+    \caption{$D=128$}
+    \label{fig:fb_hit_rates_d128}
+  \end{subfigure}%
+  % log
+  \begin{subfigure}{.5\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{images/fb/hit_rates_d-128_log.png}
+    \caption{$D=128$ on log $N$-axis}
+    \label{fig:fb_hit_rates_d128_log}
+  \end{subfigure}%
+
+  \caption{Hit-rates of \citetitle{social_circles_fb} top-$N$ friend suggestions on linear and log $N$-axis.}
+  \label{fig:fb_hit_rates}
 \end{figure}
 
 Two hit-rate lines are shown. The blue line shows the hit-rates when generating recommendations by comparing all users (see Algorithm \ref{alg:friend_sug}). The orange line shows the hit-rate when generating recommendations from only users in the same community as the testing user (see Algorithm \ref{alg:friend_sug_com}).
