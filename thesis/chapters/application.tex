@@ -232,8 +232,26 @@ Node are distributed over the $K=10$ communities as shown in the histogram in Fi
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.66\linewidth]{images/fb/weights.png}
-  \caption{Weights of communities with $K=10$.}
+  %
+  \begin{subfigure}{.33\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{images/fb/weights_d2.png}
+    \caption{$D=2$}
+  \end{subfigure}%
+  %
+  \begin{subfigure}{.33\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{images/fb/weights_d4.png}
+    \caption{$D=4$}
+  \end{subfigure}%
+  %
+  \begin{subfigure}{.33\textwidth}
+    \centering
+    \includegraphics[width=1\linewidth]{images/fb/weights_d128.png}
+    \caption{$D=128$}
+  \end{subfigure}%
+  %
+  \caption{Weights of communities with $K=10$ and $D=2,4,128$.}
   \label{fig:fb_emb_weights}
 \end{figure}
 
