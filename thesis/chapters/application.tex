@@ -191,30 +191,30 @@ Community embeddings for the \citetitle{social_circles_fb} testing-graph are gen
 
 Figure \ref{table:params_fb} shows the hyperparameters used for running ComE BGMM+VI and generating node and community embeddings and assignments. Notice that embeddings will be generated with representation sizes $D_1=2$, $D_2=4$, and $D_3=128$. For the small Karate Club graph, a representation size of $D=2$ was used. It is hypothesized, that two dimensions are not sufficient to capture the structure of the \citetitle{social_circles_fb} graph, due to its size, therefore higher dimensional embeddings are evaluated as well.
 
-The node and community embeddings in $128$ dimensions cannot effectively be plotted, but two select dimensions of the node embeddings can be plotted to gain a narrow perspective on the resulting node embeddings.
+The $4$- and $128$-dimensional node and community embeddings cannot effectively be plotted in two dimensional print. Instead, the two first dimensions of the node and community embeddings are plotted to gain a narrow perspective on the resulting node embeddings.
 
 \begin{figure}[H]
   \centering
-  \begin{subfigure}{.3\textwidth}
+  \begin{subfigure}{.33\textwidth}
     \centering
-    \includegraphics[width=1\linewidth]{images/fb/anim-0.png}
-    \caption{Iteration 1}
+    \includegraphics[width=1\linewidth]{images/fb/anim_d2_i0.png}
+    \caption{\nth{1} Iteration \\$D=2$.}
   \end{subfigure}%
   %
-  \begin{subfigure}{.3\textwidth}
+  \begin{subfigure}{.33\textwidth}
     \centering
-    \includegraphics[width=1\linewidth]{images/fb/anim-1.png}
-    \caption{Iteration 2}
+    \includegraphics[width=1\linewidth]{images/fb/anim_d2_i1.png}
+    \caption{\nth{2} Iteration\\$D=2$}
   \end{subfigure}%
   %
-  \begin{subfigure}{.3\textwidth}
+  \begin{subfigure}{.33\textwidth}
     \centering
-    \includegraphics[width=1\linewidth]{images/fb/anim-2.png}
-    \caption{Iteration 3}
+    \includegraphics[width=1\linewidth]{images/fb/anim_d2_i2.png}
+    \caption{\nth{3} Iteration\\$D=2$}
   \end{subfigure}%
   %
-  \caption{The first two dimensions of the resulting node embeddings after one, two, and three iterations of ComE's closed loop algorithm.}
-  \label{fig:fb_emb_anim}
+  \caption{Node and community embeddings with representation size $D=2$.}
+  \label{fig:fb_emb_anim_d2}
 \end{figure}
 
 While Figure \ref{fig:fb_emb_anim} shows merely the first two dimensions, of the node embedding for the first, second, and third iteration of ComE, the general structure of communities is visible and the development of the node embedding shows the manifestation of higher-order proximity in the node embeddings.
