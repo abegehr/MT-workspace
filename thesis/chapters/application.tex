@@ -104,14 +104,14 @@ A social graph's diameter of $8$ and a 90-percentile effective diameter of $4.7$
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.6\textwidth]{images/fb/graph.png}
+  \includegraphics[width=0.8\textwidth]{images/fb/graph.png}
   \caption{\citetitle{social_circles_fb} graph plotted with the Python network package networkx and spring layout.\cite{networkx}}
   \label{fig:fb_graph}
 \end{figure}
 
 Figure \ref{fig:fb_graph} shows the \citetitle{social_circles_fb} dataset plotted as a graph with the Python network package networkx and integrated spring layout.\cite{networkx}
 
-From the low-resolution, two-dimensional, spring-plotted graph of the \citetitle{social_circles_fb} dataset shown in Figure \ref{fig:fb_graph}, the connectivity, and clustering of the dataset can be visually interpreted. Figure \ref{fig:fb_graph} shows that the graph is one connected component, as described in Section \ref{sec:fb_wccscc}. Furthermore, multiple communities of nodes can be determined. According to the description of data sourcing (Section \ref{sec:fb_source}) ten users egonets are present in the \citetitle{social_circles_fb} dataset.
+From the low-resolution, two-dimensional, spring-plotted graph of the \citetitle{social_circles_fb} dataset shown in Figure \ref{fig:fb_graph}, the connectivity, and clustering of the dataset can be visually interpreted. Figure \ref{fig:fb_graph} shows that the graph is one connected component, as described in Section \ref{sec:fb_wccscc}. Furthermore, multiple communities of nodes can be determined. These communities should be exploited to improve the graph embedding through community embedding with ComE. According to the description of data sourcing (Section \ref{sec:fb_source}) ten users egonets are present in the \citetitle{social_circles_fb} dataset.
 
 \section{Training and Testing Split}
 
