@@ -253,7 +253,7 @@ Node are distributed over the $K=10$ communities as shown in the histogram in Fi
     \label{fig:fb_emb_weights_d128}
   \end{subfigure}%
   %
-  \caption{Weights of communities with $K=10$ and $D=2,4,128$.}
+  \caption{Weights of communities with $K=10$ and $D \in [2,4,128]$.}
   \label{fig:fb_emb_weights}
 \end{figure}
 
@@ -328,15 +328,15 @@ The following two charts show the hit-rates for top-$N$ recommendations where $N
     \label{fig:fb_hit_rates_d128_log}
   \end{subfigure}%
 
-  \caption{Hit-rates of \citetitle{social_circles_fb} top-$N$ friend suggestions on linear and logarithmic $N$-axis.}
+  \caption{Hit-rates of \citetitle{social_circles_fb} graph's top-$N$ friend suggestions on linear and logarithmic $N$-axis for $D \in [2,4,128]$.}
   \label{fig:fb_hit_rates}
 \end{figure}
 
-Two hit-rate lines are shown. The blue line shows the hit-rates when generating recommendations by comparing all users (see Algorithm \ref{alg:friend_sug}). The orange line shows the hit-rate when generating recommendations from only users in the same community as the testing user (see Algorithm \ref{alg:friend_sug_com}).
+Two hit-rate lines are shown. The blue line shows the hit-rates when generating friend suggestions from all users (Algorithm \ref{alg:friend_sug}). The orange line shows the hit-rate when generating recommendations from only users in the same community as the testing user (Algorithm \ref{alg:friend_sug_com}).
 
 \section{Interpretation}
 
-Both $N$ to hit-rate relation plots are comprehendible, as the hit-rate, which is the percentage of test user's friend suggestions including the excluded test friendship.
+The $N$ to hit-rate plots in Figure \ref{fig:fb_hit_rates} show the relation of achived hit-rate to number of recommendations made $N$. The more recommendations are potentially shown to the user, the higher the hit-rate will be because each recommendations increases the probability of a hit. The hit-rate is the percentage of test users' top-$N$ friend suggestions including the testing friendship, which was excluded during training.
 
 With only $N=10$, representing ten friend suggestions per testing user, a hit-rate of over $40\%$, when considering all users, or over $15\%$, when considering only users from the same community, is achieved. The simplest baseline would comprise selecting a random friend suggestion from the whole set of non-friend users. Using the random baseline, a hit-rate of under $0.025\%$ could be expected. It is advisable to generate more baselines including simple graph baselines to establish a stronger comparison of the results.
 
