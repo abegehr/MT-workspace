@@ -150,44 +150,44 @@ Community embeddings for the \citetitle{social_circles_fb} testing-graph are gen
 \begin{table}[H]
   \centering
   \begin{tabular}{ l | c | r }
-    parameter                    & notation & value     \\
+    parameter                    & notation & value       \\
     \hline
     \hline
-    number\_walks                & $\gamma$ & $10$      \\
+    number\_walks                & $\gamma$ & $10$        \\
     \hline
-    walk\_length                 & $\ell$   & $80$      \\
+    walk\_length                 & $\ell$   & $80$        \\
     \hline
-    representation\_size         & $D$      & $128$     \\
+    representation\_size         & $D$      & $2, 4, 128$ \\
     \hline
-    num\_workers                 & \empty   & $10$      \\
+    num\_workers                 & \empty   & $10$        \\
     \hline
-    num\_iter                    & \empty   & $3$       \\
+    num\_iter                    & \empty   & $3$         \\
     \hline
-    reg\_covar                   & \empty   & $0.00001$ \\
+    reg\_covar                   & \empty   & $0.00001$   \\
     \hline
-    batch\_size                  & \empty   & $50$      \\
+    batch\_size                  & \empty   & $50$        \\
     \hline
-    window\_size                 & $\zeta$  & $10$      \\
+    window\_size                 & $\zeta$  & $10$        \\
     \hline
-    negative                     & $m$      & $5$       \\
+    negative                     & $m$      & $5$         \\
     \hline
-    lr                           & \empty   & $0.025$   \\
+    lr                           & \empty   & $0.025$     \\
     \hline
-    alpha                        & $\alpha$ & $0.1$     \\
+    alpha                        & $\alpha$ & $0.1$       \\
     \hline
-    beta                         & $\beta$  & $0.1$     \\
+    beta                         & $\beta$  & $0.1$       \\
     \hline
-    down\_sampling               & \empty   & $0.0$     \\
+    down\_sampling               & \empty   & $0.0$       \\
     \hline
-    communities                  & $K$      & $10$      \\
+    communities                  & $K$      & $10$        \\
     \hline
-    weight\_concentration\_prior & $\Gamma$ & $10^{-5}$ \\
+    weight\_concentration\_prior & $\Gamma$ & $10^{-5}$   \\
   \end{tabular}
   \caption{Hyperparameters used for the \citetitle{social_circles_fb} dataset for generating friend suggestions. See Table \ref{table:params_ComE} for descriptions of hyperparameters.}
   \label{table:params_fb}
 \end{table}
 
-Figure \ref{table:params_fb} shows the hyperparameters used for running ComE BGMM+VI and generating node and community embeddings and assignments. Notice that the representation size $D$ has been set to $128$ instead of two as for the small Karate Club graph because two dimensions are not sufficient to capture the structure of the \citetitle{social_circles_fb} graph.
+Figure \ref{table:params_fb} shows the hyperparameters used for running ComE BGMM+VI and generating node and community embeddings and assignments. Notice that embeddings will be generated with representation sizes $D_1=2$, $D_2=4$, and $D_3=128$. For the small Karate Club graph, a representation size of $D=2$ was used. It is hypothesized, that two dimensions are not sufficient to capture the structure of the \citetitle{social_circles_fb} graph, due to its size, therefore higher dimensional embeddings are evaluated as well.
 
 The node and community embeddings in $128$ dimensions cannot effectively be plotted, but two select dimensions of the node embeddings can be plotted to gain a narrow perspective on the resulting node embeddings.
 
