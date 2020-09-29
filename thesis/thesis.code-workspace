@@ -10,7 +10,8 @@
 		"editor.tabSize": 2,
 		"grammarly.domain": "academic",
 		"grammarly.userWords": [
-			"networkx"
+			"networkx",
+			"egonets"
 		],
 	}
 }
