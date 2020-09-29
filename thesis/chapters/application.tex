@@ -336,47 +336,18 @@ Two hit-rate lines are shown for each embedding representation size $D \in [2,4,
 
 \begin{figure}[H]
   \centering
-
-  \begin{subfigure}[b]{\textwidth}
-    \begin{table}[H]
-      \centering
-      \begin{tabular}{ l | l | c | c | c | c }
-        \hline
-        \empty                         & \#(communities) $K$ & 2             & 5             & 10            & 20            \\
-        \hline
-        \hline
-        \multirow{2}{*}{Micro-F1 (\%)} & ComE BGMM+VI        & \textbf{67.1} & 67.2          & 66.2          & \textbf{67.0} \\
-                                       & ComE                & 66.9          & \textbf{67.4} & \textbf{66.6} & 66.5          \\
-        \hline
-        \multirow{2}{*}{Macro-F1 (\%)} & ComE BGMM+VI        & \textbf{50.9} & 49.6          & 48.6          & \textbf{49.6} \\
-                                       & ComE                & 50.0          & \textbf{50.0} & \textbf{49.3} & 49.0          \\
-        \hline
-      \end{tabular}
-      \caption{two-dimensional embeddings.}
-      \label{table:dblp_f1_d2}
-    \end{table}
-  \end{subfigure}
-
-  \begin{subfigure}[b]{\textwidth}
-    \begin{table}[H]
-      \centering
-      \begin{tabular}{ l | l | c | c | c | c }
-        \hline
-        \empty                         & \#(communities) $K$ & 2             & 5             & 10            & 20            \\
-        \hline
-        \hline
-        \multirow{2}{*}{Micro-F1 (\%)} & ComE BGMM+VI        & 92.6          & \textbf{92.6} & \textbf{93.3} & 92.3          \\
-                                       & ComE                & 92.6          & 92.5          & 93.2          & \textbf{92.7} \\
-        \hline
-        \multirow{2}{*}{Macro-F1 (\%)} & ComE BGMM+VI        & \textbf{92.7} & \textbf{92.4} & \textbf{93.0} & 91.9          \\
-                                       & ComE                & 92.6          & 92.3          & 92.9          & \textbf{92.7} \\
-        \hline
-      \end{tabular}
-      \caption{128-dimensional embeddings.}
-      \label{table:dblp_f1_d128}
-    \end{table}
-  \end{subfigure}
-
+  \begin{tabular}{ l | l | c | c | c }
+    \hline
+    \empty                                              & representation size $D$ & 2             & 4             & 128 \\
+    \hline
+    \hline
+    \multirow{2}{*}{Algorithm \ref{alg:friend_sug}}     & top-$10$ hit-rate       & \textbf{67.1} & \textbf{67.0} & 1   \\
+                                                        & top-$20$ hit-rate       & 66.9          & \textbf{67.4} & 1   \\
+    \hline
+    \multirow{2}{*}{Algorithm \ref{alg:friend_sug_com}} & top-$10$ hit-rate       & \textbf{50.9} & 49.6          & 1   \\
+                                                        & top-$20$ hit-rate       & 50.0          & \textbf{50.0} & 1   \\
+    \hline
+  \end{tabular}
   \caption{Micro- and Macro-F1 on the DBLP dataset with two- and 128-dimensional embeddings. Higher F1 values are better.}
   \label{table:dblp_f1}
 \end{figure}
