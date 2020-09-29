@@ -191,7 +191,7 @@ Community embeddings for the \citetitle{social_circles_fb} testing-graph are gen
 
 Figure \ref{table:params_fb} shows the hyperparameters used for running ComE BGMM+VI and generating node and community embeddings and assignments. Notice that embeddings will be generated with representation sizes $D_1=2$, $D_2=4$, and $D_3=128$. For the small Karate Club graph, a representation size of $D=2$ was used. It is hypothesized, that two dimensions are not sufficient to capture the structure of the \citetitle{social_circles_fb} graph, due to its size, therefore higher dimensional embeddings are evaluated as well.
 
-The $4$- and $128$-dimensional node and community embeddings cannot effectively be plotted in two dimensional print. Instead, the two first dimensions of the node and community embeddings are plotted to gain a narrow perspective on the resulting node embeddings.
+The $4$- and $128$-dimensional node and community embeddings cannot effectively be plotted in two dimensional print. Instead, in Figures \ref{fig:fb_emb_anim_d4} and \ref{{fig:fb_emb_anim_d128} the two first dimensions of the node and community embeddings are plotted to gain a narrow perspective on the resulting node embeddings.
 
 
 \newcommand{\fbEmbAnimD}[1]{
@@ -215,7 +215,7 @@ The $4$- and $128$-dimensional node and community embeddings cannot effectively 
       \caption{\nth{3} Iteration\\$D=#1$}
     \end{subfigure}%
     %
-    \caption{First two dimensions of node and community embeddings with representation size $D=#1$.}
+    \caption{Node and community embeddings segment with representation size $D=#1$.}
     \label{fig:fb_emb_anim_d#1}
   \end{figure}
 }
@@ -224,7 +224,9 @@ The $4$- and $128$-dimensional node and community embeddings cannot effectively 
 \fbEmbAnimD{4}
 \fbEmbAnimD{128}
 
-While Figure \ref{fig:fb_emb_anim} shows merely the first two dimensions, of the node embedding for the first, second, and third iteration of ComE, the general structure of communities is visible and the development of the node embedding shows the manifestation of higher-order proximity in the node embeddings.
+Figure \ref{fig:fb_emb_anim_d2} shows node and community embeddings with representation size $D=2$. The limiting two dimensional space does not allow ComE to represent the \citetitle{social_circles_fb} graph's structure sufficiently to utilize the $K=10$ components of the Gaussian mixtzure model. Only three components are used after the last of three iterations.
+
+While Figures \ref{fig:fb_emb_anim_d4} and \ref{fig:fb_emb_anim_d128} show only the first two dimensions, of the node embedding of 4 or 128 dimensionality respecivelly, the general structure of communities is visible. The development of the node embeddings over the three iterations shows the manifestation of first-, second-, and higher-order proximity by ComE's closed loop. The node embeddings are densified in their communities and spread out in regards to other communities. All $K=10$ components of the Gaussian mixture model aure used for $D=4$ and $D=128$.
 
 Node are distributed over the $K=10$ communities as shown in the histogram in Figure \ref{fig:fb_emb_weights}:
 
