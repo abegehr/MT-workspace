@@ -340,16 +340,16 @@ Table \ref{table:fb_hit_rates} shows readings of hit-rates over the algorithms a
   \centering
   \begin{tabular}{ l | l | c | c | c }
     \hline
-    \empty                                              & representation size $D$ & 2               & 4               & 128             \\
+    \empty                                              & \empty  & top-$5$ hit-rate & top-$10$  hit-rate & top-$20$    hit-rate \\
     \hline
     \hline
-    \multirow{3}{*}{Algorithm \ref{alg:friend_sug}}     & top-$5$ hit-rate        & 9.9\%           & 17.2\%          & \textbf{30.0\%} \\
-                                                        & top-$10$ hit-rate       & 14.6\%          & 24.4\%          & \textbf{43.0\%} \\
-                                                        & top-$20$ hit-rate       & 24.7\%          & 34.6\%          & \textbf{58.9\%} \\
+    \multirow{3}{*}{Algorithm \ref{alg:friend_sug}}     & $D=2$   & 9.9\%            & 14.6\%             & 24.7\%               \\
+                                                        & $D=4$   & 17.2\%           & 24.4\%             & 34.6\%               \\
+                                                        & $D=128$ & \textbf{30.0\%}  & \textbf{43.0\%}    & \textbf{58.9\%}      \\
     \hline
-    \multirow{3}{*}{Algorithm \ref{alg:friend_sug_com}} & top-$5$ hit-rate        & 9.2\%           & 11.6\%          & \textbf{11.6\%} \\
-                                                        & top-$10$ hit-rate       & 13.6\%          & \textbf{16.9\%} & 14.8\%          \\
-                                                        & top-$20$ hit-rate       & \textbf{23.4\%} & 23.6\%          & 18.5\%          \\
+    \multirow{3}{*}{Algorithm \ref{alg:friend_sug_com}} & $D=2$   & 9.2\%            & 13.6\%             & 23.4\%               \\
+                                                        & $D=4$   & \textbf{11.6\%}  & \textbf{16.9\%}    & \textbf{23.6\%}      \\
+                                                        & $D=128$ & \textbf{11.6\%}  & 14.8\%             & 18.5\%               \\
     \hline
   \end{tabular}
   \caption{Hit-rates of \citetitle{social_circles_fb} graph's top-$N$ friend suggestions for algorithms \ref{alg:friend_sug} and \ref{alg:friend_sug_com}, $N \in [10, 20]$, and $D \in [2,4,128]$.}
