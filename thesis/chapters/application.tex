@@ -128,7 +128,7 @@ To determine the best training-testing split for the data, first, the whole \cit
   \label{fig:fb_degree_hist}
 \end{figure}
 
-Figure \ref{fig:fb_degree_hist} shows the distribution of node's degrees, in other words user's friend count, of the \citetitle{social_circles_fb} graph. The friend counts are Pareto distributed. A Pareto distribution describes is characterized by the observation, that the majority of nodes have a small number of connections, while a few nodes have the majority of connections.\cite{Newman_2005}
+Figure \ref{fig:fb_degree_hist} shows the distribution of node's degrees, in other words user's friend count, of the \citetitle{social_circles_fb} graph. The friend counts are Pareto distributed. A Pareto distribution is characterized by the observation, that the majority of nodes have a small number of connections, while a few nodes have the majority of connections.\cite{Newman_2005}
 
 Since many users, in the \citetitle{social_circles_fb} graph, have a low number of friends, recommendations are not computed for all users, but only for users with at least $50$ friends. The threshold of $50$ friends for considering users for the testing dataset has to be set because generating friend suggestions solely based on the friendship graph's structure for users who are not established in the structure seems counter-intuitive. $1169$ of the 4039 users of the \citetitle{social_circles_fb} graph have at least $50$ connections and will be used for testing friend suggestions.
 
@@ -259,9 +259,9 @@ Node are distributed over the $K=10$ communities as shown in the histogram in Fi
 
 Figure \ref{fig:fb_emb_weights_d2} shows that with representation size $D=2$, ComE BGMM+VI drops $7$ communites, effecitvelly using only $3$ communities in the final embedding, because the two-dimensional node embeddings are not expressive enough to support more communities with the set hyperparameters. Figures \ref{fig:fb_emb_weights_d4} and \ref{fig:fb_emb_weights_d128} show that with representation sizes $D=4$ and $D=128$ respectivelly, all possible $K=10$ communities are used.
 
-As noticed in section \ref{sec:eval_DBLP_result_k}, ComE BGMM+VI does not drop communities $K$ for larger representation size $D$. Higher-dimensional node embeddings include are expressive enough to support more communities than lower-, in this case, two-, dimensional node embeddings.
+As noted in section \ref{sec:eval_DBLP_result_k}, ComE BGMM+VI does not drop communities $K$ for larger representation size $D$. Higher-dimensional node embeddings are expressive enough to support more communities than lower-, in this case, two-, dimensional node embeddings.
 
-In the next sections, friend suggestions based on these node and community embeddings and . Tuning the hyperparameters number of communities $K$ to optimize friend suggestions is left for future work.
+In the next sections, friend suggestions based on these node embeddings, community embeddings, and community assignments. Tuning the hyperparameters number of communities $K$ to optimize friend suggestions is left for future work.
 
 \subsection{Computing Friend Suggestions}
 
@@ -358,7 +358,7 @@ Table \ref{table:fb_hit_rates} shows readings of hit-rates over the algorithms a
 
 Hit-rates based on top-$5$, top-$10$, and top-$20$ recommendations are chosen since higher $N$ are not practical for recommendations. For recommendations, it is important that a valid recommendation in the shortlist of recommendations shown to the user. In practice, only a small number of recommendations are shown to users.
 
-\section{Interpretation} %TODO revise
+\section{Interpretation}
 
 The number of recommendations $N$ to top-$N$ hit-rate plots in Figure \ref{fig:fb_hit_rates} show the relation of achieved top-$N$ hit-rates by number of recommendations made $N$ for $D \in [2,4,128]$ and algorithms \ref{alg:friend_sug} and \ref{alg:friend_sug_com}. The more recommendations that are potentially shown to the user, the higher the hit-rate will be because each recommendation increases the probability of a hit. The hit-rate is the percentage of test users' top-$N$ friend suggestions including the testing friendship, which was excluded during training.
 
@@ -368,11 +368,11 @@ From Figure \ref{fig:fb_hit_rates_d128} and Table \ref{table:fb_hit_rates}, it i
 
 The 128-dimensional embedding produces worse results than the embeddings for $D-4$ when taking into account the communities. When considering only users of the same community for friend suggestions (Algorithm \ref{alg:friend_sug_com}) and therefore improving the runtime of generating recommendations, if $K$ is considered to scale with graph size, which can be considered for this task. The four-dimensional embedding generate the best representation of communities for inner friend suggestions, as is displayed in Table \ref{table:fb_hit_rates}. The quality advantage of communities identified with $D=4$ over communities identified at $D=2$ or $D=128$, can be seen by comparing Figure \ref{fig:fb_emb_anim_d4} to Figures \ref{fig:fb_emb_anim_d2} and \ref{fig:fb_emb_anim_d128}. The two-dimensional embedding is too limited for expressing $K=10$ communities, therefore only $K=3$ are expressed. For $D=128$, it seems that the embedding is too expressive to identify the proximity of communities for the Bayesian Gaussian mixture model with variational inference.
 
-Presenting only the top-$10$ individual friend suggestions to each testing user, a hit-rate of $43\%$, when considering all users, or $16.9\%$, when considering only users from the same community, is achieved. A top-$5$ hit-rate of $30\%$ (all users) and $11.6\%$ (same community) is achieved, which is considered viable for business use-cases, especially for only showing 5 recommendations to users. A top-$20$ hit-rate of $58.9\%$ (all users) and $23.6\%$ (same community) adds to the presented results.
+Presenting only their top-$10$ individual friend suggestions to users, a hit-rate of $43\%$, when considering all users, or $16.9\%$, when considering only users from the same community, is achieved. A top-$5$ hit-rate of $30\%$ (all users) and $11.6\%$ (same community) is achieved, which is considered viable for business use-cases, especially for only showing 5 recommendations to users. A top-$20$ hit-rate of $58.9\%$ (all users) and $23.6\%$ (same community) adds to the presented results.
 
 In their \citeyear{Cremonesi2010PerformanceOR} paper \citetitle{Cremonesi2010PerformanceOR}, \citeauthor{Cremonesi2010PerformanceOR} evaluate multiple different recommender systems for item-based recommendations over a Movielense and Netflix dataset consisting of users and movies each. A hit-rate between around $5\%$ and $55\%$ is achieved over all used algorithms. While the Netflix and Movielense recommendations are item-based and the recommendations presented in this chapter are user-based, social, friend suggestion recommendations, the validity of the resulting hit-rate is still underlined.
 
-The achieved top-$10$ hit-rates of $43\%$ and $16.9\%$ is appliable to real-world business situations. Achieving a top-$10$ hit-rate of $43\%$ in friend suggestions means that in $43\%$ of cases, a user is expected to send out a friend suggestion when he sees the 10 recommendations.
+A top-$10$ hit-rates of $43\%$ and $16.9\%$ is appliable to real-world business applications. Achieving a top-$10$ hit-rate of $43\%$ in friend suggestions means that in $43\%$ of cases, a user is expected to send out a friend suggestion when being presented the 10 recommendations.
 
 
 \section{Summary}
