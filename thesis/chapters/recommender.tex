@@ -301,7 +301,7 @@ Figure \ref{fig:rec_cf5} shows the two most supported recommendations with the s
 While the above recommender system based on collaborative filtering (CF) does produce valid recommendations in this simple example, it is noteworthy, that the above example only really takes into account first-order proximity and is to be seen as a simple, visual example of CF.
 
 
-\subsection{Content Based Methods}
+\subsection{Content-Based Methods}
 \label{sec:rec_content}
 
 In contrast to collaboration filtering methods for recommender systems, content-based recommender systems do not solely rely on interactions but also consider attributes. The attributes correspond to the user or item attributes mentioned in Section \ref{sec:rec_dm}.
@@ -312,7 +312,7 @@ Items attributes are widely domain-specific. For the example of movie recommende
 
 Collaboration filter (CF) methods, suffer from the cold start problem, which describes the scenario where new users, who do not yet have many interactions with other users and items, will not get valuable recommendations from recommender systems working solely with CF methods. Content-based recommender systems suffer far less from the cold start problem than CF methods because users attributes are oftentimes available immediately after registration.\cite{Rocca19}
 
-In their \citeyear{Lops2011SurveyCB} paper \citetitle{Lops2011SurveyCB}, \citeauthor{Lops2011SurveyCB} survey content based recommender systems.
+In their \citeyear{Lops2011SurveyCB} paper \citetitle{Lops2011SurveyCB}, \citeauthor{Lops2011SurveyCB} survey content based recommender systems.\cite{Lops2011SurveyCB}
 
 While content-based recommender systems do provide the advantage of not suffering from the cold start problem as CF methods do, solely content-based recommender systems miss a great part of the available data in terms of user and item interactions. Solely content-based recommender systems will not further be considered in this work.
 
@@ -400,11 +400,11 @@ Once the model is fully trained, connections are predicted for node pairs mentio
 \subsection{Top-N and Hit-Rate}
 \label{sec:topn_hitrate}
 
-The top-$N$ recommendations with a hit-rate approach to evaluating recommendation systems offer a more realistic alternative to standard link prediction evaluation. A top-$N$ list is a list of $N$ items to be recommended for a specific user. To evaluate recommender systems with the top-$N$ and hit-rate approach, first, the dataset is split into train and test data. The test data is chosen more sparsely than for link prediction evaluation. For each user, only one or a low number of already consumed or rated items or friends are chosen for the test dataset. Then the model is trained on the training data.
+The top-$N$ recommendations with a hit-rate approach to evaluating recommendation systems offers a more realistic alternative to standard link prediction evaluation. A top-$N$ list is a list of $N$ items to be recommended for a specific user. To evaluate recommender systems with the top-$N$ and hit-rate approach, first, the dataset is split into train and test data. The test data is chosen more sparsely than for link prediction evaluation. For each user, only one or a low number of already consumed or rated items or friends are chosen for the test dataset. Then the model is trained on the training data.
 
 Once the model is trained, a list of top-$N$ recommendations is generated for each testing user. If the item corresponding to the user is in the user's top-$N$ list, a hit is counted, otherwise, a miss is counted. The hit-rate is defined as the quotient of hits overall test-users.
 
-Utilizing the top-$N$ approach with hit-rate to evaluating recommender systems is advantageous to evaluating recommender systems by the standard link prediction approach because the top-$N$ approach is more realistic for actual recommender system use-cases. When you open Netflix, Amazon, YouTube, or Facebook friend suggestions, one or multiple top-$N$ recommendation lists are generated and displayed. If you click on an item and buy, watch, or befriend, that is a hit, otherwise it is a miss.
+Utilizing the top-$N$ approach with hit-rate for evaluating recommender systems is advantageous to evaluating recommender systems by the standard link prediction approach because the top-$N$ approach is more realistic for actual recommender system use-cases. When you open Netflix, Amazon, YouTube, or Facebook friend suggestions, one or multiple top-$N$ recommendation lists are generated and displayed. If you click on an item and buy, watch, or befriend, that is a hit, otherwise, it is a miss.
 
 
 \section{Summary}
