@@ -10,7 +10,7 @@ A graph embedding is a representation of a graph data structure in lower-dimensi
 There are multiple advantages of graph embeddings over the original graph data-structure $G = (V, E)$:
 
 \begin{enumerate}
-  \item \textbf{Machine learning algorithms on graphs are limited.}\cite{Godec2018} ONly specific mathematics, statistics, and machine learning algorithms can be applied to the specific graph data-structure $G$ consisting of nodes $V$ and edges $E$.
+  \item \textbf{Machine learning algorithms on graphs are limited.}\cite{Godec2018} Only specific mathematics, statistics, and machine learning algorithms can be applied to the specific graph data-structure $G$ consisting of nodes $V$ and edges $E$.
   \item \textbf{Vector operations are simpler and faster than comparable graph operations.}\cite{Godec2018} A graph embedding is a representation of a graph in lower-dimensional space of dimension $d$, therefore nodes are assigned a feature vector of size $d$, which can then be operated on using vector operations.
   \item \textbf{Embeddings are compressed representations.}\cite{Godec2018} A trivial feature vector for a node $v \in V$ of the graph $G = (V, E)$ is of length $\abs{V}$ with an entry for each node $v_i \in V$ valued by the existing or non-existing, binary or weighted edge. When determining this trivial representation for all nodes $v \in V$, the adjacency matrix of size $\abs{V} \times \abs{V}$ is obtained. An embedding of the same graph $G = (V, E)$ is obtained through embedding $G$ into a $d$-dimensional space. The resulting embedding is of size $\abs{V} \times d$. An embedding is performed into a lower-dimensional space, therefore $d \ll \abs{V}$.
 \end{enumerate}
@@ -19,7 +19,7 @@ Popular graph embedding algorithms include DeepWalk, introduced by \citeauthor{P
 
 \subsection{Community Embeddings}
 
-Recently, a graph embedding algorithm has been altered and extended to include the concept of communities. Communities refer to groups of nodes that have high inner connectivity and low outer connectivity to other communities.\cite{ComE} Proximity of nodes hereby is extended to include the concept of higher-order proximity, in addition to first-order and second-order-proximity.\cite{ComE}
+Recently, a graph embedding algorithm has been altered and extended to include the concept of communities. Communities refer to groups of nodes that have high inner connectivity and low outer connectivity to other communities.\cite{ComE} The proximity of nodes hereby is extended to include the concept of higher-order proximity, in addition to first-order and second-order-proximity.\cite{ComE}
 
 The community embedding algorithm ComE, first published by \citeauthor{ComE} in their \citeyear{ComE} paper \citetitle{ComE} makes use of communities through recognizing higher-order proximity as relevant for graph embeddings and modeling communities through a Gaussian mixture model over node embeddings initialized by DeepWalk.\cite{ComE}
 
@@ -100,7 +100,7 @@ After the node embedding initialization with DeepWalk and one round of community
 
 \subsection{Hyperparameters GMM}
 
-ComE requires multiple hyperparameters to be set prior to computation. The following table lists important hyperparameters, a description for each and the notation used in literature:
+ComE requires multiple hyperparameters to be set prior to computation. The following table lists important hyperparameters, a description for each, and the notation used in literature:
 
 \begin{table}[H]
   \centering
@@ -221,7 +221,7 @@ The implementation of ComE BGMM+VI in this paper, retains the optimization funct
 
 Switching from the original ComE's GMM to a Bayesian GMM, will require one additional parameter: the BGMM's weight concentration prior, or simply concentration.
 
-The BGMM's concentration is a trade-off parameter which directly influences the amount of components utilized for community embedding. A higher concentration parameter leads to more components active. A lower concentration parameter leads to less components active.
+The BGMM's concentration is a trade-off parameter that directly influences the number of components utilized for community embedding. A higher concentration parameter leads to more components active. A lower concentration parameter leads to fewer components active.
 
 ComE with BGMM and VI has the same hyperparameters as ComE with GMM and EM and in addition also the following:
 
